@@ -1,0 +1,25 @@
+360 cases.  pex vs FastCap2 (%), stretch ends ON (surroundings on) and OFF:
+   surroundings                        n  ON median  ON max|err|  OFF median  OFF max|err|
+   farside 2x, A goes on              30      +13.1         41.0       -40.8          73.1
+   farside 2x, both stop              60      +13.1         43.9        +6.8         108.7
+   farside 4x, A goes on              30       +8.5         29.5       -47.0          78.2
+   farside 4x, both stop              60       +8.5         32.1        +3.0          78.6
+   inline 1x+farside, A goes on       30      +19.0         45.3       -10.7          41.4
+   inline 1x+farside, both stop       30       +7.9         84.0       +26.8         268.1
+   inline 2x+farside, A goes on       30      +21.0         49.2       -21.5          54.6
+   inline 2x+farside, both stop       30      +10.6         53.8       +17.1         207.7
+   inline 4x+farside, A goes on       30      +22.5         61.5       -30.3          62.4
+   inline 4x+farside, both stop       30      +15.9         49.4        +9.3         168.0
+worst (ON):
+   ENDCOMBO/met2/s2/inline 1x+farside/stop|stop/r0.3        FC 0.00155  pex 0.00285   +84.0%
+   ENDCOMBO/li1/s2/inline 1x+farside/stop|stop/r0.3         FC 0.00110  pex 0.00201   +83.0%
+   ENDCOMBO/met1/s2/inline 1x+farside/stop|stop/r0.3        FC 0.00153  pex 0.00274   +79.4%
+   ENDCOMBO/met2/s2/inline 4x+farside/A+4|A+4/r0.3          FC 0.00878  pex 0.01418   +61.5%
+   ENDCOMBO/met1/s2/inline 4x+farside/A+4|A+4/r0.3          FC 0.00856  pex 0.01352   +57.9%
+   ENDCOMBO/met2/s2/inline 2x+farside/stop|stop/r0.3        FC 0.00185  pex 0.00285   +53.8%
+   ENDCOMBO/li1/s2/inline 2x+farside/stop|stop/r0.3         FC 0.00131  pex 0.00201   +53.7%
+   ENDCOMBO/met2/s2/inline 4x+farside/A+4|A+4/r1.2          FC 0.02265  pex 0.03421   +51.0%
+   ENDCOMBO/li1/s2/inline 4x+farside/A+4|A+4/r0.3           FC 0.00673  pex 0.01014   +50.7%
+   ENDCOMBO/met1/s2/inline 2x+farside/stop|stop/r0.3        FC 0.00183  pex 0.00274   +50.1%
+   ENDCOMBO/met2/s2/inline 4x+farside/stop|stop/r0.3        FC 0.00216  pex 0.00323   +49.4%
+   ENDCOMBO/met2/s2/inline 2x+farside/A+4|A+4/r0.3          FC 0.00751  pex 0.01120   +49.2%

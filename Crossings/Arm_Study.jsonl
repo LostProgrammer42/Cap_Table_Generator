@@ -1,0 +1,516 @@
+{"case": "ARM/li1-met1/open/A sym 0.25/0.25", "key": "0a98439f8dc30f71", "AB": 0.049139127332373606, "sec": 4.466742753982544}
+{"case": "ARM/li1-met1/open/A sym 1/1", "key": "c068acebeee89ee3", "AB": 0.09530004609253498, "sec": 4.695130825042725}
+{"case": "ARM/li1-met1/open/A one 0.25/ref", "key": "1f594017ce59bd4f", "AB": 0.10630441303162999, "sec": 5.02738356590271}
+{"case": "ARM/li1-met1/open/A one 0/ref", "key": "cd183e6b239649d3", "AB": 0.09674075188566782, "sec": 5.03827691078186}
+{"case": "ARM/li1-met1/open/A one 0.5/ref", "key": "67e0b6f8d1d323ee", "AB": 0.1147710955745719, "sec": 5.1143999099731445}
+{"case": "ARM/li1-met1/open/ref", "key": "a0308e402d3ce261", "AB": 0.16019532057853245, "sec": 5.282296180725098}
+{"case": "ARM/li1-met1/open/A sym 0/0", "key": "88a1c442e7549603", "AB": 0.025403974263936643, "sec": 6.261062383651733}
+{"case": "ARM/li1-met1/open/A sym 0.5/0.5", "key": "0a444a2ec5f3d1d7", "AB": 0.06754511794286598, "sec": 8.633116960525513}
+{"case": "ARM/li1-met1/open/A sym 1.5/1.5", "key": "11e5e02bea457d94", "AB": 0.11490880697521455, "sec": 4.458749055862427}
+{"case": "ARM/li1-met1/open/A sym 2/2", "key": "120473204c8f2517", "AB": 0.1293236019305772, "sec": 4.7493674755096436}
+{"case": "ARM/li1-met1/open/A one 1.5/ref", "key": "9db90b117ba46215", "AB": 0.13768609672444157, "sec": 4.792516708374023}
+{"case": "ARM/li1-met1/open/A one 2/ref", "key": "73f2ff9e8a989c40", "AB": 0.14481874068914619, "sec": 4.895489931106567}
+{"case": "ARM/li1-met1/open/A sym 3/3", "key": "312b080dbf7a40b1", "AB": 0.14873230169469154, "sec": 4.870296478271484}
+{"case": "ARM/li1-met1/open/A one 3/ref", "key": "e41b4996f1cfbeb9", "AB": 0.15446515141771813, "sec": 4.734121322631836}
+{"case": "ARM/li1-met1/open/A one 1/ref", "key": "b827740e35f82e3d", "AB": 0.12809617042067334, "sec": 8.04579496383667}
+{"case": "ARM/li1-met1/open/A pair 0.5/2", "key": "55317a9c699e6ce6", "AB": 0.09897023487095769, "sec": 4.4444801807403564}
+{"case": "ARM/li1-met1/open/B sym 0/0", "key": "41951c2ce53ff5e2", "AB": 0.03224571225057004, "sec": 4.323699235916138}
+{"case": "ARM/li1-met1/open/A pair 0.25/3", "key": "8511dd72471beea0", "AB": 0.10040452526624484, "sec": 4.694930791854858}
+{"case": "ARM/li1-met1/open/B one 0/ref", "key": "4c82f6536c7dd12b", "AB": 0.10119491038971552, "sec": 4.807810544967651}
+{"case": "ARM/li1-met1/open/B sym 0.25/0.25", "key": "c75bcb45fe97b68d", "AB": 0.056356276388977486, "sec": 4.425411224365234}
+{"case": "ARM/li1-met1/open/B one 0.25/ref", "key": "a725fa35b81a2057", "AB": 0.11068868257384261, "sec": 4.477116823196411}
+{"case": "ARM/li1-met1/open/A pair 0/1", "key": "8665046fc0e2bdee", "AB": 0.06280821837679434, "sec": 8.874529838562012}
+{"case": "ARM/li1-met1/open/B sym 0.5/0.5", "key": "8ed9757b18bfda54", "AB": 0.07481160754005689, "sec": 4.28495717048645}
+{"case": "ARM/li1-met1/open/A pair 1/1.5", "key": "490129b7ecb281be", "AB": 0.10516822508940446, "sec": 8.460370302200317}
+{"case": "ARM/li1-met1/open/B one 0.5/ref", "key": "8e7f6f6a9ab222eb", "AB": 0.11892837583113584, "sec": 4.625970125198364}
+{"case": "ARM/li1-met1/open/B sym 1/1", "key": "113943c67cbe7214", "AB": 0.10187766074222263, "sec": 4.4622156620025635}
+{"case": "ARM/li1-met1/open/B one 1/ref", "key": "afaece7d3ce35127", "AB": 0.13162836520067428, "sec": 4.615430116653442}
+{"case": "ARM/li1-met1/open/B sym 1.5/1.5", "key": "4ef4ced03b4fc62c", "AB": 0.12036681309699128, "sec": 4.340735673904419}
+{"case": "ARM/li1-met1/open/B one 1.5/ref", "key": "1a688456b272bc46", "AB": 0.1405567559496509, "sec": 4.133578538894653}
+{"case": "ARM/li1-met1/open/B one 2/ref", "key": "1dc1313e842d4719", "AB": 0.14701694296750142, "sec": 4.468928098678589}
+{"case": "ARM/li1-met1/open/B pair 0/1", "key": "c0f6e5e6feefa707", "AB": 0.06970951317932123, "sec": 4.38420295715332}
+{"case": "ARM/li1-met1/open/B one 3/ref", "key": "a207e3bc1257c1cd", "AB": 0.15545207273487066, "sec": 4.768105506896973}
+{"case": "ARM/li1-met1/open/B pair 0.5/2", "key": "263c05c51cafdd08", "AB": 0.10495787044576899, "sec": 4.609575986862183}
+{"case": "ARM/li1-met1/open/B pair 0.25/3", "key": "3a60b2e49ced4bb5", "AB": 0.10561890981346696, "sec": 4.677144765853882}
+{"case": "ARM/li1-met1/open/B pair 1/1.5", "key": "34a29f364f62f5ac", "AB": 0.11120289491570766, "sec": 4.4191575050354}
+{"case": "ARM/li1-met1/open/both A 1/1 B 1/1", "key": "02f9be6888043bf9", "AB": 0.06951280934665229, "sec": 3.806800127029419}
+{"case": "ARM/li1-met1/open/B sym 2/2", "key": "52b1d01cc9ce18d7", "AB": 0.1335881557698651, "sec": 9.49254846572876}
+{"case": "ARM/li1-met1/open/B sym 3/3", "key": "34703ed1317943f2", "AB": 0.15068112675370962, "sec": 9.524709701538086}
+{"case": "ARM/li1-met1/open/both A 0.5/0.5 B 2/2", "key": "f29a677be4722ca1", "AB": 0.06133450621950525, "sec": 4.071002244949341}
+{"case": "ARM/li1-met1/open/both A 0/ref B 0/ref", "key": "df81da106af8c343", "AB": 0.062393584725916676, "sec": 4.544174432754517}
+{"case": "ARM/li1-met1/open/both A 0/ref B 1/1", "key": "815dfe62b1239531", "AB": 0.06388794884853498, "sec": 4.287971496582031}
+{"case": "ARM/li1-met1/open/both A 2/2 B 0/ref", "key": "96976e5c1276beb2", "AB": 0.08327462912908784, "sec": 4.358623743057251}
+{"case": "ARM/li1-met1/open/both A 1.5/1.5 B 1.5/1.5", "key": "c340a618a31d4a55", "AB": 0.093101145705832, "sec": 3.5247182846069336}
+{"case": "ARM/li1-met1/min-full/A sym 0.5/0.5", "key": "fcccb5098c0fb714", "AB": 0.005433641716105567, "sec": 54.92234969139099}
+{"case": "ARM/li1-met1/min-full/A one 0.25/ref", "key": "eb07e3cb03750eb7", "AB": 0.005908482504148552, "sec": 56.77369999885559}
+{"case": "ARM/li1-met1/min-full/A sym 1/1", "key": "4d3fce8aa376020d", "AB": 0.00608674503731239, "sec": 55.60318040847778}
+{"case": "ARM/li1-met1/min-full/ref", "key": "8c91f5d337ce1ef7", "AB": 0.007360169202991723, "sec": 59.41399264335632}
+{"case": "ARM/li1-met1/min-full/A sym 0.25/0.25", "key": "92c471bb8f5d1c4c", "AB": 0.0043565423170363335, "sec": 58.156654596328735}
+{"case": "ARM/li1-met1/min-full/A one 0.5/ref", "key": "614d11cade876500", "AB": 0.00640515873910331, "sec": 58.54384469985962}
+{"case": "ARM/li1-met1/min-full/A one 0/ref", "key": "412bcd52d91ba487", "AB": 0.004868834308854894, "sec": 92.75798463821411}
+{"case": "ARM/li1-met1/min-full/A sym 0/0", "key": "ba58f7900c951440", "AB": 0.002161605466187265, "sec": 94.7208321094513}
+{"case": "ARM/li1-met1/min-full/A sym 1.5/1.5", "key": "71347c3c8ea2c72f", "AB": 0.006394617932678299, "sec": 56.81362199783325}
+{"case": "ARM/li1-met1/min-full/A one 1/ref", "key": "9efe1327af939813", "AB": 0.0067541424505788575, "sec": 58.477237939834595}
+{"case": "ARM/li1-met1/min-full/A one 1.5/ref", "key": "708021a63112f9a6", "AB": 0.006873571552949126, "sec": 58.551517724990845}
+{"case": "ARM/li1-met1/min-full/A sym 2/2", "key": "868dcb24adebe793", "AB": 0.006549239825990345, "sec": 69.235759973526}
+{"case": "ARM/li1-met1/min-full/A sym 3/3", "key": "6feea5314edfd5cc", "AB": 0.00693758184232555, "sec": 88.25361275672913}
+{"case": "ARM/li1-met1/min-full/A pair 0/1", "key": "dafa62e5f2d15db0", "AB": 0.004203087063807063, "sec": 56.27054190635681}
+{"case": "ARM/li1-met1/min-full/A one 3/ref", "key": "5e40cfe077211846", "AB": 0.007147427833378909, "sec": 59.481197118759155}
+{"case": "ARM/li1-met1/min-full/B sym 0/0", "key": "ed266f452b690fe7", "AB": 0.0021945736127412987, "sec": 41.93509292602539}
+{"case": "ARM/li1-met1/min-full/A pair 0.5/2", "key": "f11f940b7a3c9ad9", "AB": 0.006002319169360428, "sec": 57.21692490577698}
+{"case": "ARM/li1-met1/min-full/A pair 0.25/3", "key": "89caed52de737efe", "AB": 0.005700804119353195, "sec": 57.64043474197388}
+{"case": "ARM/li1-met1/min-full/B sym 0.25/0.25", "key": "c25571565574d708", "AB": 0.004393539693828303, "sec": 44.21591377258301}
+{"case": "ARM/li1-met1/min-full/B one 0/ref", "key": "6b0141afd3c8e74c", "AB": 0.004817457797511323, "sec": 51.60338997840881}
+{"case": "ARM/li1-met1/min-full/B one 0.25/ref", "key": "75bd768784ad1435", "AB": 0.005894715692625339, "sec": 52.593284368515015}
+{"case": "ARM/li1-met1/min-full/B sym 0.5/0.5", "key": "46eeecfc1fb27862", "AB": 0.005457588582518638, "sec": 44.42522692680359}
+{"case": "ARM/li1-met1/min-full/B one 0.5/ref", "key": "fe6b773a288754ec", "AB": 0.006421332760541625, "sec": 53.25572609901428}
+{"case": "ARM/li1-met1/min-full/B sym 1/1", "key": "9ce27952b7d28a90", "AB": 0.006146520052201995, "sec": 62.12602233886719}
+{"case": "ARM/li1-met1/min-full/B sym 1.5/1.5", "key": "6761d7b785195a8b", "AB": 0.006437197375315472, "sec": 49.01640820503235}
+{"case": "ARM/li1-met1/min-full/B one 1/ref", "key": "f8dbec449863902d", "AB": 0.0067566374832339, "sec": 54.82759165763855}
+{"case": "ARM/li1-met1/min-full/A pair 1/1.5", "key": "02bd9df1db9bb8aa", "AB": 0.006272560629726489, "sec": 142.6466507911682}
+{"case": "ARM/li1-met1/min-full/B one 1.5/ref", "key": "7e295254f692788b", "AB": 0.006911951128036628, "sec": 54.40071082115173}
+{"case": "ARM/li1-met1/min-full/B sym 2/2", "key": "06fd932d59621154", "AB": 0.006689376362945495, "sec": 50.47537016868591}
+{"case": "ARM/li1-met1/min-full/A one 2/ref", "key": "a40decc23b406d0f", "AB": 0.006963903953378855, "sec": 206.44295573234558}
+{"case": "ARM/li1-met1/min-full/B one 2/ref", "key": "c176f28aa233b55a", "AB": 0.0070274084501034915, "sec": 55.212446451187134}
+{"case": "ARM/li1-met1/min-full/B sym 3/3", "key": "34e16132b96809a0", "AB": 0.0070436314568411455, "sec": 55.376006841659546}
+{"case": "ARM/li1-met1/min-full/B pair 0/1", "key": "828bdd1d58d44800", "AB": 0.004217368212372965, "sec": 43.19121193885803}
+{"case": "ARM/li1-met1/min-full/B one 3/ref", "key": "9a87eaf01835454d", "AB": 0.00720422402343646, "sec": 56.220534801483154}
+{"case": "ARM/li1-met1/min-full/B pair 0.25/3", "key": "c63bfa4b808ae3da", "AB": 0.005732997033871122, "sec": 48.23293399810791}
+{"case": "ARM/li1-met1/min-full/B pair 1/1.5", "key": "96d5aeee84385a85", "AB": 0.006282486078988025, "sec": 46.55398082733154}
+{"case": "ARM/li1-met1/min-full/both A 0.5/0.5 B 2/2", "key": "529d1b88a05f6caf", "AB": 0.005365483511532623, "sec": 45.183103799819946}
+{"case": "ARM/li1-met1/min-full/both A 0/ref B 1/1", "key": "c7b908d97c97a357", "AB": 0.004216137960899205, "sec": 42.91358757019043}
+{"case": "ARM/li1-met1/min-full/B pair 0.5/2", "key": "4c98810c122a6506", "AB": 0.006087511779436696, "sec": 84.4147081375122}
+{"case": "ARM/li1-met1/min-full/both A 2/2 B 0/ref", "key": "38922fb97c9f297b", "AB": 0.004393522692947443, "sec": 46.24602675437927}
+{"case": "ARM/li1-met1/min-full/both A 1.5/1.5 B 1.5/1.5", "key": "1096332967072de6", "AB": 0.006079636144726477, "sec": 43.864562034606934}
+{"case": "ARM/li1-met1/min-full/both A 0/ref B 0/ref", "key": "36062bc7e2527371", "AB": 0.0031434819212335305, "sec": 83.27220416069031}
+{"case": "ARM/li1-met1/min-cut/ref", "key": "5e8570d0111823af", "AB": 0.007360169202991723, "sec": 56.60656142234802}
+{"case": "ARM/li1-met1/min-cut/A sym 0/0", "key": "2b730360d232fdbc", "AB": 0.0036981967576218103, "sec": 42.04232621192932}
+{"case": "ARM/li1-met1/min-cut/A one 0/ref", "key": "321c1bf36070e0c5", "AB": 0.005733733864771153, "sec": 49.20309615135193}
+{"case": "ARM/li1-met1/min-cut/A sym 0.25/0.25", "key": "3ed461b241e39f30", "AB": 0.00528872747188994, "sec": 43.47989773750305}
+{"case": "ARM/li1-met1/min-cut/A sym 0.5/0.5", "key": "63fb171167f498e1", "AB": 0.005976084255623054, "sec": 44.088884353637695}
+{"case": "ARM/li1-met1/min-cut/A one 0.25/ref", "key": "649cc9d94a76a3c2", "AB": 0.00638688921258901, "sec": 50.25823521614075}
+{"case": "ARM/li1-met1/min-full/both A 1/1 B 1/1", "key": "b503088196fcad94", "AB": 0.005743128515160627, "sec": 142.73397946357727}
+{"case": "ARM/li1-met1/min-cut/A sym 1/1", "key": "79e6aa12950fbf2d", "AB": 0.006442111512402594, "sec": 46.194889068603516}
+{"case": "ARM/li1-met1/min-cut/A one 1/ref", "key": "50404d9748c88548", "AB": 0.006930394388027491, "sec": 50.76592659950256}
+{"case": "ARM/li1-met1/min-cut/A sym 1.5/1.5", "key": "63d5a348a0fcfd6d", "AB": 0.006715341744408981, "sec": 47.478782176971436}
+{"case": "ARM/li1-met1/min-cut/A one 1.5/ref", "key": "a0ba0895857cf336", "AB": 0.007053385274932962, "sec": 51.63114380836487}
+{"case": "ARM/li1-met1/min-cut/A sym 2/2", "key": "48ce21f91f175949", "AB": 0.006856329772357515, "sec": 49.00388503074646}
+{"case": "ARM/li1-met1/min-cut/A one 2/ref", "key": "c0c8a9929a9c7b01", "AB": 0.007117760036333911, "sec": 52.65373110771179}
+{"case": "ARM/li1-met1/min-cut/A one 3/ref", "key": "30512536244a4426", "AB": 0.007250099802157082, "sec": 54.15116095542908}
+{"case": "ARM/li1-met1/min-cut/B sym 0/0", "key": "31768413641a2f8e", "AB": 0.0042420488965843614, "sec": 17.483370542526245}
+{"case": "ARM/li1-met1/min-cut/A pair 0/1", "key": "0df8220d97654b7b", "AB": 0.005237597418099899, "sec": 44.42868971824646}
+{"case": "ARM/li1-met1/min-cut/A pair 0.5/2", "key": "41e7dec6ca18f9db", "AB": 0.006423015584547779, "sec": 46.67800498008728}
+{"case": "ARM/li1-met1/min-cut/A pair 0.25/3", "key": "5f0e7f858b225cc6", "AB": 0.006282158664427496, "sec": 48.74901556968689}
+{"case": "ARM/li1-met1/min-cut/A pair 1/1.5", "key": "bd4614cf2979e5fb", "AB": 0.006588772917276792, "sec": 46.612518310546875}
+{"case": "ARM/li1-met1/min-cut/B sym 0.25/0.25", "key": "5ce03cbceb7e160e", "AB": 0.005589722735888147, "sec": 19.904751539230347}
+{"case": "ARM/li1-met1/min-cut/B sym 0.5/0.5", "key": "eaa458a895c96a37", "AB": 0.006175180697716733, "sec": 23.158997535705566}
+{"case": "ARM/li1-met1/min-cut/B one 0/ref", "key": "436cb26f280a21c9", "AB": 0.005945289332398561, "sec": 36.22939872741699}
+{"case": "ARM/li1-met1/min-cut/B one 0.25/ref", "key": "e421b5c59febfa5c", "AB": 0.006515120572895073, "sec": 38.24726462364197}
+{"case": "ARM/li1-met1/min-cut/B sym 1/1", "key": "039350c619eed6f3", "AB": 0.006600188193008913, "sec": 27.481224536895752}
+{"case": "ARM/li1-met1/min-cut/B one 0.5/ref", "key": "13e93f25ee6d7852", "AB": 0.006781750120004924, "sec": 39.19671940803528}
+{"case": "ARM/li1-met1/min-cut/A one 0.5/ref", "key": "45f5eebe428c4a5c", "AB": 0.006678654222382715, "sec": 165.98366332054138}
+{"case": "ARM/li1-met1/min-cut/B one 1/ref", "key": "3763a8ce8d2c9f20", "AB": 0.006986283561988625, "sec": 42.830673694610596}
+{"case": "ARM/li1-met1/min-cut/B sym 1.5/1.5", "key": "bf92e399300c3f3a", "AB": 0.006840648967216902, "sec": 32.812607526779175}
+{"case": "ARM/li1-met1/min-cut/B sym 2/2", "key": "5425f1cfe5ec3e75", "AB": 0.0070153790981041225, "sec": 36.67164158821106}
+{"case": "ARM/li1-met1/min-cut/B one 1.5/ref", "key": "9fc68b4f6cc25e9c", "AB": 0.007116950939795709, "sec": 44.203442335128784}
+{"case": "ARM/li1-met1/min-cut/B pair 0/1", "key": "e7d66ff7a9ea27a5", "AB": 0.005527088062984872, "sec": 23.011784315109253}
+{"case": "ARM/li1-met1/min-cut/B pair 0.5/2", "key": "4a3e3add558e8173", "AB": 0.006598839952150726, "sec": 30.349271059036255}
+{"case": "ARM/li1-met1/min-cut/B sym 3/3", "key": "c235185d10a61cb1", "AB": 0.0072354000451482475, "sec": 47.29533934593201}
+{"case": "ARM/li1-met1/min-cut/both A 1/1 B 1/1", "key": "aa4c149290eb75a6", "AB": 0.006072510568033295, "sec": 17.339141607284546}
+{"case": "ARM/li1-met1/min-cut/B pair 1/1.5", "key": "31df59ce82aa615e", "AB": 0.006717239508282205, "sec": 30.833876848220825}
+{"case": "ARM/li1-met1/min-cut/B pair 0.25/3", "key": "29c486adc0afd3ac", "AB": 0.006447316411338549, "sec": 34.30251622200012}
+{"case": "ARM/li1-met1/min-cut/B one 3/ref", "key": "33c9838b4ff47693", "AB": 0.0072971530708890306, "sec": 52.628321409225464}
+{"case": "ARM/met1-met2/open/ref", "key": "9196e825d65e67e8", "AB": 0.16861586513273677, "sec": 3.534611701965332}
+{"case": "ARM/met1-met2/open/A sym 0/0", "key": "832268b3ca6a5508", "AB": 0.027904478367552492, "sec": 2.9112813472747803}
+{"case": "ARM/met1-met2/open/A one 0/ref", "key": "1bd1c6a7d97b8e9d", "AB": 0.10327788748551213, "sec": 3.316220760345459}
+{"case": "ARM/met1-met2/open/A sym 0.25/0.25", "key": "072b3c0c250cd69f", "AB": 0.050515932909647045, "sec": 3.1278676986694336}
+{"case": "ARM/li1-met1/min-cut/both A 0/ref B 1/1", "key": "c58f775e946b99ab", "AB": 0.005228922339639086, "sec": 21.640296459197998}
+{"case": "ARM/li1-met1/min-cut/both A 0/ref B 0/ref", "key": "b47141a7f31a6604", "AB": 0.004519585502744344, "sec": 30.942017078399658}
+{"case": "ARM/met1-met2/open/A one 0.25/ref", "key": "add640d5b5ba7f3f", "AB": 0.11192388451376922, "sec": 3.5590310096740723}
+{"case": "ARM/li1-met1/min-cut/both A 0.5/0.5 B 2/2", "key": "f8fcb47432f289e7", "AB": 0.0058769472154646075, "sec": 25.95655655860901}
+{"case": "ARM/met1-met2/open/A sym 0.5/0.5", "key": "a366cc6673781544", "AB": 0.06830014050279377, "sec": 3.2924067974090576}
+{"case": "ARM/met1-met2/open/A one 0.5/ref", "key": "42aa2699b54cdc5e", "AB": 0.11983526919355417, "sec": 3.6652181148529053}
+{"case": "ARM/met1-met2/open/A sym 1/1", "key": "e2b12b2208be760a", "AB": 0.096162881096502, "sec": 3.48343563079834}
+{"case": "ARM/met1-met2/open/A one 1/ref", "key": "2abe1dba0ae61f16", "AB": 0.13298838948009287, "sec": 3.9581258296966553}
+{"case": "ARM/met1-met2/open/A sym 1.5/1.5", "key": "63c16c9e9ad5e77f", "AB": 0.1168015740300298, "sec": 3.8272645473480225}
+{"case": "ARM/met1-met2/open/A one 1.5/ref", "key": "e8f988bc7cafcf19", "AB": 0.14297662352988225, "sec": 4.062556266784668}
+{"case": "ARM/li1-met1/min-cut/both A 1.5/1.5 B 1.5/1.5", "key": "d9f10b09e1e0d4e9", "AB": 0.006426529634685345, "sec": 24.764184951782227}
+{"case": "ARM/met1-met2/open/A sym 2/2", "key": "c69e938e6ae9a503", "AB": 0.13260222726716164, "sec": 3.9580469131469727}
+{"case": "ARM/met1-met2/open/A one 2/ref", "key": "afd9fc2d9d7de7dd", "AB": 0.15074551595456664, "sec": 4.226510286331177}
+{"case": "ARM/met1-met2/open/A sym 3/3", "key": "9d76b5f037fe9adb", "AB": 0.1547816126693298, "sec": 4.302430868148804}
+{"case": "ARM/met1-met2/open/A one 3/ref", "key": "619a912a1830b1b5", "AB": 0.16172562264288948, "sec": 4.300891399383545}
+{"case": "ARM/met1-met2/open/A pair 0/1", "key": "b6a3f88cd0e190c2", "AB": 0.06481251352814775, "sec": 3.892265558242798}
+{"case": "ARM/li1-met1/min-cut/both A 2/2 B 0/ref", "key": "17554947a497b5e5", "AB": 0.005618537222393094, "sec": 31.11803388595581}
+{"case": "ARM/met1-met2/open/A pair 0.5/2", "key": "e2bf1713226951c3", "AB": 0.1011865071233265, "sec": 4.027156829833984}
+{"case": "ARM/met1-met2/open/A pair 0.25/3", "key": "9b6a5a64e25f43a2", "AB": 0.1047011885887721, "sec": 4.01681923866272}
+{"case": "ARM/met1-met2/open/A pair 1/1.5", "key": "f3babb6723de36fd", "AB": 0.10656882530703464, "sec": 3.862227439880371}
+{"case": "ARM/met1-met2/open/B sym 0/0", "key": "b05a324693caae0b", "AB": 0.028953092182552796, "sec": 3.607983350753784}
+{"case": "ARM/met1-met2/open/B sym 0.25/0.25", "key": "77bde103923384fc", "AB": 0.052152435282871154, "sec": 3.7900075912475586}
+{"case": "ARM/met1-met2/open/B one 0/ref", "key": "fdf2c5a50ee4fb0b", "AB": 0.10479609051099555, "sec": 4.298925399780273}
+{"case": "ARM/met1-met2/open/B one 0.25/ref", "key": "5ed521d08c68b925", "AB": 0.11346140537509379, "sec": 4.340918779373169}
+{"case": "ARM/li1-met1/min-cut/A sym 3/3", "key": "7dd61859c0849207", "AB": 0.0071456780023081215, "sec": 208.80977869033813}
+{"case": "ARM/met1-met2/open/B sym 0.5/0.5", "key": "d7757a7a26f08ef8", "AB": 0.07029451581434545, "sec": 3.775310754776001}
+{"case": "ARM/met1-met2/open/B sym 1/1", "key": "d3cf6a6708e9aa56", "AB": 0.0984664294893652, "sec": 3.8568766117095947}
+{"case": "ARM/met1-met2/open/B one 0.5/ref", "key": "d36d1f0ddb32ec06", "AB": 0.12136427919374253, "sec": 4.225371360778809}
+{"case": "ARM/met1-met2/open/B sym 1.5/1.5", "key": "495e762a0d02fd8c", "AB": 0.11905609346364918, "sec": 3.8126912117004395}
+{"case": "ARM/met1-met2/open/B one 1/ref", "key": "65fca36eb8842ede", "AB": 0.1344162258389807, "sec": 4.067854642868042}
+{"case": "ARM/met1-met2/open/B one 1.5/ref", "key": "2e85894265e7a920", "AB": 0.1442566243779512, "sec": 4.188177108764648}
+{"case": "ARM/met1-met2/open/B one 2/ref", "key": "262542c5ba66d4c7", "AB": 0.1517921935314004, "sec": 4.223052501678467}
+{"case": "ARM/met1-met2/open/B sym 3/3", "key": "d7670edba04b934c", "AB": 0.15581940526864302, "sec": 4.166407346725464}
+{"case": "ARM/met1-met2/open/B one 3/ref", "key": "84ddfab0755b729a", "AB": 0.16225623039185577, "sec": 4.424146890640259}
+{"case": "ARM/met1-met2/open/B pair 0/1", "key": "1da58b06935c13bd", "AB": 0.06672401958154983, "sec": 3.860562801361084}
+{"case": "ARM/met1-met2/open/B pair 0.5/2", "key": "ccce8d2ab2efccfb", "AB": 0.10338209353153915, "sec": 4.07608699798584}
+{"case": "ARM/met1-met2/open/B pair 0.25/3", "key": "f0236e35f4036498", "AB": 0.1065878506123248, "sec": 4.263597249984741}
+{"case": "ARM/met1-met2/open/B pair 1/1.5", "key": "6350c6abfa5da7fd", "AB": 0.10885486363175943, "sec": 4.060850143432617}
+{"case": "ARM/met1-met2/open/both A 1/1 B 1/1", "key": "1eaf5689c6f858e9", "AB": 0.06429686626050238, "sec": 3.565760612487793}
+{"case": "ARM/met1-met2/open/B sym 2/2", "key": "294fabd9fe6e3a77", "AB": 0.1345712516174735, "sec": 9.64391303062439}
+{"case": "ARM/met1-met2/open/both A 0/ref B 0/ref", "key": "4c6115dc06385ee3", "AB": 0.06541112207391435, "sec": 3.9932234287261963}
+{"case": "ARM/met1-met2/open/both A 0.5/0.5 B 2/2", "key": "8ce2134efe509225", "AB": 0.05947128633512053, "sec": 3.602139949798584}
+{"case": "ARM/met1-met2/open/both A 0/ref B 1/1", "key": "414f8bb12f7d2383", "AB": 0.0626449750879498, "sec": 3.689210891723633}
+{"case": "ARM/met1-met2/open/both A 2/2 B 0/ref", "key": "5511eb6f0d1ea46a", "AB": 0.08389896672815755, "sec": 3.6951181888580322}
+{"case": "ARM/met1-met2/open/both A 1.5/1.5 B 1.5/1.5", "key": "1ba113ad1d947f66", "AB": 0.08912721864858271, "sec": 3.2150301933288574}
+{"case": "ARM/li1-met1/min-cut/B one 2/ref", "key": "451981c24114a4e6", "AB": 0.007184639869340352, "sec": 159.92499351501465}
+{"case": "ARM/met1-met2/min-full/A sym 0.25/0.25", "key": "8d7ea4f773259918", "AB": 0.002478941924296081, "sec": 70.66938018798828}
+{"case": "ARM/met1-met2/min-full/A sym 0.5/0.5", "key": "e3441847cbc731f2", "AB": 0.003297483791695682, "sec": 71.52444386482239}
+{"case": "ARM/met1-met2/min-full/A one 0/ref", "key": "350d04d2578081bc", "AB": 0.0032641743445552835, "sec": 78.00853514671326}
+{"case": "ARM/met1-met2/min-full/A one 0.25/ref", "key": "2080358090aa5c88", "AB": 0.003920255596147606, "sec": 78.80531549453735}
+{"case": "ARM/met1-met2/min-full/A one 0.5/ref", "key": "42eb7f1b5097627b", "AB": 0.004330836725688302, "sec": 78.61091637611389}
+{"case": "ARM/met1-met2/min-full/ref", "key": "26f40a47f591ea66", "AB": 0.005299332605949248, "sec": 85.39644646644592}
+{"case": "ARM/met1-met2/min-full/A sym 1.5/1.5", "key": "6800408bb7812159", "AB": 0.004227728009579833, "sec": 75.83334946632385}
+{"case": "ARM/met1-met2/min-full/A one 1/ref", "key": "2ee3ca91f37a5cb4", "AB": 0.004698067143075209, "sec": 78.97385668754578}
+{"case": "ARM/met1-met2/min-full/A sym 2/2", "key": "a4b41fa9dc74cff2", "AB": 0.004400391793659378, "sec": 77.97917985916138}
+{"case": "ARM/met1-met2/min-full/A one 1.5/ref", "key": "985b5527aa8b73b6", "AB": 0.004794071852216963, "sec": 82.09040760993958}
+{"case": "ARM/met1-met2/min-full/A one 2/ref", "key": "4d0857f0e247a931", "AB": 0.004850830143870464, "sec": 81.92212438583374}
+{"case": "ARM/met1-met2/min-full/A sym 1/1", "key": "237cd55f0825fd3e", "AB": 0.003947703990240222, "sec": 110.86693811416626}
+{"case": "ARM/met1-met2/min-full/A sym 3/3", "key": "f7a0d81d481c540c", "AB": 0.004824318372473647, "sec": 130.9829397201538}
+{"case": "ARM/met1-met2/min-full/B sym 0/0", "key": "cae3b512b37d6c17", "AB": 0.001126973805112817, "sec": 66.9829454421997}
+{"case": "ARM/met1-met2/min-full/A pair 0.5/2", "key": "6da0955b47508353", "AB": 0.0038691523882541084, "sec": 75.10029315948486}
+{"case": "ARM/met1-met2/min-full/A one 3/ref", "key": "5aa5f2f15fa2e4e3", "AB": 0.005035666179976812, "sec": 84.44208765029907}
+{"case": "ARM/met1-met2/min-full/A pair 1/1.5", "key": "785c2b34ec2f654c", "AB": 0.004127841524743023, "sec": 82.13355040550232}
+{"case": "ARM/met1-met2/min-full/A pair 0.25/3", "key": "fdff73c8c60610c0", "AB": 0.0036933554814572557, "sec": 89.0131733417511}
+{"case": "ARM/met1-met2/min-full/A sym 0/0", "key": "ca65de667bbb2b54", "AB": 0.0011316030608036897, "sec": 252.4276511669159}
+{"case": "ARM/met1-met2/min-full/A pair 0/1", "key": "f041b7c0eca28159", "AB": 0.002562403694120919, "sec": 102.1499412059784}
+{"case": "ARM/met1-met2/min-full/B one 0/ref", "key": "5dfddf6017a7273e", "AB": 0.003235876847536956, "sec": 81.29846811294556}
+{"case": "ARM/met1-met2/min-full/B sym 0.25/0.25", "key": "a078265181ec0aa6", "AB": 0.0024791977716705975, "sec": 68.31237864494324}
+{"case": "ARM/met1-met2/min-full/B one 0.25/ref", "key": "ecb8ec6ab4bcd01c", "AB": 0.003881318007791998, "sec": 76.63025331497192}
+{"case": "ARM/met1-met2/min-full/B sym 1/1", "key": "3bfa7671cf0f744e", "AB": 0.003943349616743565, "sec": 72.02184557914734}
+{"case": "ARM/met1-met2/min-full/B one 0.5/ref", "key": "e7cc35dac903bd00", "AB": 0.004299843527094284, "sec": 87.59937119483948}
+{"case": "ARM/met1-met2/min-full/B sym 0.5/0.5", "key": "f8c362c04258b1c6", "AB": 0.003295513551157062, "sec": 101.74010133743286}
+{"case": "ARM/met1-met2/min-full/B sym 2/2", "key": "a74ddbbcfa77c115", "AB": 0.004505597651919409, "sec": 76.56488251686096}
+{"case": "ARM/met1-met2/min-full/B one 1.5/ref", "key": "41502f0b0504035a", "AB": 0.004840499184263419, "sec": 80.37263321876526}
+{"case": "ARM/met1-met2/min-full/B one 2/ref", "key": "099c276b5f584fc7", "AB": 0.004899770512998437, "sec": 81.5020580291748}
+{"case": "ARM/met1-met2/min-full/B sym 1.5/1.5", "key": "27371cb362743022", "AB": 0.0042706856708886595, "sec": 142.64921021461487}
+{"case": "ARM/met1-met2/min-full/B sym 3/3", "key": "bf00edd209a6e5c1", "AB": 0.004913912149596896, "sec": 81.64973306655884}
+{"case": "ARM/met1-met2/min-full/B pair 0/1", "key": "3299ce0d20e036c1", "AB": 0.0025496705388901833, "sec": 69.75074172019958}
+{"case": "ARM/met1-met2/min-full/B one 3/ref", "key": "639965c4ebec9311", "AB": 0.005139541564721776, "sec": 83.66299748420715}
+{"case": "ARM/met1-met2/min-full/B pair 0.5/2", "key": "c406163631b98d18", "AB": 0.003892074789263202, "sec": 73.05320882797241}
+{"case": "ARM/met1-met2/min-full/B pair 0.25/3", "key": "500bcc2fc16d7436", "AB": 0.003688413326070563, "sec": 87.52405834197998}
+{"case": "ARM/met1-met2/min-full/B pair 1/1.5", "key": "eea162d2a06b6a64", "AB": 0.004075778519799564, "sec": 79.68675899505615}
+{"case": "ARM/met1-met2/min-full/both A 0/ref B 0/ref", "key": "27e905b1adbe634e", "AB": 0.0019448812592251714, "sec": 69.24545955657959}
+{"case": "ARM/met1-met2/min-full/both A 0.5/0.5 B 2/2", "key": "667289bb2ff67037", "AB": 0.003179349053276717, "sec": 72.9757788181305}
+{"case": "ARM/met1-met2/min-full/both A 0/ref B 1/1", "key": "af609e5c118cfeb3", "AB": 0.0025234629271813722, "sec": 64.29457998275757}
+{"case": "ARM/met1-met2/min-full/both A 1/1 B 1/1", "key": "a1e2c9e3e2440dba", "AB": 0.003503024733892069, "sec": 102.0239679813385}
+{"case": "ARM/met1-met2/min-full/both A 2/2 B 0/ref", "key": "5bd762e35e360cee", "AB": 0.002751507055925573, "sec": 69.12468314170837}
+{"case": "ARM/met1-met2/min-cut/A sym 0.25/0.25", "key": "0a3feb796a1f63eb", "AB": 0.0035306010594936513, "sec": 47.91745615005493}
+{"case": "ARM/met1-met2/min-full/both A 1.5/1.5 B 1.5/1.5", "key": "50328943de9c9608", "AB": 0.0038634237924335536, "sec": 65.31320309638977}
+{"case": "ARM/met1-met2/min-full/B one 1/ref", "key": "f5066a4220d2d982", "AB": 0.004641600101633924, "sec": 293.5545423030853}
+{"case": "ARM/met1-met2/min-cut/A one 0/ref", "key": "80f1e22861d88e00", "AB": 0.004111677266863189, "sec": 68.45499110221863}
+{"case": "ARM/met1-met2/min-cut/ref", "key": "33e732ce96edc1b6", "AB": 0.005299332605949248, "sec": 85.15733671188354}
+{"case": "ARM/met1-met2/min-cut/A one 0.25/ref", "key": "e23a0d7a0bff696e", "AB": 0.004482103457215986, "sec": 69.12607192993164}
+{"case": "ARM/met1-met2/min-cut/A sym 0.5/0.5", "key": "79a3d3b016c76dbc", "AB": 0.004003122373603933, "sec": 51.74413824081421}
+{"case": "ARM/met1-met2/min-cut/A sym 0/0", "key": "b77fbecdd14da9e3", "AB": 0.0026296330183656668, "sec": 112.66001033782959}
+{"case": "ARM/met1-met2/min-cut/A sym 1/1", "key": "28d41be5136932a9", "AB": 0.004439421119386358, "sec": 56.09255337715149}
+{"case": "ARM/met1-met2/min-cut/A one 0.5/ref", "key": "289e10e07bb92a45", "AB": 0.004687220340853635, "sec": 68.85008525848389}
+{"case": "ARM/met1-met2/min-cut/A one 1.5/ref", "key": "298d703797f76adf", "AB": 0.0050317622185257664, "sec": 73.56111764907837}
+{"case": "ARM/met1-met2/min-cut/A sym 1.5/1.5", "key": "29746c05e2f9ac0c", "AB": 0.004666235791658824, "sec": 87.81333780288696}
+{"case": "ARM/met1-met2/min-cut/A sym 2/2", "key": "70bce82472128f8a", "AB": 0.004812314292445372, "sec": 76.59604597091675}
+{"case": "ARM/met1-met2/min-cut/A pair 0/1", "key": "3dffb6488910298e", "AB": 0.003603217155304798, "sec": 53.856372594833374}
+{"case": "ARM/met1-met2/min-cut/A sym 3/3", "key": "cee6f808184066d2", "AB": 0.005109897004832382, "sec": 76.98354935646057}
+{"case": "ARM/met1-met2/min-cut/A one 3/ref", "key": "8da7892152a98e39", "AB": 0.005188011568392284, "sec": 81.30502200126648}
+{"case": "ARM/met1-met2/min-cut/A pair 0.5/2", "key": "4e167d5320c4a7fd", "AB": 0.004424729472228432, "sec": 61.05496025085449}
+{"case": "ARM/met1-met2/min-cut/B sym 0/0", "key": "baae3d40c44268aa", "AB": 0.002678992130311573, "sec": 42.02373552322388}
+{"case": "ARM/met1-met2/min-cut/A pair 0.25/3", "key": "a0a8b18c0985b6b9", "AB": 0.004388378692720153, "sec": 64.02415132522583}
+{"case": "ARM/met1-met2/min-cut/A pair 1/1.5", "key": "aa3f38775b3c4f98", "AB": 0.0045821862543035, "sec": 59.86471939086914}
+{"case": "ARM/met1-met2/min-cut/A one 2/ref", "key": "cf835ad1a6ea4e2c", "AB": 0.005078060984888207, "sec": 140.71166276931763}
+{"case": "ARM/met1-met2/min-cut/B sym 0.25/0.25", "key": "06abcd2f31e6f5e0", "AB": 0.0035823464571137146, "sec": 43.92352628707886}
+{"case": "ARM/met1-met2/min-cut/B one 0/ref", "key": "23fec7c92675f870", "AB": 0.004104509678052808, "sec": 63.988795042037964}
+{"case": "ARM/met1-met2/min-cut/B sym 0.5/0.5", "key": "06da13c19216ad2c", "AB": 0.004051504541553058, "sec": 47.1351535320282}
+{"case": "ARM/met1-met2/min-cut/B sym 1/1", "key": "c4b602e05b4692c5", "AB": 0.004487935561910385, "sec": 52.789074182510376}
+{"case": "ARM/met1-met2/min-cut/B one 0.25/ref", "key": "b8ec489c4c1a0caa", "AB": 0.004470547564277433, "sec": 68.69797658920288}
+{"case": "ARM/met1-met2/min-cut/B one 0.5/ref", "key": "95c1b1c640864091", "AB": 0.004676788683999149, "sec": 67.29315185546875}
+{"case": "ARM/met1-met2/min-cut/B sym 1.5/1.5", "key": "250404145d655fcc", "AB": 0.004737334176829736, "sec": 58.55337691307068}
+{"case": "ARM/met1-met2/min-cut/B one 1.5/ref", "key": "cd2b687618ffd5ee", "AB": 0.005069927758817803, "sec": 71.75394487380981}
+{"case": "ARM/met1-met2/min-cut/B sym 2/2", "key": "880d66da815e5f68", "AB": 0.0048955130335157785, "sec": 64.59531569480896}
+{"case": "ARM/met1-met2/min-cut/A one 1/ref", "key": "e66a66e1f8858b93", "AB": 0.004950919609578288, "sec": 264.37206196784973}
+{"case": "ARM/met1-met2/min-cut/B pair 0/1", "key": "1c35b715506f0676", "AB": 0.0036353410496956264, "sec": 47.91358661651611}
+{"case": "ARM/met1-met2/min-cut/B one 2/ref", "key": "257037772b6828dd", "AB": 0.005107584049987339, "sec": 75.25312280654907}
+{"case": "ARM/met1-met2/min-cut/B sym 3/3", "key": "8d2169688fc950db", "AB": 0.0051528029510844965, "sec": 75.5654866695404}
+{"case": "ARM/met1-met2/min-cut/B one 1/ref", "key": "348242287bc1f649", "AB": 0.004945904590258832, "sec": 133.11909651756287}
+{"case": "ARM/met1-met2/min-cut/both A 1/1 B 1/1", "key": "703eeffc75012c43", "AB": 0.003993646656764658, "sec": 25.030635118484497}
+{"case": "ARM/met1-met2/min-cut/B pair 0.5/2", "key": "2af6f38ac5c302df", "AB": 0.004459340066520326, "sec": 56.36782240867615}
+{"case": "ARM/met1-met2/min-cut/both A 0.5/0.5 B 2/2", "key": "a57dd7b05897d1d0", "AB": 0.003850167594662259, "sec": 31.214223861694336}
+{"case": "ARM/met1-met2/min-cut/B pair 0.25/3", "key": "4e74cf59d84be332", "AB": 0.004396196274917822, "sec": 60.99691700935364}
+{"case": "ARM/met2-met3/open/A sym 0/0", "key": "90ea6c33daea1a47", "AB": 0.03471163903827355, "sec": 4.341448783874512}
+{"case": "ARM/met2-met3/open/ref", "key": "b4ac892ef08b2633", "AB": 0.18833415554273109, "sec": 5.023025035858154}
+{"case": "ARM/met2-met3/open/A one 0/ref", "key": "a43bd239c6f3de62", "AB": 0.11629052218755097, "sec": 4.739072799682617}
+{"case": "ARM/met1-met2/min-cut/both A 0/ref B 1/1", "key": "4158b7243ac718b5", "AB": 0.0035340215412844123, "sec": 35.581162214279175}
+{"case": "ARM/met1-met2/min-cut/both A 0/ref B 0/ref", "key": "e1434833aa938aba", "AB": 0.003121885612314145, "sec": 47.91357612609863}
+{"case": "ARM/met2-met3/open/A one 0.25/ref", "key": "1f54116069cdbfb4", "AB": 0.12398236601526177, "sec": 4.8916356563568115}
+{"case": "ARM/met2-met3/open/A sym 0.25/0.25", "key": "643e4aeead558e53", "AB": 0.054331941874203434, "sec": 9.856183528900146}
+{"case": "ARM/met2-met3/open/A sym 0.5/0.5", "key": "2696e975ebc5f272", "AB": 0.07095000008295936, "sec": 4.545247554779053}
+{"case": "ARM/met2-met3/open/A one 0.5/ref", "key": "e0e3d8f4f8a95f65", "AB": 0.13130399274009097, "sec": 4.87913966178894}
+{"case": "ARM/met2-met3/open/A sym 1/1", "key": "62c27b77a4908390", "AB": 0.0991180529373368, "sec": 4.6487743854522705}
+{"case": "ARM/met2-met3/open/A sym 1.5/1.5", "key": "c38ae610a0983656", "AB": 0.12210134881797753, "sec": 5.189580678939819}
+{"case": "ARM/met2-met3/open/A one 1.5/ref", "key": "f8d85c084a224522", "AB": 0.15556236333940748, "sec": 5.617389678955078}
+{"case": "ARM/met2-met3/open/A sym 2/2", "key": "4d4be221ba54107e", "AB": 0.14105704648521109, "sec": 5.39926815032959}
+{"case": "ARM/met1-met2/min-cut/both A 1.5/1.5 B 1.5/1.5", "key": "48e2289e8725f352", "AB": 0.0043395132015659026, "sec": 37.361499071121216}
+{"case": "ARM/met1-met2/min-cut/both A 2/2 B 0/ref", "key": "8a6fde413e80b6ed", "AB": 0.003776642896403281, "sec": 48.16175842285156}
+{"case": "ARM/met2-met3/open/A one 1/ref", "key": "2917836e9cbb79e8", "AB": 0.14447376906243523, "sec": 12.248153448104858}
+{"case": "ARM/met2-met3/open/A one 2/ref", "key": "c98d8b08656fbe81", "AB": 0.16485560280834227, "sec": 5.415156841278076}
+{"case": "ARM/met2-met3/open/A sym 3/3", "key": "032fb6eee55efba0", "AB": 0.17013736984947728, "sec": 5.763755559921265}
+{"case": "ARM/met2-met3/open/A pair 0/1", "key": "24933556236884a9", "AB": 0.06908867681408688, "sec": 5.396380186080933}
+{"case": "ARM/met2-met3/open/A pair 0.5/2", "key": "577790f021e02fcf", "AB": 0.10685285024715446, "sec": 5.5836145877838135}
+{"case": "ARM/met2-met3/open/A one 3/ref", "key": "31313b207871bb8b", "AB": 0.17925881877225447, "sec": 6.0027031898498535}
+{"case": "ARM/met1-met2/min-cut/B one 3/ref", "key": "944beb9ab4dac66e", "AB": 0.005209448861545939, "sec": 134.5843620300293}
+{"case": "ARM/met2-met3/open/A pair 1/1.5", "key": "38f8eae119eb824a", "AB": 0.11069576341331121, "sec": 5.311184406280518}
+{"case": "ARM/met2-met3/open/B sym 0/0", "key": "ee970423106190a3", "AB": 0.04180887646680919, "sec": 4.363650321960449}
+{"case": "ARM/met2-met3/open/B sym 0.25/0.25", "key": "9e26e8f3bce5d1df", "AB": 0.06383440911998005, "sec": 4.636767148971558}
+{"case": "ARM/met2-met3/open/B one 0/ref", "key": "8141d0ef71720e67", "AB": 0.12306754773077694, "sec": 5.294046640396118}
+{"case": "ARM/met2-met3/open/B one 0.25/ref", "key": "07b17b08eb3d06e3", "AB": 0.13066267861182257, "sec": 5.4398863315582275}
+{"case": "ARM/met2-met3/open/B sym 0.5/0.5", "key": "58d7e7a2ea373d54", "AB": 0.08124793665321825, "sec": 4.626383543014526}
+{"case": "ARM/met2-met3/open/B sym 1/1", "key": "3991610fcd14f5bb", "AB": 0.10937577449582517, "sec": 4.92435097694397}
+{"case": "ARM/met2-met3/open/B one 0.5/ref", "key": "4d5e745f66667660", "AB": 0.13781787377627933, "sec": 5.428425312042236}
+{"case": "ARM/met2-met3/open/A pair 0.25/3", "key": "f0d9d99014daae70", "AB": 0.11450208337248496, "sec": 12.545624017715454}
+{"case": "ARM/met2-met3/open/B sym 1.5/1.5", "key": "3c5a60105336336d", "AB": 0.1310725709678025, "sec": 5.074313640594482}
+{"case": "ARM/met2-met3/open/B one 1/ref", "key": "144ffa0dadf34d42", "AB": 0.1503547522110203, "sec": 5.583263397216797}
+{"case": "ARM/met2-met3/open/B one 1.5/ref", "key": "49a2633e5f5c338e", "AB": 0.1604409164512021, "sec": 5.541376352310181}
+{"case": "ARM/met2-met3/open/B sym 2/2", "key": "d6e974247f98ccf4", "AB": 0.14816157958863208, "sec": 5.104088068008423}
+{"case": "ARM/met2-met3/open/B one 2/ref", "key": "80fa99590fb28096", "AB": 0.1686189398650781, "sec": 5.59378981590271}
+{"case": "ARM/met2-met3/open/B sym 3/3", "key": "ca05983cbf0dab24", "AB": 0.17276915550411917, "sec": 5.414961099624634}
+{"case": "ARM/met2-met3/open/B pair 0/1", "key": "72faaf40cc456be4", "AB": 0.07897650612569132, "sec": 4.6353065967559814}
+{"case": "ARM/met2-met3/open/B pair 0.5/2", "key": "224feef90e3bf087", "AB": 0.11608326260503438, "sec": 4.946424961090088}
+{"case": "ARM/met2-met3/open/B one 3/ref", "key": "38a5a7dfadfea287", "AB": 0.18060914877218837, "sec": 7.229666709899902}
+{"case": "ARM/met2-met3/open/B pair 1/1.5", "key": "3bbb1c4c2efc03bc", "AB": 0.12037913672385549, "sec": 5.147561073303223}
+{"case": "ARM/met2-met3/open/both A 1/1 B 1/1", "key": "c5fea3b2296380d6", "AB": 0.0638570620946769, "sec": 4.543841123580933}
+{"case": "ARM/met2-met3/open/both A 0/ref B 0/ref", "key": "60b56a5a209a1545", "AB": 0.077171643896131, "sec": 5.244236707687378}
+{"case": "ARM/met2-met3/open/both A 0.5/0.5 B 2/2", "key": "0fe474436d76a00b", "AB": 0.05981566030901251, "sec": 4.796645402908325}
+{"case": "ARM/met2-met3/open/both A 0/ref B 1/1", "key": "5d68c0b6495c8f69", "AB": 0.06962530279801625, "sec": 4.690074443817139}
+{"case": "ARM/met2-met3/open/B pair 0.25/3", "key": "e4a158f7a82abf37", "AB": 0.12204222673256111, "sec": 10.142606973648071}
+{"case": "ARM/met2-met3/open/both A 2/2 B 0/ref", "key": "4fb0d1e4b96707a0", "AB": 0.09373228747590079, "sec": 4.5858423709869385}
+{"case": "ARM/met2-met3/open/both A 1.5/1.5 B 1.5/1.5", "key": "bf40f2e3df4a6721", "AB": 0.0905418068267163, "sec": 4.222858190536499}
+{"case": "ARM/met2-met3/min-full/ref", "key": "d136cc0a979eb51d", "AB": 0.006639974045211386, "sec": 14.24398422241211}
+{"case": "ARM/met2-met3/min-full/A sym 0.25/0.25", "key": "8258ba7759d16d4f", "AB": 0.0027021665799687217, "sec": 56.36736011505127}
+{"case": "ARM/met2-met3/min-full/A sym 0/0", "key": "f3ac30c6f700ef74", "AB": 0.0014612667869925032, "sec": 59.87859225273132}
+{"case": "ARM/met2-met3/min-full/A one 0/ref", "key": "d143ada3b9a4c16c", "AB": 0.0041103689549766825, "sec": 65.06616163253784}
+{"case": "ARM/met2-met3/min-full/A one 0.5/ref", "key": "63ac4f0adb955c2e", "AB": 0.005171959855030334, "sec": 64.99087524414062}
+{"case": "ARM/met1-met2/min-cut/B pair 1/1.5", "key": "9b6bfc1b898c90a9", "AB": 0.0046069720807285245, "sec": 176.28827667236328}
+{"case": "ARM/met2-met3/min-full/A sym 0.5/0.5", "key": "f6c8f3eb763e343b", "AB": 0.003680799463906688, "sec": 66.95726609230042}
+{"case": "ARM/met2-met3/min-full/A one 0.25/ref", "key": "67b99f3548b0b622", "AB": 0.004717155910308703, "sec": 80.536696434021}
+{"case": "ARM/met2-met3/min-full/A sym 3/3", "key": "993f8b3a06eee143", "AB": 0.006059632319635836, "sec": 14.567600727081299}
+{"case": "ARM/met2-met3/min-full/A sym 1/1", "key": "bb1128e370ecacf0", "AB": 0.004850639119211246, "sec": 78.3414044380188}
+{"case": "ARM/met2-met3/min-full/A one 3/ref", "key": "da1b1fdb87aa8154", "AB": 0.006362752760119805, "sec": 14.376648664474487}
+{"case": "ARM/met2-met3/min-full/A one 1/ref", "key": "1459a267a0cb6bc8", "AB": 0.0057551783973766825, "sec": 64.57843661308289}
+{"case": "ARM/met2-met3/min-full/A sym 1.5/1.5", "key": "4844b1c1fb436da1", "AB": 0.005370918838681754, "sec": 65.71701550483704}
+{"case": "ARM/met2-met3/min-full/A pair 0/1", "key": "1dc91c50cf91f210", "AB": 0.003165147451325027, "sec": 56.18746590614319}
+{"case": "ARM/met2-met3/min-full/A one 1.5/ref", "key": "0d1868b9d0c6f997", "AB": 0.006017712299949186, "sec": 78.5720283985138}
+{"case": "ARM/met2-met3/min-full/A pair 0.5/2", "key": "27124080747cc5de", "AB": 0.004698126850999168, "sec": 65.99297094345093}
+{"case": "ARM/met2-met3/min-full/A sym 2/2", "key": "7ee4254089845c3d", "AB": 0.005656041403076702, "sec": 90.3166241645813}
+{"case": "ARM/met2-met3/min-full/A pair 0.25/3", "key": "005ce14f7d2ee00c", "AB": 0.004418506595686038, "sec": 63.1201810836792}
+{"case": "ARM/met2-met3/min-full/B sym 0/0", "key": "73e01aeaf7478dad", "AB": 0.0015268992076907081, "sec": 66.84352397918701}
+{"case": "ARM/met2-met3/min-full/B one 0/ref", "key": "3b764152c08222c1", "AB": 0.004076410487099521, "sec": 71.02088665962219}
+{"case": "ARM/met2-met3/min-full/B sym 0.25/0.25", "key": "e883ba506302ba39", "AB": 0.0027338100665360524, "sec": 67.98618149757385}
+{"case": "ARM/met2-met3/min-full/A pair 1/1.5", "key": "21fa6db6f6197930", "AB": 0.005115393284358607, "sec": 93.00257682800293}
+{"case": "ARM/met2-met3/min-full/B sym 0.5/0.5", "key": "daed9ef98bb63fc2", "AB": 0.0036569216245824704, "sec": 69.44897651672363}
+{"case": "ARM/met2-met3/min-full/B one 0.25/ref", "key": "07edb3dcd2145964", "AB": 0.004655751484791532, "sec": 71.1644549369812}
+{"case": "ARM/met2-met3/min-full/B one 0.5/ref", "key": "cd612e8830acc604", "AB": 0.005144016861723102, "sec": 78.80869507789612}
+{"case": "ARM/met2-met3/min-full/A one 2/ref", "key": "26510f755a6f86b4", "AB": 0.006152319789833172, "sec": 187.703471660614}
+{"case": "ARM/met2-met3/min-full/B sym 1/1", "key": "8f83010ff14db0fc", "AB": 0.0047379394071619205, "sec": 72.65045952796936}
+{"case": "ARM/met2-met3/min-full/B sym 1.5/1.5", "key": "fba56d2ae367a206", "AB": 0.005300541698895571, "sec": 70.77331113815308}
+{"case": "ARM/met2-met3/min-full/B one 1/ref", "key": "79adb3fadebacd7d", "AB": 0.005716522819348866, "sec": 71.41787433624268}
+{"case": "ARM/met2-met3/min-full/B one 1.5/ref", "key": "b2aa799c3161c221", "AB": 0.005970751513478717, "sec": 82.29696345329285}
+{"case": "ARM/met2-met3/min-full/B sym 3/3", "key": "f56f550b95a67157", "AB": 0.0061454119966017386, "sec": 72.40680480003357}
+{"case": "ARM/met2-met3/min-full/B sym 2/2", "key": "98e353082df29914", "AB": 0.005644383074207603, "sec": 91.68638491630554}
+{"case": "ARM/met2-met3/min-full/B one 2/ref", "key": "a7494be3fcaa86b2", "AB": 0.0061769517163839755, "sec": 94.43359994888306}
+{"case": "ARM/met2-met3/min-full/B pair 0/1", "key": "c7c9c4f852a6056e", "AB": 0.003090989704349871, "sec": 67.85234475135803}
+{"case": "ARM/met2-met3/min-full/B pair 0.5/2", "key": "567968c7a2cb1fff", "AB": 0.0046182837062311915, "sec": 71.06561374664307}
+{"case": "ARM/met2-met3/min-full/both A 1/1 B 1/1", "key": "0e7f6319f51966d1", "AB": 0.004061183850009668, "sec": 54.82698154449463}
+{"case": "ARM/met2-met3/min-full/B pair 0.25/3", "key": "9e93538c31add28d", "AB": 0.004378620383340013, "sec": 86.02987766265869}
+{"case": "ARM/met2-met3/min-full/B pair 1/1.5", "key": "a5180c76d750613d", "AB": 0.005044635793336861, "sec": 84.28892970085144}
+{"case": "ARM/met2-met3/min-full/both A 0/ref B 0/ref", "key": "0906d325d9aef968", "AB": 0.002524843829941304, "sec": 61.907719135284424}
+{"case": "ARM/met2-met3/min-cut/ref", "key": "ec971e4f0c9b0c84", "AB": 0.006639974045211386, "sec": 17.522319555282593}
+{"case": "ARM/met2-met3/min-full/both A 0.5/0.5 B 2/2", "key": "c1ef63977f463317", "AB": 0.003522309917390448, "sec": 65.5891592502594}
+{"case": "ARM/met2-met3/min-full/both A 0/ref B 1/1", "key": "cd79b1e6e339c5e9", "AB": 0.0030508006549386387, "sec": 63.7613844871521}
+{"case": "ARM/met2-met3/min-full/both A 2/2 B 0/ref", "key": "11cde18db17c064f", "AB": 0.0035638540374606327, "sec": 61.012373208999634}
+{"case": "ARM/met2-met3/min-cut/A sym 0/0", "key": "bfd138a3ff9aadd1", "AB": 0.0035035222135627233, "sec": 37.61617660522461}
+{"case": "ARM/met2-met3/min-cut/A sym 0.25/0.25", "key": "b874a03c0e9c823a", "AB": 0.004342305539251454, "sec": 33.05215883255005}
+{"case": "ARM/met2-met3/min-full/B one 3/ref", "key": "7011b03ba0e07f5e", "AB": 0.006411442128423638, "sec": 168.79364800453186}
+{"case": "ARM/met2-met3/min-full/both A 1.5/1.5 B 1.5/1.5", "key": "536d01c066946e27", "AB": 0.004801587959357668, "sec": 61.67285370826721}
+{"case": "ARM/met2-met3/min-cut/A sym 0.5/0.5", "key": "e5bf5cc412975bee", "AB": 0.004910660353099777, "sec": 36.29081678390503}
+{"case": "ARM/met2-met3/min-cut/A one 0/ref", "key": "e32073d84d560d29", "AB": 0.005196632593722447, "sec": 59.618125677108765}
+{"case": "ARM/met2-met3/min-cut/A sym 1.5/1.5", "key": "d38f968266b6483f", "AB": 0.005870503819623275, "sec": 46.446343421936035}
+{"case": "ARM/met2-met3/min-cut/A sym 1/1", "key": "d7f2545112daf7ae", "AB": 0.005553011172605088, "sec": 51.90818166732788}
+{"case": "ARM/met2-met3/min-cut/A one 0.5/ref", "key": "1525228c1b36d0ce", "AB": 0.005807607087842322, "sec": 57.034923791885376}
+{"case": "ARM/met2-met3/min-cut/A one 1/ref", "key": "fd665be0a1e0e202", "AB": 0.006114816146766402, "sec": 57.295822620391846}
+{"case": "ARM/met2-met3/min-cut/A sym 2/2", "key": "a15f4e607a5e471d", "AB": 0.006072359765940775, "sec": 56.18965196609497}
+{"case": "ARM/met2-met3/min-cut/A one 1.5/ref", "key": "f8c42ab2be3e9b57", "AB": 0.00625995195638199, "sec": 65.98237442970276}
+{"case": "ARM/met2-met3/min-cut/A one 0.25/ref", "key": "f54a2a3700998cd2", "AB": 0.005547897827392377, "sec": 116.17177033424377}
+{"case": "ARM/met2-met3/min-cut/A pair 0/1", "key": "f3cfc30ec86daeca", "AB": 0.0046120552639029675, "sec": 33.81706929206848}
+{"case": "ARM/met2-met3/min-cut/A one 2/ref", "key": "4f380c5e0fbc698a", "AB": 0.006363880046155204, "sec": 73.01599383354187}
+{"case": "ARM/met2-met3/min-cut/A pair 0.5/2", "key": "e4f5c7f691be7889", "AB": 0.0055095905468164445, "sec": 47.74513268470764}
+{"case": "ARM/met2-met3/min-cut/A pair 1/1.5", "key": "0ac241396edd0c61", "AB": 0.005717294197661939, "sec": 43.27526354789734}
+{"case": "ARM/met2-met3/min-cut/A one 3/ref", "key": "733b353edf5da422", "AB": 0.006521729675060991, "sec": 71.27801632881165}
+{"case": "ARM/met2-met3/min-cut/A pair 0.25/3", "key": "9082562eae319afd", "AB": 0.005418766516458781, "sec": 55.67149496078491}
+{"case": "ARM/met2-met3/min-cut/A sym 3/3", "key": "e4b58a0d60d5771c", "AB": 0.006398339781927571, "sec": 80.16201210021973}
+{"case": "ARM/met2-met3/min-cut/B sym 0.25/0.25", "key": "e8e9b9c08f075273", "AB": 0.00447543261992132, "sec": 51.178309202194214}
+{"case": "ARM/met2-met3/min-cut/B one 0/ref", "key": "3553b057cabf200d", "AB": 0.005301325034481457, "sec": 68.95059156417847}
+{"case": "ARM/met2-met3/min-cut/B sym 1/1", "key": "36e08b9c3a50cb33", "AB": 0.005697959829810819, "sec": 55.421000242233276}
+{"case": "ARM/met2-met3/min-cut/B one 0.25/ref", "key": "40a9c97e799c07ec", "AB": 0.005646677529020312, "sec": 77.0594527721405}
+{"case": "ARM/met2-met3/min-cut/B sym 0.5/0.5", "key": "f0edf3c52659eada", "AB": 0.005048409794331902, "sec": 65.5410327911377}
+{"case": "ARM/met2-met3/min-cut/B one 0.5/ref", "key": "23865e8d69a75b1e", "AB": 0.00591551753839714, "sec": 67.18311619758606}
+{"case": "ARM/met2-met3/min-cut/B one 1/ref", "key": "d5392ed10b1ede57", "AB": 0.00622143344036685, "sec": 64.79807257652283}
+{"case": "ARM/met2-met3/min-cut/B sym 1.5/1.5", "key": "08440002b0941818", "AB": 0.006046055746161056, "sec": 60.95405054092407}
+{"case": "ARM/met2-met3/min-cut/B one 1.5/ref", "key": "865d11956759c7cf", "AB": 0.006367896569768779, "sec": 70.37714695930481}
+{"case": "ARM/met2-met3/min-cut/B sym 0/0", "key": "4d80a229d408a1bc", "AB": 0.003599491894847412, "sec": 156.05404019355774}
+{"case": "ARM/met2-met3/min-cut/B sym 3/3", "key": "d70ea4c754239ea1", "AB": 0.0064899684083406135, "sec": 67.73798394203186}
+{"case": "ARM/met2-met3/min-cut/B sym 2/2", "key": "ce0b6144bb8c9683", "AB": 0.006251111936384666, "sec": 71.14162063598633}
+{"case": "ARM/met2-met3/min-cut/B pair 0/1", "key": "f5f6c8e7fc0f7285", "AB": 0.004721981675390255, "sec": 58.88873028755188}
+{"case": "ARM/met2-met3/min-cut/B pair 0.5/2", "key": "1f1db334a1b59d2f", "AB": 0.005671025809611077, "sec": 58.46560788154602}
+{"case": "ARM/met2-met3/min-cut/B one 3/ref", "key": "f35cc731cccda4f0", "AB": 0.0065692958140182, "sec": 75.34150958061218}
+{"case": "ARM/met2-met3/min-cut/both A 1/1 B 1/1", "key": "17a7c50eb5b37bde", "AB": 0.0049263443946407064, "sec": 22.538623094558716}
+{"case": "ARM/met2-met3/min-cut/both A 0.5/0.5 B 2/2", "key": "32f0ecf2794de7dc", "AB": 0.004727965742263967, "sec": 22.438560724258423}
+{"case": "ARM/met2-met3/min-cut/B one 2/ref", "key": "b76351919f89cb13", "AB": 0.006477539609765383, "sec": 95.47003316879272}
+{"case": "ARM/met3-met4/open/A sym 0/0", "key": "a93588086575418d", "AB": 0.06578459904133895, "sec": 4.733020782470703}
+{"case": "ARM/met3-met4/open/ref", "key": "b185d9ebac382cf0", "AB": 0.29399824813804304, "sec": 5.4232892990112305}
+{"case": "ARM/met3-met4/open/A sym 0.25/0.25", "key": "b824b42c35a31399", "AB": 0.09272137511822107, "sec": 4.8735175132751465}
+{"case": "ARM/met3-met4/open/A one 0/ref", "key": "7f9811297df17d15", "AB": 0.18779673196366026, "sec": 5.3928282260894775}
+{"case": "ARM/met2-met3/min-cut/B pair 0.25/3", "key": "5830b6777aacdf52", "AB": 0.005549087190993584, "sec": 66.7441337108612}
+{"case": "ARM/met2-met3/min-cut/both A 0/ref B 0/ref", "key": "c116c749909a7d44", "AB": 0.004074171131136962, "sec": 41.57286524772644}
+{"case": "ARM/met3-met4/open/A one 0.25/ref", "key": "f43fc5d677a17306", "AB": 0.19812555488435007, "sec": 5.8870580196380615}
+{"case": "ARM/met3-met4/open/A sym 0.5/0.5", "key": "cd073a597a561f44", "AB": 0.11585681549833589, "sec": 6.668911457061768}
+{"case": "ARM/met3-met4/open/A one 0.5/ref", "key": "68e8005a617c7604", "AB": 0.20806776098513097, "sec": 6.305206060409546}
+{"case": "ARM/met3-met4/open/A one 1/ref", "key": "4c7be90417ca6c35", "AB": 0.22643413181450178, "sec": 5.884456157684326}
+{"case": "ARM/met3-met4/open/A sym 1/1", "key": "197051bc5a06cd49", "AB": 0.15576683671016736, "sec": 6.4701879024505615}
+{"case": "ARM/met3-met4/open/A sym 1.5/1.5", "key": "a948e368f0931035", "AB": 0.1893973767651233, "sec": 8.621597290039062}
+{"case": "ARM/met2-met3/min-cut/both A 0/ref B 1/1", "key": "a430b1dd3b27840d", "AB": 0.004464220174605453, "sec": 40.49648880958557}
+{"case": "ARM/met2-met3/min-cut/both A 1.5/1.5 B 1.5/1.5", "key": "bd332d36c14e3038", "AB": 0.0054662664541512, "sec": 33.43663787841797}
+{"case": "ARM/met3-met4/open/A sym 2/2", "key": "606a9f82afca9902", "AB": 0.21810155920481514, "sec": 6.834463357925415}
+{"case": "ARM/met3-met4/open/A one 2/ref", "key": "8c52c482e5c9cd19", "AB": 0.2564315716914419, "sec": 6.976185083389282}
+{"case": "ARM/met2-met3/min-cut/both A 2/2 B 0/ref", "key": "d8c5c6ca2606f650", "AB": 0.0048460365367979956, "sec": 42.14703893661499}
+{"case": "ARM/met3-met4/open/A one 1.5/ref", "key": "1b6ef8c4e06de4ca", "AB": 0.24246663468079685, "sec": 9.431597232818604}
+{"case": "ARM/met3-met4/open/A one 3/ref", "key": "e514b6b2114dcd8c", "AB": 0.27919168332569744, "sec": 6.634928464889526}
+{"case": "ARM/met3-met4/open/A pair 0/1", "key": "3f6614ab4e4ddb25", "AB": 0.113956425933885, "sec": 6.326525926589966}
+{"case": "ARM/met3-met4/open/A pair 0.5/2", "key": "84543a5548aa655f", "AB": 0.16845210274017716, "sec": 6.6408913135528564}
+{"case": "ARM/met3-met4/open/A pair 0.25/3", "key": "5eb9bfe52a3c9483", "AB": 0.18240534859374946, "sec": 6.93992018699646}
+{"case": "ARM/met3-met4/open/A pair 1/1.5", "key": "919cfe6249935ded", "AB": 0.1727457718790912, "sec": 6.712075710296631}
+{"case": "ARM/met3-met4/open/B sym 0/0", "key": "dd42fdfd0a83b1a7", "AB": 0.08830127425069015, "sec": 6.389307498931885}
+{"case": "ARM/met3-met4/open/A sym 3/3", "key": "48652a1185560d54", "AB": 0.2642293142733666, "sec": 10.85777235031128}
+{"case": "ARM/met3-met4/open/B sym 0.25/0.25", "key": "a8402e076185a580", "AB": 0.11699899629100839, "sec": 6.172048568725586}
+{"case": "ARM/met3-met4/open/B one 0/ref", "key": "b2e6b46659038b19", "AB": 0.2029524257931526, "sec": 8.097929000854492}
+{"case": "ARM/met3-met4/open/B one 0.25/ref", "key": "4cdd0ced7023b3a3", "AB": 0.21279441510788208, "sec": 6.9066808223724365}
+{"case": "ARM/met3-met4/open/B sym 0.5/0.5", "key": "283425fd73e503c9", "AB": 0.14050129455829719, "sec": 6.442811965942383}
+{"case": "ARM/met3-met4/open/B sym 1/1", "key": "68687de27067992a", "AB": 0.17889873479152185, "sec": 6.510115146636963}
+{"case": "ARM/met3-met4/open/B one 0.5/ref", "key": "64013ef14b4252fa", "AB": 0.22210581808035598, "sec": 7.09047532081604}
+{"case": "ARM/met3-met4/open/B one 1/ref", "key": "f5b2e39370633df2", "AB": 0.23890879760662856, "sec": 10.70585322380066}
+{"case": "ARM/met3-met4/open/B sym 1.5/1.5", "key": "963c2fe9178c4458", "AB": 0.20940144281594603, "sec": 6.263578176498413}
+{"case": "ARM/met3-met4/open/B sym 2/2", "key": "48c254efaf156987", "AB": 0.23413258194626796, "sec": 6.605208158493042}
+{"case": "ARM/met3-met4/open/B one 1.5/ref", "key": "fd015e033c9db09e", "AB": 0.2528894660191842, "sec": 7.1580893993377686}
+{"case": "ARM/met3-met4/open/B one 2/ref", "key": "b8643d299b889f6a", "AB": 0.2646248829616334, "sec": 7.25170111656189}
+{"case": "ARM/met3-met4/open/B one 3/ref", "key": "537f71957d6d0020", "AB": 0.2827458018144741, "sec": 7.296389818191528}
+{"case": "ARM/met3-met4/open/B sym 3/3", "key": "4609a92d791f282c", "AB": 0.27133363875617955, "sec": 9.03915786743164}
+{"case": "ARM/met3-met4/open/B pair 0/1", "key": "044d8ab117e0d81a", "AB": 0.138060688805324, "sec": 6.032665729522705}
+{"case": "ARM/met3-met4/open/B pair 0.5/2", "key": "02afd315b1a6db88", "AB": 0.18957152514710957, "sec": 7.231831789016724}
+{"case": "ARM/met3-met4/open/both A 1/1 B 1/1", "key": "f470b580207ac66c", "AB": 0.10296014994309163, "sec": 5.649155855178833}
+{"case": "ARM/met3-met4/open/B pair 0.25/3", "key": "9fe6efc6497c0972", "AB": 0.20016332436602968, "sec": 6.714961767196655}
+{"case": "ARM/met3-met4/open/both A 0/ref B 0/ref", "key": "517cca19125f4976", "AB": 0.13191621856001542, "sec": 6.483082056045532}
+{"case": "ARM/met3-met4/open/B pair 1/1.5", "key": "21b0722871cd0d93", "AB": 0.19436420026528858, "sec": 7.746033430099487}
+{"case": "ARM/met3-met4/open/both A 0/ref B 1/1", "key": "1bd7b4e815bff65e", "AB": 0.11765638889120637, "sec": 5.522757291793823}
+{"case": "ARM/met3-met4/open/both A 0.5/0.5 B 2/2", "key": "93e9eb924ae3b68b", "AB": 0.09747113352254733, "sec": 7.163159132003784}
+{"case": "ARM/met3-met4/open/both A 1.5/1.5 B 1.5/1.5", "key": "862942a52c9e2b1f", "AB": 0.14195723975761904, "sec": 4.801864147186279}
+{"case": "ARM/met3-met4/open/both A 2/2 B 0/ref", "key": "b989d8506346f14d", "AB": 0.1533043251716181, "sec": 7.83416485786438}
+{"case": "ARM/met3-met4/min-full/A sym 0/0", "key": "4655fdbfabfa27a2", "AB": 0.003141695440472392, "sec": 26.85761284828186}
+{"case": "ARM/met3-met4/min-full/A one 0/ref", "key": "cb5d63dff0edfb86", "AB": 0.006942821702004906, "sec": 29.310989141464233}
+{"case": "ARM/met3-met4/min-full/ref", "key": "58b9b4de525fb589", "AB": 0.010588835781352904, "sec": 30.943212270736694}
+{"case": "ARM/met3-met4/min-full/A sym 0.5/0.5", "key": "1736cd069afcf12c", "AB": 0.006426104397511422, "sec": 28.771376848220825}
+{"case": "ARM/met3-met4/min-full/A sym 0.25/0.25", "key": "4f2757b1151e5a24", "AB": 0.004964701210390164, "sec": 31.146453619003296}
+{"case": "ARM/met2-met3/min-cut/B pair 1/1.5", "key": "d9a702465a5055c5", "AB": 0.005889739005363104, "sec": 132.22041749954224}
+{"case": "ARM/met3-met4/min-full/A one 0.5/ref", "key": "b13450360434998c", "AB": 0.008506673355585926, "sec": 31.55827832221985}
+{"case": "ARM/met3-met4/min-full/A one 0.25/ref", "key": "00a7a9e3b62c3204", "AB": 0.007799356112426489, "sec": 40.13237977027893}
+{"case": "ARM/met3-met4/min-full/A sym 1/1", "key": "9934e1f3a07c1268", "AB": 0.008141157525169786, "sec": 26.796276807785034}
+{"case": "ARM/met3-met4/min-full/A sym 1.5/1.5", "key": "d6e667279e04b6e7", "AB": 0.008871560741460593, "sec": 28.251357555389404}
+{"case": "ARM/met3-met4/min-full/A one 1.5/ref", "key": "8c4634f69472a118", "AB": 0.00973911603451391, "sec": 28.68549370765686}
+{"case": "ARM/met3-met4/min-full/A sym 2/2", "key": "30da8db26654d7f9", "AB": 0.009229520420125469, "sec": 28.374825954437256}
+{"case": "ARM/met3-met4/min-full/A one 1/ref", "key": "7d7681f686b4f66b", "AB": 0.009366145143835575, "sec": 35.27706813812256}
+{"case": "ARM/met3-met4/min-full/A one 2/ref", "key": "a57fb13c0f0b2048", "AB": 0.009924065262000665, "sec": 32.60590100288391}
+{"case": "ARM/met3-met4/min-full/A sym 3/3", "key": "50747d4d57d18950", "AB": 0.009854983765932074, "sec": 34.01583790779114}
+{"case": "ARM/met3-met4/min-full/A pair 0/1", "key": "e0a9114b43dff2fc", "AB": 0.005719319924638641, "sec": 24.907119274139404}
+{"case": "ARM/met3-met4/min-full/A one 3/ref", "key": "15699b505e5cd2c7", "AB": 0.010248031458966198, "sec": 36.815077781677246}
+{"case": "ARM/met3-met4/min-full/A pair 0.5/2", "key": "151aa5a590d12d9d", "AB": 0.007852072492742189, "sec": 30.440959692001343}
+{"case": "ARM/met3-met4/min-full/A pair 0.25/3", "key": "b32b21c3f2587b6f", "AB": 0.007429607231073062, "sec": 28.51229214668274}
+{"case": "ARM/met3-met4/min-full/B sym 0/0", "key": "065c6762d98812a8", "AB": 0.0033909730428896964, "sec": 26.149524450302124}
+{"case": "ARM/met3-met4/min-full/A pair 1/1.5", "key": "9f55a17903c49116", "AB": 0.008494958600546193, "sec": 30.790481090545654}
+{"case": "ARM/met3-met4/min-full/B one 0/ref", "key": "f73dd595896b403c", "AB": 0.007019653354860694, "sec": 27.284543752670288}
+{"case": "ARM/met3-met4/min-full/B one 0.25/ref", "key": "3019d7781a5e7fd3", "AB": 0.007902969563861419, "sec": 26.111392498016357}
+{"case": "ARM/met3-met4/min-full/B sym 0.5/0.5", "key": "4dcb96939e639994", "AB": 0.006655091497588329, "sec": 30.200452089309692}
+{"case": "ARM/met3-met4/min-full/B sym 0.25/0.25", "key": "02acacf530f6fbf5", "AB": 0.005208499369801072, "sec": 43.74554777145386}
+{"case": "ARM/met3-met4/min-full/B one 0.5/ref", "key": "99acb44255532bdd", "AB": 0.008626647736660829, "sec": 28.80647611618042}
+{"case": "ARM/met3-met4/min-full/B sym 1/1", "key": "83e8bfaa769127ef", "AB": 0.008366660556500247, "sec": 29.614283800125122}
+{"case": "ARM/met3-met4/min-full/B one 1/ref", "key": "8aa907776af4a731", "AB": 0.009499655603357138, "sec": 29.963329553604126}
+{"case": "ARM/met3-met4/min-full/B sym 1.5/1.5", "key": "1da94b6d410bc252", "AB": 0.009075836747600888, "sec": 31.675007343292236}
+{"case": "ARM/met3-met4/min-full/B one 1.5/ref", "key": "1937483d9e83d57a", "AB": 0.00982796305311223, "sec": 31.343103885650635}
+{"case": "ARM/met3-met4/min-full/B one 2/ref", "key": "9e3081c8ba669890", "AB": 0.010006614386400773, "sec": 26.16266894340515}
+{"case": "ARM/met3-met4/min-full/B sym 2/2", "key": "bd22b80bd5ff65cf", "AB": 0.009448418422153613, "sec": 34.96708655357361}
+{"case": "ARM/met3-met4/min-full/B sym 3/3", "key": "635b105d9f3cf020", "AB": 0.009832789086780851, "sec": 29.351433992385864}
+{"case": "ARM/met3-met4/min-full/B pair 0/1", "key": "5e6ef28534a8894b", "AB": 0.005887831033384693, "sec": 28.642121076583862}
+{"case": "ARM/met3-met4/min-full/B pair 0.5/2", "key": "a67f5a25bdab3404", "AB": 0.008079518303747786, "sec": 28.18745994567871}
+{"case": "ARM/met3-met4/min-full/B one 3/ref", "key": "2e244f80ba8cb40e", "AB": 0.010204207636626973, "sec": 32.55167078971863}
+{"case": "ARM/met3-met4/min-full/B pair 1/1.5", "key": "ae293fea6cbaf85f", "AB": 0.008731606279178926, "sec": 31.915834188461304}
+{"case": "ARM/met3-met4/min-full/both A 1/1 B 1/1", "key": "3250a0e9b640dd78", "AB": 0.007253517783063668, "sec": 23.919267416000366}
+{"case": "ARM/met3-met4/min-full/both A 0/ref B 0/ref", "key": "5f73f9549d43b72c", "AB": 0.004652726324073901, "sec": 24.503725290298462}
+{"case": "ARM/met3-met4/min-full/B pair 0.25/3", "key": "e88bc2eb5332baed", "AB": 0.007470694438174354, "sec": 43.15929841995239}
+{"case": "ARM/met3-met4/min-full/both A 0.5/0.5 B 2/2", "key": "3aec2096c355a3b1", "AB": 0.006332247260567725, "sec": 27.27140998840332}
+{"case": "ARM/met3-met4/min-full/both A 0/ref B 1/1", "key": "b2080ce5f635a73e", "AB": 0.005666516454523209, "sec": 25.58632469177246}
+{"case": "ARM/met3-met4/min-full/both A 1.5/1.5 B 1.5/1.5", "key": "8c0844c1a6abf028", "AB": 0.008326186981315533, "sec": 25.433258295059204}
+{"case": "ARM/met3-met4/min-cut/A sym 0/0", "key": "d4c5d5671d315169", "AB": 0.006308499377652537, "sec": 18.6178138256073}
+{"case": "ARM/met3-met4/min-full/both A 2/2 B 0/ref", "key": "e7d54a08c57e245e", "AB": 0.006282773130661914, "sec": 30.240265607833862}
+{"case": "ARM/met3-met4/min-cut/A one 0/ref", "key": "064e25935c7f58fb", "AB": 0.008624886072346797, "sec": 21.890259504318237}
+{"case": "ARM/met3-met4/min-cut/ref", "key": "506d65cb6b1a3e0d", "AB": 0.010588835781352904, "sec": 30.496339082717896}
+{"case": "ARM/met3-met4/min-cut/A sym 0.5/0.5", "key": "81661f1bbd489dbd", "AB": 0.008309144032936068, "sec": 20.147543907165527}
+{"case": "ARM/met3-met4/min-cut/A one 0.25/ref", "key": "21233432d831def2", "AB": 0.009119445739962843, "sec": 27.28375768661499}
+{"case": "ARM/met3-met4/min-cut/A sym 1/1", "key": "a163c87a438ced5e", "AB": 0.009254471799243836, "sec": 21.330024242401123}
+{"case": "ARM/met3-met4/min-cut/A one 0.5/ref", "key": "2bc1c3e34ddc6bdb", "AB": 0.009492560302490734, "sec": 24.266536235809326}
+{"case": "ARM/met3-met4/min-cut/A sym 0.25/0.25", "key": "2de2ddc512fc7f93", "AB": 0.007496224932271938, "sec": 34.75975203514099}
+{"case": "ARM/met3-met4/min-cut/A sym 1.5/1.5", "key": "290615aea0c8ce67", "AB": 0.009690402605377534, "sec": 21.127257347106934}
+{"case": "ARM/met3-met4/min-cut/A one 1/ref", "key": "f96bc9cd9bee0ab0", "AB": 0.009931358567214022, "sec": 29.321828365325928}
+{"case": "ARM/met3-met4/min-cut/A one 1.5/ref", "key": "9e183d2973214766", "AB": 0.010151623234722925, "sec": 23.73510432243347}
+{"case": "ARM/met3-met4/min-cut/A sym 2/2", "key": "b3f5e4dbc8ebb15e", "AB": 0.009931684307499427, "sec": 21.36833906173706}
+{"case": "ARM/met3-met4/min-cut/A pair 0/1", "key": "75dafd00c880c350", "AB": 0.007908316861288638, "sec": 21.817802667617798}
+{"case": "ARM/met3-met4/min-cut/A one 3/ref", "key": "e1767435bddfd72d", "AB": 0.010470071995588606, "sec": 27.75183343887329}
+{"case": "ARM/met3-met4/min-cut/A pair 0.5/2", "key": "8772b9630eadb7b5", "AB": 0.00915318057371048, "sec": 22.26912832260132}
+{"case": "ARM/met3-met4/min-cut/A sym 3/3", "key": "8192a4dfab0e52b6", "AB": 0.010334431205716282, "sec": 31.73565649986267}
+{"case": "ARM/met3-met4/min-cut/A pair 0.25/3", "key": "ad8e0aba23169768", "AB": 0.008982464680155067, "sec": 24.668349266052246}
+{"case": "ARM/met3-met4/min-cut/A pair 1/1.5", "key": "2b9d838fa8d487f6", "AB": 0.009464526984489009, "sec": 22.059478521347046}
+{"case": "ARM/met3-met4/min-cut/B sym 0/0", "key": "a23d4cbc986fc1e4", "AB": 0.007715403246219595, "sec": 23.571627140045166}
+{"case": "ARM/met3-met4/min-cut/A one 2/ref", "key": "7d310e9d797799df", "AB": 0.010270453931709101, "sec": 41.95035099983215}
+{"case": "ARM/met3-met4/min-cut/B sym 0.25/0.25", "key": "da6d0428ad622187", "AB": 0.008596910548964049, "sec": 16.79467248916626}
+{"case": "ARM/met3-met4/min-cut/B one 0/ref", "key": "985db1ffd9f3bc2e", "AB": 0.009262379731138906, "sec": 22.734094619750977}
+{"case": "ARM/met3-met4/min-cut/B sym 0.5/0.5", "key": "52814bd7141f6677", "AB": 0.009206800553426436, "sec": 18.500122785568237}
+{"case": "ARM/met3-met4/min-cut/B one 0.25/ref", "key": "02b38cc835133fa6", "AB": 0.009647073686794074, "sec": 25.816481590270996}
+{"case": "ARM/met3-met4/min-cut/B one 0.5/ref", "key": "99323961a6e35527", "AB": 0.009929817849856448, "sec": 22.811290502548218}
+{"case": "ARM/met3-met4/min-cut/B sym 1/1", "key": "65a815658847bb59", "AB": 0.00989783765512555, "sec": 20.704030513763428}
+{"case": "ARM/met3-met4/min-cut/B one 1/ref", "key": "dbe0312e3673ccbc", "AB": 0.010261142737509497, "sec": 27.48563551902771}
+{"case": "ARM/met3-met4/min-cut/B sym 2/2", "key": "4512005668e0d7c7", "AB": 0.010331408904199096, "sec": 22.26334524154663}
+{"case": "ARM/met3-met4/min-cut/B one 1.5/ref", "key": "3218f705f1c0ebe1", "AB": 0.010398519192613405, "sec": 26.556138038635254}
+{"case": "ARM/met3-met4/min-cut/B sym 1.5/1.5", "key": "f62ba34bd6452115", "AB": 0.010189528393050023, "sec": 34.834521770477295}
+{"case": "ARM/met3-met4/min-cut/B pair 0/1", "key": "d5fc140032b88aad", "AB": 0.008862161361846168, "sec": 20.69958782196045}
+{"case": "ARM/met3-met4/min-cut/B one 2/ref", "key": "8550e219d51a64d0", "AB": 0.010461352930842284, "sec": 26.980371236801147}
+{"case": "ARM/met3-met4/min-cut/B one 3/ref", "key": "132467a388301c4d", "AB": 0.010520560399627767, "sec": 27.81032943725586}
+{"case": "ARM/met3-met4/min-cut/B pair 0.5/2", "key": "176db8d650a2106f", "AB": 0.009796605483396854, "sec": 23.71754217147827}
+{"case": "ARM/met3-met4/min-cut/both A 1/1 B 1/1", "key": "a89e20b401c4a3d9", "AB": 0.008744297302689533, "sec": 15.535485982894897}
+{"case": "ARM/met3-met4/min-cut/both A 0.5/0.5 B 2/2", "key": "8a66ae505c5d53cf", "AB": 0.008177388698943642, "sec": 15.250356197357178}
+{"case": "ARM/met3-met4/min-cut/B pair 0.25/3", "key": "2cf2b22501a662ee", "AB": 0.0095552371534936, "sec": 24.39155602455139}
+{"case": "ARM/met3-met4/min-cut/B sym 3/3", "key": "25e4813fef8b5b50", "AB": 0.01045745524172171, "sec": 39.8702437877655}
+{"case": "ARM/met3-met4/min-cut/B pair 1/1.5", "key": "cc06e928896e043c", "AB": 0.010030131343634691, "sec": 24.455411672592163}
+{"case": "ARM/met3-met4/min-cut/both A 0/ref B 0/ref", "key": "16906a93d48e1fbd", "AB": 0.007385961925685564, "sec": 19.989647150039673}
+{"case": "ARM/met3-met4/min-cut/both A 0/ref B 1/1", "key": "2191c9f7bce9c02d", "AB": 0.007957790579223252, "sec": 17.40628457069397}
+{"case": "ARM/met3-met4/min-cut/both A 1.5/1.5 B 1.5/1.5", "key": "afa00c3e0157f864", "AB": 0.009404004650769949, "sec": 12.66677474975586}
+{"case": "ARM/met3-met4/min-cut/both A 2/2 B 0/ref", "key": "a1de3b6c5f43f77f", "AB": 0.00863497873946816, "sec": 15.241020917892456}

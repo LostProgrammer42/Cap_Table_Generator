@@ -1,0 +1,313 @@
+END study: 975 of 975 cases solved.  c = per-um value from stop|stop r=1.5/3 (as the captable).
+Per end = (C_AB - c*r)/2 in fF, and as an equivalent length (per end / c, um).  pex today adds 0 per end.
+'pex today / FastCap2' = c*r / C_AB (what pex gives now, with no end term).
+
+===== li1  (min width 0.17, min spacing 0.17)
+  s 0.17   c = 0.08939 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.028     0.022     0.015     0.007     0.005     0.005
+    A+0.25|A+0.25        0.096     0.096     0.093     0.089               0.091
+    A+0.5|A+0.5          0.123     0.126     0.128     0.129               0.135
+    A+1|A+1              0.145     0.153     0.161     0.168               0.182
+    A+2|A+2              0.160     0.173     0.187     0.201               0.224
+    A+4|A+4              0.169     0.184     0.202     0.222               0.252
+    pex today / FastCap2: stop|stop r0.15: 0.73,  stop|stop r0.3: 0.87,  A+1|A+1 r0.15: 0.34,  A+1|A+1 r0.3: 0.50,  A+4|A+4 r0.15: 0.31,  A+4|A+4 r0.3: 0.45
+    check r=0.3: stop|A+1 FastCap2 0.04332 vs ends added 0.04248 (-1.9%);  staggered A+1|B+1 0.06149 vs A+1|A+1 0.05417 (-11.9%)
+    check r=1.2: stop|A+1 FastCap2 0.12330 vs ends added 0.12292 (-0.3%);  staggered A+1|B+1 0.14001 vs A+1|A+1 0.13736 (-1.9%)
+    wide A (2x): c = 0.09319;  A+1 per end r=0.3: 0.153 um (min width 0.153),  r=1.2: 0.167 um (min width 0.168)
+  s 0.255  c = 0.06859 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.025     0.017     0.007    -0.004    -0.006    -0.006
+    A+0.25|A+0.25        0.098     0.097     0.093     0.087               0.090
+    A+0.5|A+0.5          0.133     0.137     0.139     0.138               0.146
+    A+1|A+1              0.163     0.174     0.183     0.192               0.209
+    A+2|A+2              0.186     0.201     0.219     0.237               0.266
+    A+4|A+4              0.199     0.218     0.241     0.267               0.305
+    pex today / FastCap2: stop|stop r0.15: 0.75,  stop|stop r0.3: 0.90,  A+1|A+1 r0.15: 0.31,  A+1|A+1 r0.3: 0.46,  A+4|A+4 r0.15: 0.27,  A+4|A+4 r0.3: 0.41
+    check r=0.3: stop|A+1 FastCap2 0.03445 vs ends added 0.03367 (-2.2%);  staggered A+1|B+1 0.05125 vs A+1|A+1 0.04438 (-13.4%)
+    check r=1.2: stop|A+1 FastCap2 0.09556 vs ends added 0.09522 (-0.4%);  staggered A+1|B+1 0.11108 vs A+1|A+1 0.10861 (-2.2%)
+    wide A (2x): c = 0.07209;  A+1 per end r=0.3: 0.173 um (min width 0.174),  r=1.2: 0.191 um (min width 0.192)
+  s 0.425  c = 0.04899 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.019     0.007    -0.009    -0.026    -0.029    -0.029
+    A+0.25|A+0.25        0.093     0.090     0.082     0.073               0.076
+    A+0.5|A+0.5          0.136     0.140     0.140     0.139               0.149
+    A+1|A+1              0.181     0.193     0.205     0.215               0.237
+    A+2|A+2              0.216     0.237     0.259     0.283               0.323
+    A+4|A+4              0.237     0.263     0.294     0.329               0.384
+    pex today / FastCap2: stop|stop r0.15: 0.80,  stop|stop r0.3: 0.96,  A+1|A+1 r0.15: 0.29,  A+1|A+1 r0.3: 0.44,  A+4|A+4 r0.15: 0.24,  A+4|A+4 r0.3: 0.36
+    check r=0.3: stop|A+1 FastCap2 0.02516 vs ends added 0.02448 (-2.7%);  staggered A+1|B+1 0.03993 vs A+1|A+1 0.03362 (-15.8%)
+    check r=1.2: stop|A+1 FastCap2 0.06837 vs ends added 0.06806 (-0.5%);  staggered A+1|B+1 0.08208 vs A+1|A+1 0.07985 (-2.7%)
+    wide A (2x): c = 0.05201;  A+1 per end r=0.3: 0.194 um (min width 0.193),  r=1.2: 0.215 um (min width 0.215)
+  s 0.68   c = 0.03527 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.010    -0.008    -0.033    -0.058    -0.064    -0.064
+    A+0.25|A+0.25        0.080     0.073     0.059     0.044               0.046
+    A+0.5|A+0.5          0.128     0.129     0.127     0.121               0.133
+    A+1|A+1              0.186     0.199     0.212     0.223               0.252
+    A+2|A+2              0.238     0.263     0.291     0.322               0.374
+    A+4|A+4              0.271     0.304     0.345     0.390               0.470
+    pex today / FastCap2: stop|stop r0.15: 0.88,  stop|stop r0.3: 1.06,  A+1|A+1 r0.15: 0.29,  A+1|A+1 r0.3: 0.43,  A+4|A+4 r0.15: 0.22,  A+4|A+4 r0.3: 0.33
+    check r=0.3: stop|A+1 FastCap2 0.01791 vs ends added 0.01733 (-3.2%);  staggered A+1|B+1 0.03032 vs A+1|A+1 0.02464 (-18.7%)
+    check r=1.2: stop|A+1 FastCap2 0.04839 vs ends added 0.04812 (-0.6%);  staggered A+1|B+1 0.06006 vs A+1|A+1 0.05804 (-3.4%)
+    wide A (2x): c = 0.03760;  A+1 per end r=0.3: 0.202 um (min width 0.199),  r=1.2: 0.226 um (min width 0.223)
+  s 2      c = 0.01341 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop           -0.009    -0.040    -0.090    -0.152    -0.169    -0.169
+    A+0.25|A+0.25        0.047     0.026    -0.009    -0.053              -0.046
+    A+0.5|A+0.5          0.091     0.080     0.060     0.035               0.064
+    A+1|A+1              0.161     0.168     0.172     0.179               0.248
+    A+2|A+2              0.254     0.284     0.322     0.373               0.499
+    A+4|A+4              0.340     0.391     0.462     0.554               0.740
+    pex today / FastCap2: stop|stop r0.15: 1.14,  stop|stop r0.3: 1.36,  A+1|A+1 r0.15: 0.32,  A+1|A+1 r0.3: 0.47,  A+4|A+4 r0.15: 0.18,  A+4|A+4 r0.3: 0.28
+    check r=0.3: stop|A+1 FastCap2 0.00598 vs ends added 0.00574 (-4.1%);  staggered A+1|B+1 0.01162 vs A+1|A+1 0.00853 (-26.6%)
+    check r=1.2: stop|A+1 FastCap2 0.01660 vs ends added 0.01645 (-0.9%);  staggered A+1|B+1 0.02234 vs A+1|A+1 0.02088 (-6.5%)
+    wide A (2x): c = 0.01452;  A+1 per end r=0.3: 0.174 um (min width 0.168),  r=1.2: 0.188 um (min width 0.179)
+
+===== met1  (min width 0.14, min spacing 0.14)
+  s 0.14   c = 0.14772 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.041     0.038     0.033     0.028     0.027     0.027
+    A+0.25|A+0.25        0.105     0.105     0.104     0.102               0.103
+    A+0.5|A+0.5          0.126     0.129     0.131     0.132               0.137
+    A+1|A+1              0.142     0.148     0.154     0.160               0.171
+    A+2|A+2              0.153     0.162     0.172     0.184               0.203
+    A+4|A+4              0.160     0.171     0.185     0.201               0.227
+    pex today / FastCap2: stop|stop r0.15: 0.64,  stop|stop r0.3: 0.80,  A+1|A+1 r0.15: 0.35,  A+1|A+1 r0.3: 0.50,  A+4|A+4 r0.15: 0.32,  A+4|A+4 r0.3: 0.47
+    check r=0.3: stop|A+1 FastCap2 0.07294 vs ends added 0.07173 (-1.7%);  staggered A+1|B+1 0.09773 vs A+1|A+1 0.08797 (-10.0%)
+    check r=1.2: stop|A+1 FastCap2 0.20576 vs ends added 0.20515 (-0.3%);  staggered A+1|B+1 0.22856 vs A+1|A+1 0.22464 (-1.7%)
+    wide A (2x): c = 0.15110;  A+1 per end r=0.3: 0.148 um (min width 0.148),  r=1.2: 0.160 um (min width 0.160)
+  s 0.21   c = 0.10875 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.043     0.039     0.033     0.026     0.024     0.024
+    A+0.25|A+0.25        0.115     0.115     0.113     0.110               0.112
+    A+0.5|A+0.5          0.144     0.148     0.150     0.151               0.157
+    A+1|A+1              0.168     0.176     0.184     0.191               0.205
+    A+2|A+2              0.185     0.197     0.211     0.226               0.250
+    A+4|A+4              0.196     0.210     0.229     0.250               0.282
+    pex today / FastCap2: stop|stop r0.15: 0.63,  stop|stop r0.3: 0.79,  A+1|A+1 r0.15: 0.31,  A+1|A+1 r0.3: 0.46,  A+4|A+4 r0.15: 0.28,  A+4|A+4 r0.3: 0.42
+    check r=0.3: stop|A+1 FastCap2 0.05708 vs ends added 0.05595 (-2.0%);  staggered A+1|B+1 0.07996 vs A+1|A+1 0.07085 (-11.4%)
+    check r=1.2: stop|A+1 FastCap2 0.15469 vs ends added 0.15412 (-0.4%);  staggered A+1|B+1 0.17578 vs A+1|A+1 0.17214 (-2.1%)
+    wide A (2x): c = 0.11190;  A+1 per end r=0.3: 0.176 um (min width 0.176),  r=1.2: 0.191 um (min width 0.191)
+  s 0.35   c = 0.07474 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.042     0.035     0.025     0.015     0.013     0.013
+    A+0.25|A+0.25        0.120     0.119     0.115     0.110               0.112
+    A+0.5|A+0.5          0.160     0.164     0.167     0.167               0.175
+    A+1|A+1              0.198     0.209     0.219     0.229               0.248
+    A+2|A+2              0.227     0.244     0.263     0.284               0.318
+    A+4|A+4              0.245     0.266     0.292     0.323               0.371
+    pex today / FastCap2: stop|stop r0.15: 0.64,  stop|stop r0.3: 0.81,  A+1|A+1 r0.15: 0.27,  A+1|A+1 r0.3: 0.42,  A+4|A+4 r0.15: 0.23,  A+4|A+4 r0.3: 0.36
+    check r=0.3: stop|A+1 FastCap2 0.04162 vs ends added 0.04061 (-2.4%);  staggered A+1|B+1 0.06192 vs A+1|A+1 0.05364 (-13.4%)
+    check r=1.2: stop|A+1 FastCap2 0.10842 vs ends added 0.10791 (-0.5%);  staggered A+1|B+1 0.12716 vs A+1|A+1 0.12392 (-2.5%)
+    wide A (2x): c = 0.07756;  A+1 per end r=0.3: 0.209 um (min width 0.209),  r=1.2: 0.229 um (min width 0.229)
+  s 0.56   c = 0.05307 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.036     0.024     0.009    -0.007    -0.010    -0.010
+    A+0.25|A+0.25        0.114     0.111     0.104     0.095               0.097
+    A+0.5|A+0.5          0.162     0.166     0.167     0.166               0.176
+    A+1|A+1              0.217     0.230     0.242     0.254               0.278
+    A+2|A+2              0.262     0.284     0.309     0.337               0.382
+    A+4|A+4              0.292     0.321     0.356     0.398               0.465
+    pex today / FastCap2: stop|stop r0.15: 0.68,  stop|stop r0.3: 0.86,  A+1|A+1 r0.15: 0.26,  A+1|A+1 r0.3: 0.39,  A+4|A+4 r0.15: 0.20,  A+4|A+4 r0.3: 0.32
+    check r=0.3: stop|A+1 FastCap2 0.03031 vs ends added 0.02941 (-3.0%);  staggered A+1|B+1 0.04784 vs A+1|A+1 0.04031 (-15.8%)
+    check r=1.2: stop|A+1 FastCap2 0.07724 vs ends added 0.07680 (-0.6%);  staggered A+1|B+1 0.09349 vs A+1|A+1 0.09063 (-3.1%)
+    wide A (2x): c = 0.05547;  A+1 per end r=0.3: 0.231 um (min width 0.230),  r=1.2: 0.255 um (min width 0.254)
+  s 2      c = 0.01829 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.011    -0.015    -0.057    -0.110    -0.124    -0.124
+    A+0.25|A+0.25        0.074     0.058     0.028    -0.008              -0.003
+    A+0.5|A+0.5          0.123     0.116     0.101     0.081               0.107
+    A+1|A+1              0.202     0.211     0.218     0.228               0.291
+    A+2|A+2              0.306     0.337     0.376     0.428               0.546
+    A+4|A+4              0.404     0.457     0.529     0.622               0.806
+    pex today / FastCap2: stop|stop r0.15: 0.88,  stop|stop r0.3: 1.11,  A+1|A+1 r0.15: 0.27,  A+1|A+1 r0.3: 0.42,  A+4|A+4 r0.15: 0.16,  A+4|A+4 r0.3: 0.25
+    check r=0.3: stop|A+1 FastCap2 0.00946 vs ends added 0.00907 (-4.1%);  staggered A+1|B+1 0.01747 vs A+1|A+1 0.01320 (-24.5%)
+    check r=1.2: stop|A+1 FastCap2 0.02436 vs ends added 0.02412 (-1.0%);  staggered A+1|B+1 0.03232 vs A+1|A+1 0.03030 (-6.2%)
+    wide A (2x): c = 0.01938;  A+1 per end r=0.3: 0.217 um (min width 0.211),  r=1.2: 0.236 um (min width 0.228)
+
+===== met2  (min width 0.14, min spacing 0.14)
+  s 0.14   c = 0.14403 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.042     0.038     0.034     0.028     0.027     0.027
+    A+0.25|A+0.25        0.106     0.106     0.104     0.102               0.103
+    A+0.5|A+0.5          0.126     0.129     0.131     0.132               0.137
+    A+1|A+1              0.142     0.148     0.155     0.161               0.172
+    A+2|A+2              0.154     0.163     0.174     0.186               0.206
+    A+4|A+4              0.162     0.173     0.187     0.205               0.235
+    pex today / FastCap2: stop|stop r0.15: 0.64,  stop|stop r0.3: 0.80,  A+1|A+1 r0.15: 0.34,  A+1|A+1 r0.3: 0.50,  A+4|A+4 r0.15: 0.32,  A+4|A+4 r0.3: 0.46
+    check r=0.3: stop|A+1 FastCap2 0.07128 vs ends added 0.07005 (-1.7%);  staggered A+1|B+1 0.09585 vs A+1|A+1 0.08590 (-10.4%)
+    check r=1.2: stop|A+1 FastCap2 0.20075 vs ends added 0.20007 (-0.3%);  staggered A+1|B+1 0.22342 vs A+1|A+1 0.21918 (-1.9%)
+    wide A (2x): c = 0.14729;  A+1 per end r=0.3: 0.148 um (min width 0.148),  r=1.2: 0.160 um (min width 0.161)
+  s 0.21   c = 0.10618 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.044     0.039     0.033     0.026     0.024     0.024
+    A+0.25|A+0.25        0.116     0.116     0.114     0.110               0.111
+    A+0.5|A+0.5          0.145     0.148     0.150     0.151               0.158
+    A+1|A+1              0.169     0.176     0.184     0.192               0.207
+    A+2|A+2              0.186     0.198     0.212     0.228               0.255
+    A+4|A+4              0.198     0.213     0.232     0.256               0.292
+    pex today / FastCap2: stop|stop r0.15: 0.63,  stop|stop r0.3: 0.79,  A+1|A+1 r0.15: 0.31,  A+1|A+1 r0.3: 0.46,  A+4|A+4 r0.15: 0.27,  A+4|A+4 r0.3: 0.41
+    check r=0.3: stop|A+1 FastCap2 0.05590 vs ends added 0.05474 (-2.1%);  staggered A+1|B+1 0.07859 vs A+1|A+1 0.06931 (-11.8%)
+    check r=1.2: stop|A+1 FastCap2 0.15117 vs ends added 0.15053 (-0.4%);  staggered A+1|B+1 0.17216 vs A+1|A+1 0.16821 (-2.3%)
+    wide A (2x): c = 0.10925;  A+1 per end r=0.3: 0.176 um (min width 0.176),  r=1.2: 0.191 um (min width 0.192)
+  s 0.35   c = 0.07315 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.042     0.035     0.026     0.014     0.012     0.012
+    A+0.25|A+0.25        0.120     0.119     0.116     0.109               0.112
+    A+0.5|A+0.5          0.161     0.165     0.167     0.167               0.176
+    A+1|A+1              0.199     0.210     0.220     0.230               0.250
+    A+2|A+2              0.229     0.246     0.265     0.287               0.325
+    A+4|A+4              0.249     0.271     0.298     0.331               0.387
+    pex today / FastCap2: stop|stop r0.15: 0.64,  stop|stop r0.3: 0.81,  A+1|A+1 r0.15: 0.27,  A+1|A+1 r0.3: 0.42,  A+4|A+4 r0.15: 0.23,  A+4|A+4 r0.3: 0.36
+    check r=0.3: stop|A+1 FastCap2 0.04087 vs ends added 0.03984 (-2.5%);  staggered A+1|B+1 0.06106 vs A+1|A+1 0.05261 (-13.8%)
+    check r=1.2: stop|A+1 FastCap2 0.10620 vs ends added 0.10563 (-0.5%);  staggered A+1|B+1 0.12492 vs A+1|A+1 0.12139 (-2.8%)
+    wide A (2x): c = 0.07592;  A+1 per end r=0.3: 0.210 um (min width 0.210),  r=1.2: 0.229 um (min width 0.230)
+  s 0.56   c = 0.05227 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.037     0.025     0.010    -0.007    -0.011    -0.011
+    A+0.25|A+0.25        0.115     0.111     0.104     0.094               0.097
+    A+0.5|A+0.5          0.163     0.167     0.168     0.166               0.177
+    A+1|A+1              0.218     0.231     0.243     0.255               0.281
+    A+2|A+2              0.265     0.287     0.313     0.341               0.392
+    A+4|A+4              0.298     0.327     0.365     0.410               0.486
+    pex today / FastCap2: stop|stop r0.15: 0.67,  stop|stop r0.3: 0.86,  A+1|A+1 r0.15: 0.26,  A+1|A+1 r0.3: 0.39,  A+4|A+4 r0.15: 0.20,  A+4|A+4 r0.3: 0.31
+    check r=0.3: stop|A+1 FastCap2 0.02998 vs ends added 0.02906 (-3.1%);  staggered A+1|B+1 0.04752 vs A+1|A+1 0.03980 (-16.2%)
+    check r=1.2: stop|A+1 FastCap2 0.07615 vs ends added 0.07566 (-0.6%);  staggered A+1|B+1 0.09249 vs A+1|A+1 0.08935 (-3.4%)
+    wide A (2x): c = 0.05467;  A+1 per end r=0.3: 0.232 um (min width 0.231),  r=1.2: 0.255 um (min width 0.255)
+  s 2      c = 0.01902 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.012    -0.014    -0.055    -0.109    -0.123    -0.123
+    A+0.25|A+0.25        0.076     0.059     0.030    -0.007              -0.000
+    A+0.5|A+0.5          0.125     0.118     0.103     0.083               0.111
+    A+1|A+1              0.205     0.214     0.221     0.232               0.299
+    A+2|A+2              0.311     0.342     0.383     0.438               0.567
+    A+4|A+4              0.417     0.472     0.548     0.650               0.856
+    pex today / FastCap2: stop|stop r0.15: 0.86,  stop|stop r0.3: 1.10,  A+1|A+1 r0.15: 0.27,  A+1|A+1 r0.3: 0.41,  A+4|A+4 r0.15: 0.15,  A+4|A+4 r0.3: 0.24
+    check r=0.3: stop|A+1 FastCap2 0.00992 vs ends added 0.00951 (-4.2%);  staggered A+1|B+1 0.01839 vs A+1|A+1 0.01383 (-24.8%)
+    check r=1.2: stop|A+1 FastCap2 0.02544 vs ends added 0.02516 (-1.1%);  staggered A+1|B+1 0.03388 vs A+1|A+1 0.03164 (-6.6%)
+    wide A (2x): c = 0.02016;  A+1 per end r=0.3: 0.220 um (min width 0.214),  r=1.2: 0.240 um (min width 0.232)
+
+===== met3  (min width 0.3, min spacing 0.3)
+  s 0.3    c = 0.14687 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.100     0.097     0.093     0.086     0.085     0.085
+    A+0.25|A+0.25        0.184     0.185     0.183     0.180               0.182
+    A+0.5|A+0.5          0.227     0.231     0.232     0.233               0.239
+    A+1|A+1              0.267     0.275     0.282     0.289               0.304
+    A+2|A+2              0.297     0.309     0.323     0.338               0.367
+    A+4|A+4              0.318     0.334     0.353     0.378               0.419
+    pex today / FastCap2: stop|stop r0.15: 0.43,  stop|stop r0.3: 0.61,  A+1|A+1 r0.15: 0.22,  A+1|A+1 r0.3: 0.35,  A+4|A+4 r0.15: 0.19,  A+4|A+4 r0.3: 0.31
+    check r=0.3: stop|A+1 FastCap2 0.10044 vs ends added 0.09868 (-1.8%);  staggered A+1|B+1 0.13691 vs A+1|A+1 0.12479 (-8.9%)
+    check r=1.2: stop|A+1 FastCap2 0.23238 vs ends added 0.23136 (-0.4%);  staggered A+1|B+1 0.26713 vs A+1|A+1 0.26107 (-2.3%)
+    wide A (2x): c = 0.15009;  A+1 per end r=0.3: 0.276 um (min width 0.275),  r=1.2: 0.290 um (min width 0.289)
+  s 0.45   c = 0.10715 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.107     0.104     0.098     0.090     0.088     0.088
+    A+0.25|A+0.25        0.196     0.197     0.195     0.190               0.192
+    A+0.5|A+0.5          0.249     0.254     0.256     0.256               0.263
+    A+1|A+1              0.306     0.316     0.325     0.334               0.353
+    A+2|A+2              0.352     0.368     0.386     0.406               0.443
+    A+4|A+4              0.384     0.405     0.432     0.464               0.520
+    pex today / FastCap2: stop|stop r0.15: 0.41,  stop|stop r0.3: 0.59,  A+1|A+1 r0.15: 0.20,  A+1|A+1 r0.3: 0.32,  A+4|A+4 r0.15: 0.16,  A+4|A+4 r0.3: 0.27
+    check r=0.3: stop|A+1 FastCap2 0.07883 vs ends added 0.07714 (-2.1%);  staggered A+1|B+1 0.11122 vs A+1|A+1 0.09990 (-10.2%)
+    check r=1.2: stop|A+1 FastCap2 0.17488 vs ends added 0.17399 (-0.5%);  staggered A+1|B+1 0.20559 vs A+1|A+1 0.20016 (-2.6%)
+    wide A (2x): c = 0.10959;  A+1 per end r=0.3: 0.320 um (min width 0.316),  r=1.2: 0.338 um (min width 0.334)
+  s 0.75   c = 0.07231 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.110     0.105     0.095     0.083     0.080     0.080
+    A+0.25|A+0.25        0.201     0.200     0.197     0.190               0.191
+    A+0.5|A+0.5          0.263     0.268     0.271     0.271               0.279
+    A+1|A+1              0.342     0.355     0.368     0.379               0.404
+    A+2|A+2              0.416     0.438     0.464     0.492               0.541
+    A+4|A+4              0.472     0.504     0.542     0.588               0.673
+    pex today / FastCap2: stop|stop r0.15: 0.40,  stop|stop r0.3: 0.59,  A+1|A+1 r0.15: 0.18,  A+1|A+1 r0.3: 0.30,  A+4|A+4 r0.15: 0.14,  A+4|A+4 r0.3: 0.23
+    check r=0.3: stop|A+1 FastCap2 0.05645 vs ends added 0.05498 (-2.6%);  staggered A+1|B+1 0.08350 vs A+1|A+1 0.07309 (-12.5%)
+    check r=1.2: stop|A+1 FastCap2 0.12096 vs ends added 0.12016 (-0.7%);  staggered A+1|B+1 0.14623 vs A+1|A+1 0.14157 (-3.2%)
+    wide A (2x): c = 0.07483;  A+1 per end r=0.3: 0.360 um (min width 0.355),  r=1.2: 0.385 um (min width 0.379)
+  s 1.2    c = 0.05034 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.105     0.096     0.080     0.060     0.054     0.054
+    A+0.25|A+0.25        0.193     0.189     0.180     0.168               0.171
+    A+0.5|A+0.5          0.258     0.261     0.261     0.258               0.271
+    A+1|A+1              0.353     0.367     0.380     0.394               0.428
+    A+2|A+2              0.459     0.487     0.519     0.557               0.626
+    A+4|A+4              0.550     0.591     0.643     0.707               0.824
+    pex today / FastCap2: stop|stop r0.15: 0.42,  stop|stop r0.3: 0.61,  A+1|A+1 r0.15: 0.18,  A+1|A+1 r0.3: 0.29,  A+4|A+4 r0.15: 0.12,  A+4|A+4 r0.3: 0.20
+    check r=0.3: stop|A+1 FastCap2 0.03965 vs ends added 0.03840 (-3.1%);  staggered A+1|B+1 0.06121 vs A+1|A+1 0.05201 (-15.0%)
+    check r=1.2: stop|A+1 FastCap2 0.08389 vs ends added 0.08323 (-0.8%);  staggered A+1|B+1 0.10422 vs A+1|A+1 0.10005 (-4.0%)
+    wide A (2x): c = 0.05262;  A+1 per end r=0.3: 0.374 um (min width 0.367),  r=1.2: 0.402 um (min width 0.394)
+  s 2      c = 0.03322 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.094     0.081     0.056     0.023     0.014     0.014
+    A+0.25|A+0.25        0.177     0.169     0.152     0.130               0.136
+    A+0.5|A+0.5          0.241     0.241     0.234     0.224               0.246
+    A+1|A+1              0.344     0.356     0.368     0.381               0.433
+    A+2|A+2              0.481     0.512     0.551     0.601               0.705
+    A+4|A+4              0.624     0.675     0.745     0.836               1.011
+    pex today / FastCap2: stop|stop r0.15: 0.44,  stop|stop r0.3: 0.65,  A+1|A+1 r0.15: 0.18,  A+1|A+1 r0.3: 0.30,  A+4|A+4 r0.15: 0.11,  A+4|A+4 r0.3: 0.18
+    check r=0.3: stop|A+1 FastCap2 0.02539 vs ends added 0.02449 (-3.5%);  staggered A+1|B+1 0.04089 vs A+1|A+1 0.03361 (-17.8%)
+    check r=1.2: stop|A+1 FastCap2 0.05381 vs ends added 0.05329 (-1.0%);  staggered A+1|B+1 0.06886 vs A+1|A+1 0.06518 (-5.3%)
+    wide A (2x): c = 0.03502;  A+1 per end r=0.3: 0.366 um (min width 0.356),  r=1.2: 0.394 um (min width 0.381)
+
+===== met4  (min width 0.3, min spacing 0.3)
+  s 0.3    c = 0.26003 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.124     0.125     0.125     0.123     0.123     0.123
+    A+0.25|A+0.25        0.212     0.215     0.216     0.216               0.218
+    A+0.5|A+0.5          0.256     0.262     0.266     0.268               0.273
+    A+1|A+1              0.296     0.306     0.314     0.322               0.334
+    A+2|A+2              0.325     0.339     0.353     0.368               0.390
+    A+4|A+4              0.344     0.361     0.379     0.401               0.433
+    pex today / FastCap2: stop|stop r0.15: 0.38,  stop|stop r0.3: 0.54,  A+1|A+1 r0.15: 0.20,  A+1|A+1 r0.3: 0.33,  A+4|A+4 r0.15: 0.18,  A+4|A+4 r0.3: 0.29
+    check r=0.3: stop|A+1 FastCap2 0.19377 vs ends added 0.19013 (-1.9%);  staggered A+1|B+1 0.25869 vs A+1|A+1 0.23701 (-8.4%)
+    check r=1.2: stop|A+1 FastCap2 0.42976 vs ends added 0.42773 (-0.5%);  staggered A+1|B+1 0.49042 vs A+1|A+1 0.47966 (-2.2%)
+    wide A (2x): c = 0.26321;  A+1 per end r=0.3: 0.309 um (min width 0.306),  r=1.2: 0.326 um (min width 0.322)
+  s 0.45   c = 0.18703 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.142     0.144     0.143     0.141     0.141     0.141
+    A+0.25|A+0.25        0.237     0.241     0.243     0.243               0.243
+    A+0.5|A+0.5          0.292     0.300     0.305     0.309               0.313
+    A+1|A+1              0.350     0.363     0.374     0.385               0.398
+    A+2|A+2              0.395     0.414     0.432     0.452               0.480
+    A+4|A+4              0.425     0.448     0.474     0.503               0.545
+    pex today / FastCap2: stop|stop r0.15: 0.34,  stop|stop r0.3: 0.51,  A+1|A+1 r0.15: 0.18,  A+1|A+1 r0.3: 0.29,  A+4|A+4 r0.15: 0.15,  A+4|A+4 r0.3: 0.25
+    check r=0.3: stop|A+1 FastCap2 0.15436 vs ends added 0.15090 (-2.2%);  staggered A+1|B+1 0.21173 vs A+1|A+1 0.19179 (-9.4%)
+    check r=1.2: stop|A+1 FastCap2 0.32459 vs ends added 0.32281 (-0.5%);  staggered A+1|B+1 0.37762 vs A+1|A+1 0.36829 (-2.5%)
+    wide A (2x): c = 0.18917;  A+1 per end r=0.3: 0.368 um (min width 0.363),  r=1.2: 0.391 um (min width 0.385)
+  s 0.75   c = 0.12452 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.161     0.164     0.163     0.160     0.160     0.160
+    A+0.25|A+0.25        0.261     0.266     0.269     0.269               0.269
+    A+0.5|A+0.5          0.328     0.338     0.346     0.351               0.356
+    A+1|A+1              0.411     0.428     0.444     0.458               0.475
+    A+2|A+2              0.487     0.513     0.540     0.567               0.602
+    A+4|A+4              0.542     0.575     0.612     0.653               0.715
+    pex today / FastCap2: stop|stop r0.15: 0.32,  stop|stop r0.3: 0.48,  A+1|A+1 r0.15: 0.15,  A+1|A+1 r0.3: 0.26,  A+4|A+4 r0.15: 0.12,  A+4|A+4 r0.3: 0.21
+    check r=0.3: stop|A+1 FastCap2 0.11415 vs ends added 0.11109 (-2.7%);  staggered A+1|B+1 0.16203 vs A+1|A+1 0.14405 (-11.1%)
+    check r=1.2: stop|A+1 FastCap2 0.22800 vs ends added 0.22646 (-0.7%);  staggered A+1|B+1 0.27127 vs A+1|A+1 0.26359 (-2.8%)
+    wide A (2x): c = 0.12687;  A+1 per end r=0.3: 0.436 um (min width 0.428),  r=1.2: 0.468 um (min width 0.458)
+  s 1.2    c = 0.08587 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.172     0.175     0.172     0.167     0.165     0.165
+    A+0.25|A+0.25        0.274     0.279     0.280     0.279               0.280
+    A+0.5|A+0.5          0.347     0.358     0.366     0.371               0.379
+    A+1|A+1              0.450     0.470     0.491     0.508               0.530
+    A+2|A+2              0.564     0.596     0.633     0.668               0.716
+    A+4|A+4              0.656     0.700     0.752     0.808               0.889
+    pex today / FastCap2: stop|stop r0.15: 0.30,  stop|stop r0.3: 0.46,  A+1|A+1 r0.15: 0.14,  A+1|A+1 r0.3: 0.24,  A+4|A+4 r0.15: 0.10,  A+4|A+4 r0.3: 0.18
+    check r=0.3: stop|A+1 FastCap2 0.08385 vs ends added 0.08119 (-3.2%);  staggered A+1|B+1 0.12232 vs A+1|A+1 0.10656 (-12.9%)
+    check r=1.2: stop|A+1 FastCap2 0.16229 vs ends added 0.16102 (-0.8%);  staggered A+1|B+1 0.19692 vs A+1|A+1 0.19033 (-3.3%)
+    wide A (2x): c = 0.08804;  A+1 per end r=0.3: 0.481 um (min width 0.470),  r=1.2: 0.521 um (min width 0.508)
+  s 2      c = 0.05668 fF/um
+    end type           r=0.15    r=0.3     r=0.6     r=1.2     r=1.5     r=3        (per end, um equivalent)
+    stop|stop            0.176     0.177     0.172     0.160     0.156     0.156
+    A+0.25|A+0.25        0.277     0.280     0.278     0.273               0.276
+    A+0.5|A+0.5          0.352     0.361     0.368     0.370               0.383
+    A+1|A+1              0.468     0.490     0.511     0.532               0.565
+    A+2|A+2              0.621     0.660     0.704     0.752               0.821
+    A+4|A+4              0.773     0.829     0.898     0.979               1.100
+    pex today / FastCap2: stop|stop r0.15: 0.30,  stop|stop r0.3: 0.46,  A+1|A+1 r0.15: 0.14,  A+1|A+1 r0.3: 0.23,  A+4|A+4 r0.15: 0.09,  A+4|A+4 r0.3: 0.15
+    check r=0.3: stop|A+1 FastCap2 0.05682 vs ends added 0.05479 (-3.6%);  staggered A+1|B+1 0.08517 vs A+1|A+1 0.07249 (-14.9%)
+    check r=1.2: stop|A+1 FastCap2 0.10822 vs ends added 0.10719 (-0.9%);  staggered A+1|B+1 0.13402 vs A+1|A+1 0.12826 (-4.3%)
+    wide A (2x): c = 0.05835;  A+1 per end r=0.3: 0.505 um (min width 0.490),  r=1.2: 0.550 um (min width 0.532)

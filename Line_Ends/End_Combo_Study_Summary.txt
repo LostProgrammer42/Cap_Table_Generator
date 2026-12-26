@@ -1,0 +1,230 @@
+Factors (TYPE ON: ratio of the end term that survives; TYPE STOP: delta, um equivalent), r 0.3 / 1.2
+
+===== li1
+  s 0.17   ON   inline 1x: 0.39/0.37  inline 2x: 0.60/0.56  inline 4x: 0.79/0.74  farside: 0.70/0.63  farside 2x: 0.80/0.73  farside 4x: 0.89/0.85
+  s 0.17   STOP inline 1x: -0.034/-0.050  inline 2x: -0.019/-0.030  inline 4x: -0.008/-0.015  farside: -0.004/-0.000  farside 2x: -0.001/+0.003  farside 4x: +0.001/+0.005
+  s 0.425  ON   inline 1x: 0.30/0.30  inline 2x: 0.49/0.46  inline 4x: 0.70/0.66  farside: 0.65/0.61  farside 2x: 0.76/0.71  farside 4x: 0.87/0.82
+  s 0.425  STOP inline 1x: -0.051/-0.083  inline 2x: -0.033/-0.057  inline 4x: -0.016/-0.030  farside: -0.011/-0.008  farside 2x: -0.005/-0.002  farside 4x: -0.001/+0.002
+  s 2      ON   inline 1x: 0.25/0.29  inline 2x: 0.40/0.41  inline 4x: 0.58/0.57  farside: 0.63/0.66  farside 2x: 0.74/0.74  farside 4x: 0.85/0.84
+  s 2      STOP inline 1x: -0.057/-0.136  inline 2x: -0.045/-0.112  inline 4x: -0.031/-0.079  farside: -0.024/-0.043  farside 2x: -0.016/-0.031  farside 4x: -0.010/-0.020
+
+===== met1
+  s 0.14   ON   inline 1x: 0.35/0.34  inline 2x: 0.57/0.53  inline 4x: 0.77/0.72  farside: 0.65/0.58  farside 2x: 0.74/0.67  farside 4x: 0.85/0.79
+  s 0.14   STOP inline 1x: -0.037/-0.051  inline 2x: -0.022/-0.033  inline 4x: -0.010/-0.017  farside: -0.008/-0.006  farside 2x: -0.004/-0.002  farside 4x: -0.001/+0.002
+  s 0.35   ON   inline 1x: 0.26/0.26  inline 2x: 0.43/0.41  inline 4x: 0.65/0.61  farside: 0.58/0.53  farside 2x: 0.69/0.64  farside 4x: 0.81/0.76
+  s 0.35   STOP inline 1x: -0.063/-0.093  inline 2x: -0.043/-0.066  inline 4x: -0.022/-0.038  farside: -0.018/-0.017  farside 2x: -0.009/-0.006  farside 4x: -0.004/-0.001
+  s 2      ON   inline 1x: 0.19/0.23  inline 2x: 0.31/0.32  inline 4x: 0.48/0.47  farside: 0.51/0.52  farside 2x: 0.65/0.66  farside 4x: 0.78/0.76
+  s 2      STOP inline 1x: -0.080/-0.174  inline 2x: -0.067/-0.150  inline 4x: -0.049/-0.114  farside: -0.042/-0.079  farside 2x: -0.029/-0.049  farside 4x: -0.018/-0.032
+
+===== met2
+  s 0.14   ON   inline 1x: 0.35/0.34  inline 2x: 0.56/0.52  inline 4x: 0.77/0.71  farside: 0.64/0.58  farside 2x: 0.74/0.67  farside 4x: 0.85/0.78
+  s 0.14   STOP inline 1x: -0.038/-0.053  inline 2x: -0.022/-0.034  inline 4x: -0.010/-0.019  farside: -0.008/-0.004  farside 2x: -0.004/-0.001  farside 4x: -0.001/+0.002
+  s 0.35   ON   inline 1x: 0.26/0.26  inline 2x: 0.43/0.41  inline 4x: 0.65/0.61  farside: 0.57/0.51  farside 2x: 0.69/0.63  farside 4x: 0.81/0.75
+  s 0.35   STOP inline 1x: -0.065/-0.096  inline 2x: -0.044/-0.069  inline 4x: -0.023/-0.041  farside: -0.018/-0.018  farside 2x: -0.010/-0.006  farside 4x: -0.004/-0.001
+  s 2      ON   inline 1x: 0.19/0.23  inline 2x: 0.31/0.32  inline 4x: 0.47/0.46  farside: 0.51/0.53  farside 2x: 0.64/0.65  farside 4x: 0.77/0.76
+  s 2      STOP inline 1x: -0.082/-0.179  inline 2x: -0.069/-0.155  inline 4x: -0.051/-0.119  farside: -0.042/-0.077  farside 2x: -0.029/-0.050  farside 4x: -0.018/-0.033
+
+===== met3
+  s 0.3    ON   inline 1x: 0.39/0.37  inline 2x: 0.61/0.58  inline 4x: 0.82/0.78  farside: 0.70/0.65  farside 2x: 0.80/0.75  farside 4x: 0.90/0.86
+  s 0.3    STOP inline 1x: -0.071/-0.094  inline 2x: -0.039/-0.057  inline 4x: -0.017/-0.027  farside: -0.018/-0.020  farside 2x: -0.010/-0.010  farside 4x: -0.003/-0.001
+  s 0.75   ON   inline 1x: 0.29/0.28  inline 2x: 0.48/0.45  inline 4x: 0.70/0.67  farside: 0.65/0.60  farside 2x: 0.76/0.71  farside 4x: 0.87/0.84
+  s 0.75   STOP inline 1x: -0.117/-0.169  inline 2x: -0.077/-0.116  inline 4x: -0.038/-0.063  farside: -0.035/-0.040  farside 2x: -0.021/-0.023  farside 4x: -0.009/-0.008
+  s 2      ON   inline 1x: 0.23/0.24  inline 2x: 0.39/0.38  inline 4x: 0.59/0.57  farside: 0.62/0.61  farside 2x: 0.73/0.71  farside 4x: 0.86/0.84
+  s 2      STOP inline 1x: -0.139/-0.243  inline 2x: -0.108/-0.194  inline 4x: -0.068/-0.128  farside: -0.056/-0.083  farside 2x: -0.039/-0.061  farside 4x: -0.019/-0.029
+
+===== met4
+  s 0.3    ON   inline 1x: 0.36/0.34  inline 2x: 0.58/0.54  inline 4x: 0.79/0.75  farside: 0.66/0.60  farside 2x: 0.76/0.70  farside 4x: 0.87/0.82
+  s 0.3    STOP inline 1x: -0.090/-0.114  inline 2x: -0.055/-0.074  inline 4x: -0.026/-0.039  farside: -0.032/-0.039  farside 2x: -0.021/-0.025  farside 4x: -0.010/-0.010
+  s 0.75   ON   inline 1x: 0.25/0.24  inline 2x: 0.43/0.40  inline 4x: 0.66/0.62  farside: 0.59/0.55  farside 2x: 0.70/0.66  farside 4x: 0.83/0.79
+  s 0.75   STOP inline 1x: -0.161/-0.216  inline 2x: -0.113/-0.156  inline 4x: -0.062/-0.090  farside: -0.063/-0.075  farside 2x: -0.041/-0.049  farside 4x: -0.021/-0.024
+  s 2      ON   inline 1x: 0.19/0.18  inline 2x: 0.32/0.30  inline 4x: 0.51/0.49  farside: 0.53/0.53  farside 2x: 0.64/0.62  farside 4x: 0.79/0.77
+  s 2      STOP inline 1x: -0.216/-0.337  inline 2x: -0.175/-0.277  inline 4x: -0.119/-0.191  farside: -0.103/-0.141  farside 2x: -0.077/-0.110  farside 4x: -0.042/-0.058
+
+Combination check (inline k x + farside at min spacing): end measured vs end predicted from the two single factors; error in % of the pair's total C.  pex uses 'stronger only'.
+  li1   s 0.17  inline 1x  ON   r 0.3  C 0.03504   stack   -8.2%  stronger   +1.8%  +half   -3.2%
+  li1   s 0.17  inline 1x  ON   r 1.2  C 0.10859   stack   -3.3%  stronger   +1.1%  +half   -1.1%
+  li1   s 0.17  inline 1x  STOP r 0.3  C 0.02366   stack   -8.6%  stronger   -5.7%  +half   -7.2%
+  li1   s 0.17  inline 1x  STOP r 1.2  C 0.09340   stack   -4.1%  stronger   -4.0%  +half   -4.1%
+  li1   s 0.17  inline 2x  ON   r 0.3  C 0.04025   stack   -9.2%  stronger   +4.3%  +half   -2.4%
+  li1   s 0.17  inline 2x  ON   r 1.2  C 0.11399   stack   -4.2%  stronger   +2.2%  +half   -1.0%
+  li1   s 0.17  inline 2x  STOP r 0.3  C 0.02576   stack   -6.7%  stronger   -3.9%  +half   -5.3%
+  li1   s 0.17  inline 2x  STOP r 1.2  C 0.09589   stack   -3.2%  stronger   -3.2%  +half   -3.2%
+  li1   s 0.17  inline 4x  ON   r 0.3  C 0.04345   stack   -6.8%  stronger   +3.0%  +half   -1.9%
+  li1   s 0.17  inline 4x  ON   r 1.2  C 0.11748   stack   -3.4%  stronger   +1.5%  +half   -0.9%
+  li1   s 0.17  inline 4x  STOP r 0.3  C 0.02676   stack   -3.6%  stronger   -1.0%  +half   -2.3%
+  li1   s 0.17  inline 4x  STOP r 1.2  C 0.09719   stack   -2.0%  stronger   -2.0%  +half   -2.0%
+  li1   s 0.425 inline 1x  ON   r 0.3  C 0.01863   stack  -10.6%  stronger   +1.9%  +half   -4.3%
+  li1   s 0.425 inline 1x  ON   r 1.2  C 0.05713   stack   -4.6%  stronger   +1.0%  +half   -1.8%
+  li1   s 0.425 inline 1x  STOP r 0.3  C 0.00942   stack  -17.5%  stronger   -7.7%  +half  -12.6%
+  li1   s 0.425 inline 1x  STOP r 1.2  C 0.04312   stack   -7.6%  stronger   -6.0%  +half   -6.8%
+  li1   s 0.425 inline 2x  ON   r 0.3  C 0.02204   stack  -12.4%  stronger   +4.6%  +half   -3.9%
+  li1   s 0.425 inline 2x  ON   r 1.2  C 0.06072   stack   -5.9%  stronger   +2.3%  +half   -1.8%
+  li1   s 0.425 inline 2x  STOP r 0.3  C 0.01078   stack  -13.9%  stronger   -5.3%  +half   -9.6%
+  li1   s 0.425 inline 2x  STOP r 1.2  C 0.04493   stack   -6.5%  stronger   -5.0%  +half   -5.7%
+  li1   s 0.425 inline 4x  ON   r 0.3  C 0.02483   stack  -10.3%  stronger   +6.7%  +half   -1.8%
+  li1   s 0.425 inline 4x  ON   r 1.2  C 0.06381   stack   -5.4%  stronger   +3.5%  +half   -0.9%
+  li1   s 0.425 inline 4x  STOP r 0.3  C 0.01167   stack   -8.3%  stronger   -0.4%  +half   -4.3%
+  li1   s 0.425 inline 4x  STOP r 1.2  C 0.04618   stack   -4.2%  stronger   -2.7%  +half   -3.5%
+  li1   s 2     inline 1x  ON   r 0.3  C 0.00489   stack  -16.3%  stronger   -2.0%  +half   -9.1%
+  li1   s 2     inline 1x  ON   r 1.2  C 0.01508   stack  -10.0%  stronger   -2.9%  +half   -6.5%
+  li1   s 2     inline 1x  STOP r 0.3  C 0.00110   stack  -49.2%  stronger   -7.9%  +half  -28.6%
+  li1   s 2     inline 1x  STOP r 1.2  C 0.00658   stack  -21.6%  stronger   -9.0%  +half  -15.3%
+  li1   s 2     inline 2x  ON   r 0.3  C 0.00584   stack  -18.1%  stronger   +0.7%  +half   -8.7%
+  li1   s 2     inline 2x  ON   r 1.2  C 0.01612   stack  -10.9%  stronger   -1.6%  +half   -6.2%
+  li1   s 2     inline 2x  STOP r 0.3  C 0.00131   stack  -39.6%  stronger   -4.9%  +half  -22.2%
+  li1   s 2     inline 2x  STOP r 1.2  C 0.00699   stack  -19.5%  stronger   -7.6%  +half  -13.6%
+  li1   s 2     inline 4x  ON   r 0.3  C 0.00673   stack  -16.0%  stronger   +7.9%  +half   -4.1%
+  li1   s 2     inline 4x  ON   r 1.2  C 0.01718   stack   -9.9%  stronger   +2.1%  +half   -3.9%
+  li1   s 2     inline 4x  STOP r 0.3  C 0.00150   stack  -29.3%  stronger   +0.9%  +half  -14.2%
+  li1   s 2     inline 4x  STOP r 1.2  C 0.00740   stack  -15.4%  stronger   -4.1%  +half   -9.7%
+  met1  s 0.14  inline 1x  ON   r 0.3  C 0.05616   stack   -8.5%  stronger   +1.9%  +half   -3.3%
+  met1  s 0.14  inline 1x  ON   r 1.2  C 0.17935   stack   -3.1%  stronger   +1.2%  +half   -1.0%
+  met1  s 0.14  inline 1x  STOP r 0.3  C 0.04296   stack   -9.9%  stronger   -4.9%  +half   -7.4%
+  met1  s 0.14  inline 1x  STOP r 1.2  C 0.16232   stack   -4.4%  stronger   -3.4%  +half   -3.9%
+  met1  s 0.14  inline 2x  ON   r 0.3  C 0.06423   stack  -10.1%  stronger   +4.4%  +half   -2.9%
+  met1  s 0.14  inline 2x  ON   r 1.2  C 0.18751   stack   -4.2%  stronger   +2.3%  +half   -1.0%
+  met1  s 0.14  inline 2x  STOP r 0.3  C 0.04660   stack   -7.9%  stronger   -3.2%  +half   -5.6%
+  met1  s 0.14  inline 2x  STOP r 1.2  C 0.16631   stack   -3.6%  stronger   -2.7%  +half   -3.1%
+  met1  s 0.14  inline 4x  ON   r 0.3  C 0.06915   stack   -7.7%  stronger   +2.2%  +half   -2.7%
+  met1  s 0.14  inline 4x  ON   r 1.2  C 0.19263   stack   -3.6%  stronger   +1.1%  +half   -1.3%
+  met1  s 0.14  inline 4x  STOP r 0.3  C 0.04839   stack   -4.6%  stronger   -0.1%  +half   -2.4%
+  met1  s 0.14  inline 4x  STOP r 1.2  C 0.16844   stack   -2.4%  stronger   -1.5%  +half   -1.9%
+  met1  s 0.35  inline 1x  ON   r 0.3  C 0.02737   stack  -11.0%  stronger   +2.5%  +half   -4.3%
+  met1  s 0.35  inline 1x  ON   r 1.2  C 0.08626   stack   -4.2%  stronger   +1.7%  +half   -1.2%
+  met1  s 0.35  inline 1x  STOP r 0.3  C 0.01683   stack  -21.1%  stronger   -7.7%  +half  -14.4%
+  met1  s 0.35  inline 1x  STOP r 1.2  C 0.07102   stack   -8.8%  stronger   -5.7%  +half   -7.2%
+  met1  s 0.35  inline 2x  ON   r 0.3  C 0.03244   stack  -14.1%  stronger   +5.2%  +half   -4.5%
+  met1  s 0.35  inline 2x  ON   r 1.2  C 0.09147   stack   -6.0%  stronger   +2.9%  +half   -1.6%
+  met1  s 0.35  inline 2x  STOP r 0.3  C 0.01921   stack  -17.3%  stronger   -5.5%  +half  -11.4%
+  met1  s 0.35  inline 2x  STOP r 1.2  C 0.07385   stack   -7.6%  stronger   -4.7%  +half   -6.1%
+  met1  s 0.35  inline 4x  ON   r 0.3  C 0.03678   stack  -12.5%  stronger   +6.2%  +half   -3.2%
+  met1  s 0.35  inline 4x  ON   r 1.2  C 0.09605   stack   -5.9%  stronger   +2.9%  +half   -1.5%
+  met1  s 0.35  inline 4x  STOP r 0.3  C 0.02084   stack  -10.7%  stronger   +0.1%  +half   -5.3%
+  met1  s 0.35  inline 4x  STOP r 1.2  C 0.07587   stack   -5.4%  stronger   -2.5%  +half   -3.9%
+  met1  s 2     inline 1x  ON   r 0.3  C 0.00611   stack  -17.7%  stronger   +0.4%  +half   -8.7%
+  met1  s 2     inline 1x  ON   r 1.2  C 0.01936   stack   -9.9%  stronger   -0.8%  +half   -5.3%
+  met1  s 2     inline 1x  STOP r 0.3  C 0.00153   stack  -77.8%  stronger   -7.0%  +half  -42.4%
+  met1  s 2     inline 1x  STOP r 1.2  C 0.00890   stack  -31.0%  stronger   -8.0%  +half  -19.5%
+  met1  s 2     inline 2x  ON   r 0.3  C 0.00732   stack  -21.4%  stronger   +3.1%  +half   -9.2%
+  met1  s 2     inline 2x  ON   r 1.2  C 0.02065   stack  -11.7%  stronger   +0.4%  +half   -5.7%
+  met1  s 2     inline 2x  STOP r 0.3  C 0.00183   stack  -63.2%  stronger   -4.0%  +half  -33.6%
+  met1  s 2     inline 2x  STOP r 1.2  C 0.00944   stack  -28.5%  stronger   -6.8%  +half  -17.6%
+  met1  s 2     inline 4x  ON   r 0.3  C 0.00856   stack  -20.8%  stronger  +11.6%  +half   -4.6%
+  met1  s 2     inline 4x  ON   r 1.2  C 0.02205   stack  -11.8%  stronger   +4.4%  +half   -3.7%
+  met1  s 2     inline 4x  STOP r 0.3  C 0.00213   stack  -47.0%  stronger   +3.8%  +half  -21.6%
+  met1  s 2     inline 4x  STOP r 1.2  C 0.01002   stack  -23.3%  stronger   -2.9%  +half  -13.1%
+  met2  s 0.14  inline 1x  ON   r 0.3  C 0.05471   stack   -8.7%  stronger   +1.8%  +half   -3.5%
+  met2  s 0.14  inline 1x  ON   r 1.2  C 0.17469   stack   -3.3%  stronger   +1.1%  +half   -1.1%
+  met2  s 0.14  inline 1x  STOP r 0.3  C 0.04186   stack  -10.1%  stronger   -5.3%  +half   -7.7%
+  met2  s 0.14  inline 1x  STOP r 1.2  C 0.15798   stack   -4.6%  stronger   -3.9%  +half   -4.2%
+  met2  s 0.14  inline 2x  ON   r 0.3  C 0.06259   stack  -10.3%  stronger   +4.3%  +half   -3.0%
+  met2  s 0.14  inline 2x  ON   r 1.2  C 0.18263   stack   -4.3%  stronger   +2.2%  +half   -1.1%
+  met2  s 0.14  inline 2x  STOP r 0.3  C 0.04542   stack   -8.1%  stronger   -3.7%  +half   -5.9%
+  met2  s 0.14  inline 2x  STOP r 1.2  C 0.16186   stack   -3.8%  stronger   -3.1%  +half   -3.4%
+  met2  s 0.14  inline 4x  ON   r 0.3  C 0.06740   stack   -7.9%  stronger   +2.2%  +half   -2.9%
+  met2  s 0.14  inline 4x  ON   r 1.2  C 0.18763   stack   -3.7%  stronger   +1.1%  +half   -1.3%
+  met2  s 0.14  inline 4x  STOP r 0.3  C 0.04718   stack   -4.8%  stronger   -0.6%  +half   -2.7%
+  met2  s 0.14  inline 4x  STOP r 1.2  C 0.16394   stack   -2.6%  stronger   -1.9%  +half   -2.2%
+  met2  s 0.35  inline 1x  ON   r 0.3  C 0.02665   stack  -11.0%  stronger   +2.9%  +half   -4.1%
+  met2  s 0.35  inline 1x  ON   r 1.2  C 0.08401   stack   -4.1%  stronger   +2.2%  +half   -1.0%
+  met2  s 0.35  inline 1x  STOP r 0.3  C 0.01635   stack  -21.8%  stronger   -7.9%  +half  -14.9%
+  met2  s 0.35  inline 1x  STOP r 1.2  C 0.06891   stack   -9.2%  stronger   -5.9%  +half   -7.6%
+  met2  s 0.35  inline 2x  ON   r 0.3  C 0.03161   stack  -14.2%  stronger   +5.6%  +half   -4.3%
+  met2  s 0.35  inline 2x  ON   r 1.2  C 0.08909   stack   -6.0%  stronger   +3.3%  +half   -1.3%
+  met2  s 0.35  inline 2x  STOP r 0.3  C 0.01867   stack  -18.0%  stronger   -5.9%  +half  -11.9%
+  met2  s 0.35  inline 2x  STOP r 1.2  C 0.07166   stack   -8.0%  stronger   -4.8%  +half   -6.4%
+  met2  s 0.35  inline 4x  ON   r 0.3  C 0.03586   stack  -12.7%  stronger   +6.2%  +half   -3.3%
+  met2  s 0.35  inline 4x  ON   r 1.2  C 0.09357   stack   -6.0%  stronger   +2.9%  +half   -1.6%
+  met2  s 0.35  inline 4x  STOP r 0.3  C 0.02027   stack  -11.3%  stronger   -0.1%  +half   -5.7%
+  met2  s 0.35  inline 4x  STOP r 1.2  C 0.07364   stack   -5.8%  stronger   -2.7%  +half   -4.2%
+  met2  s 2     inline 1x  ON   r 0.3  C 0.00626   stack  -18.7%  stronger   -0.6%  +half   -9.7%
+  met2  s 2     inline 1x  ON   r 1.2  C 0.01988   stack  -11.0%  stronger   -1.8%  +half   -6.4%
+  met2  s 2     inline 1x  STOP r 0.3  C 0.00155   stack  -78.8%  stronger   -8.3%  +half  -43.6%
+  met2  s 2     inline 1x  STOP r 1.2  C 0.00898   stack  -31.8%  stronger   -9.4%  +half  -20.6%
+  met2  s 2     inline 2x  ON   r 0.3  C 0.00751   stack  -22.4%  stronger   +2.0%  +half  -10.2%
+  met2  s 2     inline 2x  ON   r 1.2  C 0.02121   stack  -12.7%  stronger   -0.7%  +half   -6.7%
+  met2  s 2     inline 2x  STOP r 0.3  C 0.00185   stack  -64.4%  stronger   -5.4%  +half  -34.9%
+  met2  s 2     inline 2x  STOP r 1.2  C 0.00954   stack  -29.3%  stronger   -8.2%  +half  -18.8%
+  met2  s 2     inline 4x  ON   r 0.3  C 0.00878   stack  -21.8%  stronger  +10.4%  +half   -5.7%
+  met2  s 2     inline 4x  ON   r 1.2  C 0.02265   stack  -12.8%  stronger   +3.2%  +half   -4.8%
+  met2  s 2     inline 4x  STOP r 0.3  C 0.00216   stack  -48.4%  stronger   +2.2%  +half  -23.1%
+  met2  s 2     inline 4x  STOP r 1.2  C 0.01013   stack  -24.3%  stronger   -4.5%  +half  -14.4%
+  met3  s 0.3   inline 1x  ON   r 0.3  C 0.07427   stack  -11.8%  stronger   +2.4%  +half   -4.7%
+  met3  s 0.3   inline 1x  ON   r 1.2  C 0.19821   stack   -5.2%  stronger   +1.6%  +half   -1.8%
+  met3  s 0.3   inline 1x  STOP r 0.3  C 0.05024   stack  -14.6%  stronger   -4.6%  +half   -9.6%
+  met3  s 0.3   inline 1x  STOP r 1.2  C 0.16749   stack   -6.9%  stronger   -3.7%  +half   -5.3%
+  met3  s 0.3   inline 2x  ON   r 0.3  C 0.09151   stack  -12.8%  stronger   +5.3%  +half   -3.7%
+  met3  s 0.3   inline 2x  ON   r 1.2  C 0.21575   stack   -6.5%  stronger   +3.1%  +half   -1.7%
+  met3  s 0.3   inline 2x  STOP r 0.3  C 0.05775   stack  -10.8%  stronger   -2.2%  +half   -6.5%
+  met3  s 0.3   inline 2x  STOP r 1.2  C 0.17585   stack   -5.7%  stronger   -2.6%  +half   -4.1%
+  met3  s 0.3   inline 4x  ON   r 0.3  C 0.10180   stack   -8.8%  stronger   +2.7%  +half   -3.1%
+  met3  s 0.3   inline 4x  ON   r 1.2  C 0.22650   stack   -5.0%  stronger   +1.5%  +half   -1.8%
+  met3  s 0.3   inline 4x  STOP r 0.3  C 0.06134   stack   -6.1%  stronger   +1.4%  +half   -2.3%
+  met3  s 0.3   inline 4x  STOP r 1.2  C 0.18011   stack   -3.4%  stronger   -0.5%  +half   -2.0%
+  met3  s 0.75  inline 1x  ON   r 0.3  C 0.03587   stack  -15.6%  stronger   +2.2%  +half   -6.7%
+  met3  s 0.75  inline 1x  ON   r 1.2  C 0.09357   stack   -7.1%  stronger   +1.4%  +half   -2.8%
+  met3  s 0.75  inline 1x  STOP r 0.3  C 0.01860   stack  -31.6%  stronger   -7.9%  +half  -19.7%
+  met3  s 0.75  inline 1x  STOP r 1.2  C 0.06883   stack  -14.2%  stronger   -7.0%  +half  -10.6%
+  met3  s 0.75  inline 2x  ON   r 0.3  C 0.04637   stack  -18.0%  stronger   +5.0%  +half   -6.5%
+  met3  s 0.75  inline 2x  ON   r 1.2  C 0.10453   stack   -9.5%  stronger   +3.0%  +half   -3.3%
+  met3  s 0.75  inline 2x  STOP r 0.3  C 0.02320   stack  -23.4%  stronger   -4.4%  +half  -13.9%
+  met3  s 0.75  inline 2x  STOP r 1.2  C 0.07454   stack  -11.9%  stronger   -5.3%  +half   -8.6%
+  met3  s 0.75  inline 4x  ON   r 0.3  C 0.05512   stack  -14.4%  stronger   +7.3%  +half   -3.6%
+  met3  s 0.75  inline 4x  ON   r 1.2  C 0.11402   stack   -8.6%  stronger   +4.3%  +half   -2.2%
+  met3  s 0.75  inline 4x  STOP r 0.3  C 0.02629   stack  -14.2%  stronger   +2.6%  +half   -5.8%
+  met3  s 0.75  inline 4x  STOP r 1.2  C 0.07853   stack   -8.0%  stronger   -1.7%  +half   -4.8%
+  met3  s 2     inline 1x  ON   r 0.3  C 0.01544   stack  -20.3%  stronger   -0.8%  +half  -10.5%
+  met3  s 2     inline 1x  ON   r 1.2  C 0.04080   stack  -11.4%  stronger   -1.8%  +half   -6.6%
+  met3  s 2     inline 1x  STOP r 0.3  C 0.00504   stack  -64.8%  stronger   -8.9%  +half  -36.8%
+  met3  s 2     inline 1x  STOP r 1.2  C 0.02092   stack  -29.3%  stronger   -9.4%  +half  -19.3%
+  met3  s 2     inline 2x  ON   r 0.3  C 0.02017   stack  -23.0%  stronger   +1.9%  +half  -10.6%
+  met3  s 2     inline 2x  ON   r 1.2  C 0.04585   stack  -13.7%  stronger   -0.5%  +half   -7.1%
+  met3  s 2     inline 2x  STOP r 0.3  C 0.00654   stack  -49.1%  stronger   -6.0%  +half  -27.6%
+  met3  s 2     inline 2x  STOP r 1.2  C 0.02328   stack  -25.8%  stronger   -7.9%  +half  -16.9%
+  met3  s 2     inline 4x  ON   r 0.3  C 0.02473   stack  -20.0%  stronger  +11.1%  +half   -4.5%
+  met3  s 2     inline 4x  ON   r 1.2  C 0.05099   stack  -12.9%  stronger   +5.0%  +half   -3.9%
+  met3  s 2     inline 4x  STOP r 0.3  C 0.00791   stack  -32.8%  stronger   +2.8%  +half  -15.0%
+  met3  s 2     inline 4x  STOP r 1.2  C 0.02547   stack  -19.2%  stronger   -2.9%  +half  -11.1%
+  met4  s 0.3   inline 1x  ON   r 0.3  C 0.13306   stack  -13.5%  stronger   +2.7%  +half   -5.4%
+  met4  s 0.3   inline 1x  ON   r 1.2  C 0.35282   stack   -5.7%  stronger   +1.7%  +half   -2.0%
+  met4  s 0.3   inline 1x  STOP r 0.3  C 0.09385   stack  -20.6%  stronger   -3.7%  +half  -12.1%
+  met4  s 0.3   inline 1x  STOP r 1.2  C 0.30551   stack   -9.2%  stronger   -3.0%  +half   -6.1%
+  met4  s 0.3   inline 2x  ON   r 0.3  C 0.16515   stack  -15.1%  stronger   +5.9%  +half   -4.6%
+  met4  s 0.3   inline 2x  ON   r 1.2  C 0.38526   stack   -7.5%  stronger   +3.4%  +half   -2.1%
+  met4  s 0.3   inline 2x  STOP r 0.3  C 0.10876   stack  -15.6%  stronger   -1.1%  +half   -8.4%
+  met4  s 0.3   inline 2x  STOP r 1.2  C 0.32175   stack   -7.7%  stronger   -1.8%  +half   -4.8%
+  met4  s 0.3   inline 4x  ON   r 0.3  C 0.18471   stack  -10.8%  stronger   +2.4%  +half   -4.2%
+  met4  s 0.3   inline 4x  ON   r 1.2  C 0.40539   stack   -6.0%  stronger   +1.3%  +half   -2.3%
+  met4  s 0.3   inline 4x  STOP r 0.3  C 0.11643   stack   -9.4%  stronger   +1.7%  +half   -3.8%
+  met4  s 0.3   inline 4x  STOP r 1.2  C 0.33052   stack   -4.9%  stronger   +0.8%  +half   -2.1%
+  met4  s 0.75  inline 1x  ON   r 0.3  C 0.06286   stack  -18.2%  stronger   +2.4%  +half   -7.9%
+  met4  s 0.75  inline 1x  ON   r 1.2  C 0.16257   stack   -7.9%  stronger   +1.5%  +half   -3.2%
+  met4  s 0.75  inline 1x  STOP r 0.3  C 0.03593   stack  -45.3%  stronger   -6.8%  +half  -26.0%
+  met4  s 0.75  inline 1x  STOP r 1.2  C 0.12694   stack  -19.1%  stronger   -6.2%  +half  -12.6%
+  met4  s 0.75  inline 2x  ON   r 0.3  C 0.08237   stack  -21.6%  stronger   +5.4%  +half   -8.1%
+  met4  s 0.75  inline 2x  ON   r 1.2  C 0.18282   stack  -11.1%  stronger   +3.1%  +half   -4.0%
+  met4  s 0.75  inline 2x  STOP r 0.3  C 0.04542   stack  -33.7%  stronger   -3.2%  +half  -18.4%
+  met4  s 0.75  inline 2x  STOP r 1.2  C 0.13827   stack  -16.2%  stronger   -4.4%  +half  -10.3%
+  met4  s 0.75  inline 4x  ON   r 0.3  C 0.09943   stack  -18.1%  stronger   +7.5%  +half   -5.3%
+  met4  s 0.75  inline 4x  ON   r 1.2  C 0.20103   stack  -10.6%  stronger   +4.2%  +half   -3.2%
+  met4  s 0.75  inline 4x  STOP r 0.3  C 0.05229   stack  -21.1%  stronger   +4.8%  +half   -8.2%
+  met4  s 0.75  inline 4x  STOP r 1.2  C 0.14667   stack  -11.2%  stronger   -0.0%  +half   -5.6%
+  met4  s 2     inline 1x  ON   r 0.3  C 0.02692   stack  -23.8%  stronger   -0.3%  +half  -12.0%
+  met4  s 2     inline 1x  ON   r 1.2  C 0.07002   stack  -12.3%  stronger   -1.6%  +half   -7.0%
+  met4  s 2     inline 1x  STOP r 0.3  C 0.01077   stack  -93.3%  stronger   -8.5%  +half  -50.9%
+  met4  s 2     inline 1x  STOP r 1.2  C 0.04115   stack  -39.6%  stronger   -9.2%  +half  -24.4%
+  met4  s 2     inline 2x  ON   r 0.3  C 0.03580   stack  -28.1%  stronger   +2.3%  +half  -12.9%
+  met4  s 2     inline 2x  ON   r 1.2  C 0.07945   stack  -15.9%  stronger   -0.3%  +half   -8.1%
+  met4  s 2     inline 2x  STOP r 0.3  C 0.01421   stack  -69.8%  stronger   -5.5%  +half  -37.7%
+  met4  s 2     inline 2x  STOP r 1.2  C 0.04618   stack  -34.8%  stronger   -7.7%  +half  -21.2%
+  met4  s 2     inline 4x  ON   r 0.3  C 0.04502   stack  -25.9%  stronger  +13.0%  +half   -6.5%
+  met4  s 2     inline 4x  ON   r 1.2  C 0.08969   stack  -16.1%  stronger   +6.1%  +half   -5.0%
+  met4  s 2     inline 4x  STOP r 0.3  C 0.01758   stack  -47.0%  stronger   +4.9%  +half  -21.1%
+  met4  s 2     inline 4x  STOP r 1.2  C 0.05115   stack  -26.2%  stronger   -1.7%  +half  -14.0%
+
+  stack (ratios multiplied / deltas added) ON   n= 90  median  -10.8%  max |err|  28.1%
+  stack (ratios multiplied / deltas added) STOP n= 90  median  -14.4%  max |err|  93.3%
+  stronger only  [pex]                     ON   n= 90  median   +2.3%  max |err|  13.0%
+  stronger only  [pex]                     STOP n= 90  median   -4.0%  max |err|   9.4%
+  stronger + half the weaker               ON   n= 90  median   -3.8%  max |err|  12.9%
+  stronger + half the weaker               STOP n= 90  median   -9.1%  max |err|  50.9%

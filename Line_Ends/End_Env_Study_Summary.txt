@@ -1,0 +1,530 @@
+ENDENV study: 792 of 792 cases solved; end_study cases found: 975.
+per end (um equivalent) = (C - c*r)/2/c, c = the ISOLATED per-um value (what pex uses, CAP_ENV OFF).
+'iso' = the same end alone (end_study.py); ratio env/iso = how much of the isolated end term survives.
+'C/iso' = FastCap2 C in the surroundings / C of the same pair alone (what pex assumes today with ends on).
+
+===== li1
+  s 0.17   c(isolated) = 0.08939 fF/um
+    farside      per-um here 0.08049 (0.90x isolated)
+      A+4|A+4          r=0.3: end +0.100 um (iso +0.184, C/iso 0.75);  r=1.2: end +0.067 um (iso +0.222, C/iso 0.81)
+      stop|stop        r=0.3: end +0.001 um (iso +0.022, C/iso 0.88);  r=1.2: end -0.054 um (iso +0.007, C/iso 0.90)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.072 um (iso +0.184, C/iso 0.66);  r=1.2: end +0.082 um (iso +0.222, C/iso 0.83)
+      stop|stop        r=0.3: end -0.011 um (iso +0.022, C/iso 0.80);  r=1.2: end -0.043 um (iso +0.007, C/iso 0.92)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.111 um (iso +0.184, C/iso 0.78);  r=1.2: end +0.124 um (iso +0.222, C/iso 0.88)
+      stop|stop        r=0.3: end +0.004 um (iso +0.022, C/iso 0.89);  r=1.2: end -0.023 um (iso +0.007, C/iso 0.95)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.146 um (iso +0.184, C/iso 0.89);  r=1.2: end +0.165 um (iso +0.222, C/iso 0.93)
+      stop|stop        r=0.3: end +0.015 um (iso +0.022, C/iso 0.96);  r=1.2: end -0.008 um (iso +0.007, C/iso 0.98)
+    plane ABOVE  per-um here 0.07915 (0.89x isolated)
+      A+1|A+1          r=0.3: end +0.110 um (iso +0.153, C/iso 0.86);  r=1.2: end +0.066 um (iso +0.168, C/iso 0.87)
+      A+4|A+4          r=0.3: end +0.120 um (iso +0.184, C/iso 0.81);  r=1.2: end +0.080 um (iso +0.222, C/iso 0.83)
+      stop|stop        r=0.3: end +0.005 um (iso +0.022, C/iso 0.90);  r=1.2: end -0.053 um (iso +0.007, C/iso 0.90)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +2.371 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.381 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +2.452 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.462 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +2.523 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.538 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.103 um;  r=1.2: end +0.091 um
+      A+0.5|B+0.5      r=0.3: end +0.145 um;  r=1.2: end +0.135 um
+      A+2|B+2          r=0.3: end +0.245 um;  r=1.2: end +0.232 um
+      A+4|B+4          r=0.3: end +0.294 um;  r=1.2: end +0.279 um
+  s 0.425  c(isolated) = 0.04899 fF/um
+    farside      per-um here 0.04130 (0.84x isolated)
+      A+4|A+4          r=0.3: end +0.120 um (iso +0.263, C/iso 0.65);  r=1.2: end +0.074 um (iso +0.329, C/iso 0.73)
+      stop|stop        r=0.3: end -0.027 um (iso +0.007, C/iso 0.78);  r=1.2: end -0.123 um (iso -0.026, C/iso 0.83)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.080 um (iso +0.263, C/iso 0.56);  r=1.2: end +0.099 um (iso +0.329, C/iso 0.75)
+      stop|stop        r=0.3: end -0.045 um (iso +0.007, C/iso 0.67);  r=1.2: end -0.109 um (iso -0.026, C/iso 0.85)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.129 um (iso +0.263, C/iso 0.68);  r=1.2: end +0.152 um (iso +0.329, C/iso 0.81)
+      stop|stop        r=0.3: end -0.026 um (iso +0.007, C/iso 0.79);  r=1.2: end -0.083 um (iso -0.026, C/iso 0.90)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.184 um (iso +0.263, C/iso 0.81);  r=1.2: end +0.217 um (iso +0.329, C/iso 0.88)
+      stop|stop        r=0.3: end -0.009 um (iso +0.007, C/iso 0.90);  r=1.2: end -0.056 um (iso -0.026, C/iso 0.95)
+    plane ABOVE  per-um here 0.03741 (0.76x isolated)
+      A+1|A+1          r=0.3: end +0.101 um (iso +0.193, C/iso 0.73);  r=1.2: end +0.005 um (iso +0.215, C/iso 0.74)
+      A+4|A+4          r=0.3: end +0.123 um (iso +0.263, C/iso 0.66);  r=1.2: end +0.034 um (iso +0.329, C/iso 0.68)
+      stop|stop        r=0.3: end -0.031 um (iso +0.007, C/iso 0.76);  r=1.2: end -0.153 um (iso -0.026, C/iso 0.78)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +2.490 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.507 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +2.590 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.608 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +2.696 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.721 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.101 um;  r=1.2: end +0.076 um
+      A+0.5|B+0.5      r=0.3: end +0.169 um;  r=1.2: end +0.147 um
+      A+2|B+2          r=0.3: end +0.354 um;  r=1.2: end +0.333 um
+      A+4|B+4          r=0.3: end +0.445 um;  r=1.2: end +0.422 um
+  s 2      c(isolated) = 0.01341 fF/um
+    farside      per-um here 0.00960 (0.72x isolated)
+      A+4|A+4          r=0.3: end +0.135 um (iso +0.391, C/iso 0.53);  r=1.2: end +0.090 um (iso +0.554, C/iso 0.60)
+      stop|stop        r=0.3: end -0.088 um (iso -0.040, C/iso 0.56);  r=1.2: end -0.310 um (iso -0.152, C/iso 0.65)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.100 um (iso +0.391, C/iso 0.46);  r=1.2: end +0.163 um (iso +0.554, C/iso 0.66)
+      stop|stop        r=0.3: end -0.097 um (iso -0.040, C/iso 0.48);  r=1.2: end -0.288 um (iso -0.152, C/iso 0.70)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.156 um (iso +0.391, C/iso 0.57);  r=1.2: end +0.226 um (iso +0.554, C/iso 0.72)
+      stop|stop        r=0.3: end -0.085 um (iso -0.040, C/iso 0.59);  r=1.2: end -0.263 um (iso -0.152, C/iso 0.75)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.228 um (iso +0.391, C/iso 0.70);  r=1.2: end +0.314 um (iso +0.554, C/iso 0.79)
+      stop|stop        r=0.3: end -0.071 um (iso -0.040, C/iso 0.72);  r=1.2: end -0.230 um (iso -0.152, C/iso 0.82)
+    plane ABOVE  per-um here 0.00385 (0.29x isolated)
+      A+1|A+1          r=0.3: end -0.069 um (iso +0.168, C/iso 0.25);  r=1.2: end -0.391 um (iso +0.179, C/iso 0.27)
+      A+4|A+4          r=0.3: end -0.032 um (iso +0.391, C/iso 0.22);  r=1.2: end -0.336 um (iso +0.554, C/iso 0.23)
+      stop|stop        r=0.3: end -0.124 um (iso -0.040, C/iso 0.23);  r=1.2: end -0.482 um (iso -0.152, C/iso 0.26)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +2.739 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.815 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +2.843 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.920 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +2.962 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +3.048 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.040 um;  r=1.2: end -0.047 um
+      A+0.5|B+0.5      r=0.3: end +0.124 um;  r=1.2: end +0.054 um
+      A+2|B+2          r=0.3: end +0.538 um;  r=1.2: end +0.502 um
+      A+4|B+4          r=0.3: end +0.836 um;  r=1.2: end +0.807 um
+
+===== met1
+  s 0.14   c(isolated) = 0.14772 fF/um
+    farside      per-um here 0.13583 (0.92x isolated)
+      A+4|A+4          r=0.3: end +0.089 um (iso +0.171, C/iso 0.75);  r=1.2: end +0.059 um (iso +0.201, C/iso 0.82)
+      stop|stop        r=0.3: end +0.015 um (iso +0.038, C/iso 0.88);  r=1.2: end -0.028 um (iso +0.028, C/iso 0.91)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.061 um (iso +0.171, C/iso 0.66);  r=1.2: end +0.068 um (iso +0.201, C/iso 0.83)
+      stop|stop        r=0.3: end +0.000 um (iso +0.038, C/iso 0.80);  r=1.2: end -0.023 um (iso +0.028, C/iso 0.92)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.097 um (iso +0.171, C/iso 0.77);  r=1.2: end +0.106 um (iso +0.201, C/iso 0.88)
+      stop|stop        r=0.3: end +0.016 um (iso +0.038, C/iso 0.88);  r=1.2: end -0.004 um (iso +0.028, C/iso 0.95)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.132 um (iso +0.171, C/iso 0.88);  r=1.2: end +0.145 um (iso +0.201, C/iso 0.93)
+      stop|stop        r=0.3: end +0.028 um (iso +0.038, C/iso 0.95);  r=1.2: end +0.011 um (iso +0.028, C/iso 0.97)
+    plane ABOVE  per-um here 0.13910 (0.94x isolated)
+      A+1|A+1          r=0.3: end +0.125 um (iso +0.148, C/iso 0.92);  r=1.2: end +0.107 um (iso +0.160, C/iso 0.93)
+      A+4|A+4          r=0.3: end +0.135 um (iso +0.171, C/iso 0.89);  r=1.2: end +0.122 um (iso +0.201, C/iso 0.90)
+      stop|stop        r=0.3: end +0.028 um (iso +0.038, C/iso 0.95);  r=1.2: end -0.003 um (iso +0.028, C/iso 0.95)
+    plane BELOW  per-um here 0.13755 (0.93x isolated)
+      A+1|A+1          r=0.3: end +0.120 um (iso +0.148, C/iso 0.91);  r=1.2: end +0.096 um (iso +0.160, C/iso 0.91)
+      A+4|A+4          r=0.3: end +0.130 um (iso +0.171, C/iso 0.87);  r=1.2: end +0.111 um (iso +0.201, C/iso 0.89)
+      stop|stop        r=0.3: end +0.025 um (iso +0.038, C/iso 0.93);  r=1.2: end -0.010 um (iso +0.028, C/iso 0.94)
+    plane BOTH   per-um here 0.13236 (0.90x isolated)
+      A+1|A+1          r=0.3: end +0.107 um (iso +0.148, C/iso 0.86);  r=1.2: end +0.065 um (iso +0.160, C/iso 0.87)
+      A+4|A+4          r=0.3: end +0.110 um (iso +0.171, C/iso 0.81);  r=1.2: end +0.068 um (iso +0.201, C/iso 0.83)
+      stop|stop        r=0.3: end +0.020 um (iso +0.038, C/iso 0.91);  r=1.2: end -0.027 um (iso +0.028, C/iso 0.91)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +2.326 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.333 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +2.400 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.407 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +2.472 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.481 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.111 um;  r=1.2: end +0.104 um
+      A+0.5|B+0.5      r=0.3: end +0.144 um;  r=1.2: end +0.137 um
+      A+2|B+2          r=0.3: end +0.221 um;  r=1.2: end +0.213 um
+      A+4|B+4          r=0.3: end +0.264 um;  r=1.2: end +0.253 um
+  s 0.35   c(isolated) = 0.07474 fF/um
+    farside      per-um here 0.06419 (0.86x isolated)
+      A+4|A+4          r=0.3: end +0.111 um (iso +0.266, C/iso 0.63);  r=1.2: end +0.061 um (iso +0.323, C/iso 0.72)
+      stop|stop        r=0.3: end -0.007 um (iso +0.035, C/iso 0.78);  r=1.2: end -0.087 um (iso +0.015, C/iso 0.84)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.068 um (iso +0.266, C/iso 0.52);  r=1.2: end +0.083 um (iso +0.323, C/iso 0.74)
+      stop|stop        r=0.3: end -0.029 um (iso +0.035, C/iso 0.66);  r=1.2: end -0.078 um (iso +0.015, C/iso 0.85)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.116 um (iso +0.266, C/iso 0.64);  r=1.2: end +0.133 um (iso +0.323, C/iso 0.79)
+      stop|stop        r=0.3: end -0.009 um (iso +0.035, C/iso 0.77);  r=1.2: end -0.052 um (iso +0.015, C/iso 0.89)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.174 um (iso +0.266, C/iso 0.78);  r=1.2: end +0.197 um (iso +0.323, C/iso 0.86)
+      stop|stop        r=0.3: end +0.012 um (iso +0.035, C/iso 0.88);  r=1.2: end -0.024 um (iso +0.015, C/iso 0.94)
+    plane ABOVE  per-um here 0.06494 (0.87x isolated)
+      A+1|A+1          r=0.3: end +0.154 um (iso +0.209, C/iso 0.85);  r=1.2: end +0.107 um (iso +0.229, C/iso 0.85)
+      A+4|A+4          r=0.3: end +0.178 um (iso +0.266, C/iso 0.79);  r=1.2: end +0.142 um (iso +0.323, C/iso 0.80)
+      stop|stop        r=0.3: end +0.010 um (iso +0.035, C/iso 0.87);  r=1.2: end -0.059 um (iso +0.015, C/iso 0.88)
+    plane BELOW  per-um here 0.06329 (0.85x isolated)
+      A+1|A+1          r=0.3: end +0.142 um (iso +0.209, C/iso 0.81);  r=1.2: end +0.083 um (iso +0.229, C/iso 0.82)
+      A+4|A+4          r=0.3: end +0.166 um (iso +0.266, C/iso 0.76);  r=1.2: end +0.119 um (iso +0.323, C/iso 0.78)
+      stop|stop        r=0.3: end +0.005 um (iso +0.035, C/iso 0.84);  r=1.2: end -0.075 um (iso +0.015, C/iso 0.85)
+    plane BOTH   per-um here 0.05715 (0.76x isolated)
+      A+1|A+1          r=0.3: end +0.111 um (iso +0.209, C/iso 0.73);  r=1.2: end +0.012 um (iso +0.229, C/iso 0.74)
+      A+4|A+4          r=0.3: end +0.119 um (iso +0.266, C/iso 0.65);  r=1.2: end +0.020 um (iso +0.323, C/iso 0.67)
+      stop|stop        r=0.3: end -0.007 um (iso +0.035, C/iso 0.77);  r=1.2: end -0.116 um (iso +0.015, C/iso 0.79)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +2.460 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.474 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +2.553 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.568 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +2.671 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.688 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.128 um;  r=1.2: end +0.113 um
+      A+0.5|B+0.5      r=0.3: end +0.189 um;  r=1.2: end +0.175 um
+      A+2|B+2          r=0.3: end +0.347 um;  r=1.2: end +0.333 um
+      A+4|B+4          r=0.3: end +0.433 um;  r=1.2: end +0.415 um
+  s 2      c(isolated) = 0.01829 fF/um
+    farside      per-um here 0.01293 (0.71x isolated)
+      A+4|A+4          r=0.3: end +0.121 um (iso +0.457, C/iso 0.45);  r=1.2: end +0.054 um (iso +0.622, C/iso 0.54)
+      stop|stop        r=0.3: end -0.084 um (iso -0.015, C/iso 0.49);  r=1.2: end -0.309 um (iso -0.110, C/iso 0.59)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.087 um (iso +0.457, C/iso 0.39);  r=1.2: end +0.143 um (iso +0.622, C/iso 0.61)
+      stop|stop        r=0.3: end -0.095 um (iso -0.015, C/iso 0.41);  r=1.2: end -0.283 um (iso -0.110, C/iso 0.65)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.142 um (iso +0.457, C/iso 0.48);  r=1.2: end +0.201 um (iso +0.622, C/iso 0.66)
+      stop|stop        r=0.3: end -0.082 um (iso -0.015, C/iso 0.50);  r=1.2: end -0.259 um (iso -0.110, C/iso 0.69)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.220 um (iso +0.457, C/iso 0.61);  r=1.2: end +0.291 um (iso +0.622, C/iso 0.73)
+      stop|stop        r=0.3: end -0.064 um (iso -0.015, C/iso 0.63);  r=1.2: end -0.223 um (iso -0.110, C/iso 0.77)
+    plane ABOVE  per-um here 0.00776 (0.42x isolated)
+      A+1|A+1          r=0.3: end -0.012 um (iso +0.211, C/iso 0.38);  r=1.2: end -0.270 um (iso +0.228, C/iso 0.40)
+      A+4|A+4          r=0.3: end +0.057 um (iso +0.457, C/iso 0.34);  r=1.2: end -0.165 um (iso +0.622, C/iso 0.36)
+      stop|stop        r=0.3: end -0.102 um (iso -0.015, C/iso 0.36);  r=1.2: end -0.408 um (iso -0.110, C/iso 0.39)
+    plane BELOW  per-um here 0.00747 (0.41x isolated)
+      A+1|A+1          r=0.3: end -0.025 um (iso +0.211, C/iso 0.35);  r=1.2: end -0.293 um (iso +0.228, C/iso 0.37)
+      A+4|A+4          r=0.3: end +0.049 um (iso +0.457, C/iso 0.33);  r=1.2: end -0.177 um (iso +0.622, C/iso 0.35)
+      stop|stop        r=0.3: end -0.108 um (iso -0.015, C/iso 0.31);  r=1.2: end -0.425 um (iso -0.110, C/iso 0.36)
+    plane BOTH   per-um here 0.00237 (0.13x isolated)
+      A+1|A+1          r=0.3: end -0.109 um (iso +0.211, C/iso 0.11);  r=1.2: end -0.501 um (iso +0.228, C/iso 0.12)
+      A+4|A+4          r=0.3: end -0.099 um (iso +0.457, C/iso 0.08);  r=1.2: end -0.488 um (iso +0.622, C/iso 0.09)
+      stop|stop        r=0.3: end -0.136 um (iso -0.015, C/iso 0.10);  r=1.2: end -0.542 um (iso -0.110, C/iso 0.12)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +2.755 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.821 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +2.852 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.920 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +2.990 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +3.061 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.072 um;  r=1.2: end -0.003 um
+      A+0.5|B+0.5      r=0.3: end +0.160 um;  r=1.2: end +0.100 um
+      A+2|B+2          r=0.3: end +0.596 um;  r=1.2: end +0.563 um
+      A+4|B+4          r=0.3: end +0.925 um;  r=1.2: end +0.897 um
+
+===== met2
+  s 0.14   c(isolated) = 0.14403 fF/um
+    farside      per-um here 0.13187 (0.92x isolated)
+      A+4|A+4          r=0.3: end +0.089 um (iso +0.173, C/iso 0.74);  r=1.2: end +0.058 um (iso +0.205, C/iso 0.82)
+      stop|stop        r=0.3: end +0.015 um (iso +0.038, C/iso 0.88);  r=1.2: end -0.028 um (iso +0.028, C/iso 0.91)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.061 um (iso +0.173, C/iso 0.65);  r=1.2: end +0.070 um (iso +0.205, C/iso 0.83)
+      stop|stop        r=0.3: end +0.000 um (iso +0.038, C/iso 0.80);  r=1.2: end -0.024 um (iso +0.028, C/iso 0.92)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.098 um (iso +0.173, C/iso 0.77);  r=1.2: end +0.108 um (iso +0.205, C/iso 0.88)
+      stop|stop        r=0.3: end +0.016 um (iso +0.038, C/iso 0.88);  r=1.2: end -0.005 um (iso +0.028, C/iso 0.95)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.133 um (iso +0.173, C/iso 0.88);  r=1.2: end +0.147 um (iso +0.205, C/iso 0.93)
+      stop|stop        r=0.3: end +0.028 um (iso +0.038, C/iso 0.95);  r=1.2: end +0.010 um (iso +0.028, C/iso 0.97)
+    plane ABOVE  per-um here 0.13823 (0.96x isolated)
+      A+1|A+1          r=0.3: end +0.134 um (iso +0.148, C/iso 0.95);  r=1.2: end +0.125 um (iso +0.161, C/iso 0.95)
+      A+4|A+4          r=0.3: end +0.147 um (iso +0.173, C/iso 0.92);  r=1.2: end +0.147 um (iso +0.205, C/iso 0.93)
+      stop|stop        r=0.3: end +0.032 um (iso +0.038, C/iso 0.97);  r=1.2: end +0.008 um (iso +0.028, C/iso 0.97)
+    plane BELOW  per-um here 0.13542 (0.94x isolated)
+      A+1|A+1          r=0.3: end +0.125 um (iso +0.148, C/iso 0.92);  r=1.2: end +0.106 um (iso +0.161, C/iso 0.93)
+      A+4|A+4          r=0.3: end +0.136 um (iso +0.173, C/iso 0.89);  r=1.2: end +0.124 um (iso +0.205, C/iso 0.90)
+      stop|stop        r=0.3: end +0.028 um (iso +0.038, C/iso 0.95);  r=1.2: end -0.004 um (iso +0.028, C/iso 0.95)
+    plane BOTH   per-um here 0.13238 (0.92x isolated)
+      A+1|A+1          r=0.3: end +0.118 um (iso +0.148, C/iso 0.90);  r=1.2: end +0.088 um (iso +0.161, C/iso 0.90)
+      A+4|A+4          r=0.3: end +0.124 um (iso +0.173, C/iso 0.85);  r=1.2: end +0.095 um (iso +0.205, C/iso 0.86)
+      stop|stop        r=0.3: end +0.025 um (iso +0.038, C/iso 0.93);  r=1.2: end -0.014 um (iso +0.028, C/iso 0.93)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +2.332 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.340 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +2.405 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.414 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +2.478 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.488 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.112 um;  r=1.2: end +0.104 um
+      A+0.5|B+0.5      r=0.3: end +0.145 um;  r=1.2: end +0.138 um
+      A+2|B+2          r=0.3: end +0.227 um;  r=1.2: end +0.218 um
+      A+4|B+4          r=0.3: end +0.277 um;  r=1.2: end +0.267 um
+  s 0.35   c(isolated) = 0.07315 fF/um
+    farside      per-um here 0.06252 (0.85x isolated)
+      A+4|A+4          r=0.3: end +0.110 um (iso +0.271, C/iso 0.62);  r=1.2: end +0.058 um (iso +0.331, C/iso 0.71)
+      stop|stop        r=0.3: end -0.007 um (iso +0.035, C/iso 0.77);  r=1.2: end -0.091 um (iso +0.014, C/iso 0.83)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.069 um (iso +0.271, C/iso 0.52);  r=1.2: end +0.086 um (iso +0.331, C/iso 0.74)
+      stop|stop        r=0.3: end -0.030 um (iso +0.035, C/iso 0.65);  r=1.2: end -0.081 um (iso +0.014, C/iso 0.84)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.117 um (iso +0.271, C/iso 0.63);  r=1.2: end +0.136 um (iso +0.331, C/iso 0.79)
+      stop|stop        r=0.3: end -0.009 um (iso +0.035, C/iso 0.76);  r=1.2: end -0.054 um (iso +0.014, C/iso 0.89)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.176 um (iso +0.271, C/iso 0.77);  r=1.2: end +0.201 um (iso +0.331, C/iso 0.86)
+      stop|stop        r=0.3: end +0.012 um (iso +0.035, C/iso 0.88);  r=1.2: end -0.027 um (iso +0.014, C/iso 0.93)
+    plane ABOVE  per-um here 0.06654 (0.91x isolated)
+      A+1|A+1          r=0.3: end +0.174 um (iso +0.210, C/iso 0.90);  r=1.2: end +0.148 um (iso +0.230, C/iso 0.90)
+      A+4|A+4          r=0.3: end +0.208 um (iso +0.271, C/iso 0.85);  r=1.2: end +0.198 um (iso +0.331, C/iso 0.86)
+      stop|stop        r=0.3: end +0.019 um (iso +0.035, C/iso 0.92);  r=1.2: end -0.034 um (iso +0.014, C/iso 0.92)
+    plane BELOW  per-um here 0.06342 (0.87x isolated)
+      A+1|A+1          r=0.3: end +0.153 um (iso +0.210, C/iso 0.84);  r=1.2: end +0.105 um (iso +0.230, C/iso 0.85)
+      A+4|A+4          r=0.3: end +0.181 um (iso +0.271, C/iso 0.79);  r=1.2: end +0.147 um (iso +0.331, C/iso 0.80)
+      stop|stop        r=0.3: end +0.010 um (iso +0.035, C/iso 0.87);  r=1.2: end -0.061 um (iso +0.014, C/iso 0.88)
+    plane BOTH   per-um here 0.05980 (0.82x isolated)
+      A+1|A+1          r=0.3: end +0.136 um (iso +0.210, C/iso 0.79);  r=1.2: end +0.063 um (iso +0.230, C/iso 0.80)
+      A+4|A+4          r=0.3: end +0.150 um (iso +0.271, C/iso 0.71);  r=1.2: end +0.081 um (iso +0.331, C/iso 0.73)
+      stop|stop        r=0.3: end +0.003 um (iso +0.035, C/iso 0.83);  r=1.2: end -0.084 um (iso +0.014, C/iso 0.84)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +2.471 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.487 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +2.564 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.581 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +2.682 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.702 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.129 um;  r=1.2: end +0.112 um
+      A+0.5|B+0.5      r=0.3: end +0.190 um;  r=1.2: end +0.176 um
+      A+2|B+2          r=0.3: end +0.357 um;  r=1.2: end +0.343 um
+      A+4|B+4          r=0.3: end +0.459 um;  r=1.2: end +0.442 um
+  s 2      c(isolated) = 0.01902 fF/um
+    farside      per-um here 0.01301 (0.68x isolated)
+      A+4|A+4          r=0.3: end +0.118 um (iso +0.472, C/iso 0.43);  r=1.2: end +0.047 um (iso +0.650, C/iso 0.52)
+      stop|stop        r=0.3: end -0.086 um (iso -0.014, C/iso 0.47);  r=1.2: end -0.317 um (iso -0.109, C/iso 0.58)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.089 um (iso +0.472, C/iso 0.38);  r=1.2: end +0.150 um (iso +0.650, C/iso 0.60)
+      stop|stop        r=0.3: end -0.095 um (iso -0.014, C/iso 0.40);  r=1.2: end -0.287 um (iso -0.109, C/iso 0.64)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.144 um (iso +0.472, C/iso 0.47);  r=1.2: end +0.209 um (iso +0.650, C/iso 0.65)
+      stop|stop        r=0.3: end -0.083 um (iso -0.014, C/iso 0.50);  r=1.2: end -0.264 um (iso -0.109, C/iso 0.68)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.223 um (iso +0.472, C/iso 0.60);  r=1.2: end +0.299 um (iso +0.650, C/iso 0.72)
+      stop|stop        r=0.3: end -0.065 um (iso -0.014, C/iso 0.62);  r=1.2: end -0.228 um (iso -0.109, C/iso 0.76)
+    plane ABOVE  per-um here 0.01056 (0.55x isolated)
+      A+1|A+1          r=0.3: end +0.041 um (iso +0.214, C/iso 0.52);  r=1.2: end -0.155 um (iso +0.232, C/iso 0.54)
+      A+4|A+4          r=0.3: end +0.145 um (iso +0.472, C/iso 0.48);  r=1.2: end +0.004 um (iso +0.650, C/iso 0.48)
+      stop|stop        r=0.3: end -0.081 um (iso -0.014, C/iso 0.51);  r=1.2: end -0.337 um (iso -0.109, C/iso 0.53)
+    plane BELOW  per-um here 0.00856 (0.45x isolated)
+      A+1|A+1          r=0.3: end -0.006 um (iso +0.214, C/iso 0.39);  r=1.2: end -0.255 um (iso +0.232, C/iso 0.41)
+      A+4|A+4          r=0.3: end +0.079 um (iso +0.472, C/iso 0.37);  r=1.2: end -0.116 um (iso +0.650, C/iso 0.39)
+      stop|stop        r=0.3: end -0.100 um (iso -0.014, C/iso 0.37);  r=1.2: end -0.402 um (iso -0.109, C/iso 0.40)
+    plane BOTH   per-um here 0.00448 (0.24x isolated)
+      A+1|A+1          r=0.3: end -0.072 um (iso +0.214, C/iso 0.21);  r=1.2: end -0.415 um (iso +0.232, C/iso 0.22)
+      A+4|A+4          r=0.3: end -0.046 um (iso +0.472, C/iso 0.17);  r=1.2: end -0.380 um (iso +0.650, C/iso 0.18)
+      stop|stop        r=0.3: end -0.123 um (iso -0.014, C/iso 0.20);  r=1.2: end -0.491 um (iso -0.109, C/iso 0.22)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +2.785 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.859 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +2.883 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.957 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +3.022 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +3.101 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.074 um;  r=1.2: end -0.001 um
+      A+0.5|B+0.5      r=0.3: end +0.162 um;  r=1.2: end +0.103 um
+      A+2|B+2          r=0.3: end +0.616 um;  r=1.2: end +0.587 um
+      A+4|B+4          r=0.3: end +0.990 um;  r=1.2: end +0.969 um
+
+===== met3
+  s 0.3    c(isolated) = 0.14687 fF/um
+    farside      per-um here 0.13601 (0.93x isolated)
+      A+4|A+4          r=0.3: end +0.206 um (iso +0.334, C/iso 0.74);  r=1.2: end +0.183 um (iso +0.378, C/iso 0.80)
+      stop|stop        r=0.3: end +0.062 um (iso +0.097, C/iso 0.86);  r=1.2: end +0.017 um (iso +0.086, C/iso 0.90)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.130 um (iso +0.334, C/iso 0.58);  r=1.2: end +0.140 um (iso +0.378, C/iso 0.76)
+      stop|stop        r=0.3: end +0.026 um (iso +0.097, C/iso 0.71);  r=1.2: end -0.007 um (iso +0.086, C/iso 0.86)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.204 um (iso +0.334, C/iso 0.73);  r=1.2: end +0.218 um (iso +0.378, C/iso 0.84)
+      stop|stop        r=0.3: end +0.058 um (iso +0.097, C/iso 0.84);  r=1.2: end +0.030 um (iso +0.086, C/iso 0.92)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.272 um (iso +0.334, C/iso 0.87);  r=1.2: end +0.294 um (iso +0.378, C/iso 0.91)
+      stop|stop        r=0.3: end +0.080 um (iso +0.097, C/iso 0.93);  r=1.2: end +0.059 um (iso +0.086, C/iso 0.96)
+    plane ABOVE  per-um here 0.13837 (0.94x isolated)
+      A+1|A+1          r=0.3: end +0.245 um (iso +0.275, C/iso 0.93);  r=1.2: end +0.229 um (iso +0.289, C/iso 0.93)
+      A+4|A+4          r=0.3: end +0.282 um (iso +0.334, C/iso 0.89);  r=1.2: end +0.279 um (iso +0.378, C/iso 0.90)
+      stop|stop        r=0.3: end +0.081 um (iso +0.097, C/iso 0.94);  r=1.2: end +0.049 um (iso +0.086, C/iso 0.94)
+    plane BELOW  per-um here 0.13784 (0.94x isolated)
+      A+1|A+1          r=0.3: end +0.241 um (iso +0.275, C/iso 0.92);  r=1.2: end +0.223 um (iso +0.289, C/iso 0.93)
+      A+4|A+4          r=0.3: end +0.279 um (iso +0.334, C/iso 0.89);  r=1.2: end +0.275 um (iso +0.378, C/iso 0.90)
+      stop|stop        r=0.3: end +0.079 um (iso +0.097, C/iso 0.93);  r=1.2: end +0.044 um (iso +0.086, C/iso 0.94)
+    plane BOTH   per-um here 0.13236 (0.90x isolated)
+      A+1|A+1          r=0.3: end +0.224 um (iso +0.275, C/iso 0.88);  r=1.2: end +0.187 um (iso +0.289, C/iso 0.88)
+      A+4|A+4          r=0.3: end +0.247 um (iso +0.334, C/iso 0.82);  r=1.2: end +0.214 um (iso +0.378, C/iso 0.83)
+      stop|stop        r=0.3: end +0.070 um (iso +0.097, C/iso 0.89);  r=1.2: end +0.022 um (iso +0.086, C/iso 0.91)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +2.620 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.629 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +2.766 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.776 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +2.878 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.895 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.191 um;  r=1.2: end +0.182 um
+      A+0.5|B+0.5      r=0.3: end +0.247 um;  r=1.2: end +0.240 um
+      A+2|B+2          r=0.3: end +0.395 um;  r=1.2: end +0.387 um
+      A+4|B+4          r=0.3: end +0.487 um;  r=1.2: end +0.477 um
+  s 0.75   c(isolated) = 0.07231 fF/um
+    farside      per-um here 0.06224 (0.86x isolated)
+      A+4|A+4          r=0.3: end +0.259 um (iso +0.504, C/iso 0.63);  r=1.2: end +0.222 um (iso +0.588, C/iso 0.69)
+      stop|stop        r=0.3: end +0.039 um (iso +0.105, C/iso 0.74);  r=1.2: end -0.046 um (iso +0.083, C/iso 0.81)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.144 um (iso +0.504, C/iso 0.45);  r=1.2: end +0.162 um (iso +0.588, C/iso 0.64)
+      stop|stop        r=0.3: end -0.012 um (iso +0.105, C/iso 0.54);  r=1.2: end -0.086 um (iso +0.083, C/iso 0.75)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.241 um (iso +0.504, C/iso 0.60);  r=1.2: end +0.265 um (iso +0.588, C/iso 0.73)
+      stop|stop        r=0.3: end +0.028 um (iso +0.105, C/iso 0.70);  r=1.2: end -0.033 um (iso +0.083, C/iso 0.83)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.354 um (iso +0.504, C/iso 0.77);  r=1.2: end +0.392 um (iso +0.588, C/iso 0.84)
+      stop|stop        r=0.3: end +0.067 um (iso +0.105, C/iso 0.85);  r=1.2: end +0.020 um (iso +0.083, C/iso 0.91)
+    plane ABOVE  per-um here 0.06244 (0.86x isolated)
+      A+1|A+1          r=0.3: end +0.278 um (iso +0.355, C/iso 0.85);  r=1.2: end +0.234 um (iso +0.379, C/iso 0.85)
+      A+4|A+4          r=0.3: end +0.368 um (iso +0.504, C/iso 0.79);  r=1.2: end +0.348 um (iso +0.588, C/iso 0.80)
+      stop|stop        r=0.3: end +0.066 um (iso +0.105, C/iso 0.85);  r=1.2: end -0.010 um (iso +0.083, C/iso 0.86)
+    plane BELOW  per-um here 0.06197 (0.86x isolated)
+      A+1|A+1          r=0.3: end +0.271 um (iso +0.355, C/iso 0.83);  r=1.2: end +0.222 um (iso +0.379, C/iso 0.84)
+      A+4|A+4          r=0.3: end +0.363 um (iso +0.504, C/iso 0.78);  r=1.2: end +0.342 um (iso +0.588, C/iso 0.79)
+      stop|stop        r=0.3: end +0.061 um (iso +0.105, C/iso 0.83);  r=1.2: end -0.019 um (iso +0.083, C/iso 0.85)
+    plane BOTH   per-um here 0.05550 (0.77x isolated)
+      A+1|A+1          r=0.3: end +0.226 um (iso +0.355, C/iso 0.74);  r=1.2: end +0.134 um (iso +0.379, C/iso 0.75)
+      A+4|A+4          r=0.3: end +0.281 um (iso +0.504, C/iso 0.66);  r=1.2: end +0.195 um (iso +0.588, C/iso 0.67)
+      stop|stop        r=0.3: end +0.039 um (iso +0.105, C/iso 0.74);  r=1.2: end -0.074 um (iso +0.083, C/iso 0.77)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +2.820 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.840 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +2.998 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +3.020 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +3.168 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +3.199 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.212 um;  r=1.2: end +0.193 um
+      A+0.5|B+0.5      r=0.3: end +0.298 um;  r=1.2: end +0.281 um
+      A+2|B+2          r=0.3: end +0.590 um;  r=1.2: end +0.574 um
+      A+4|B+4          r=0.3: end +0.782 um;  r=1.2: end +0.764 um
+  s 2      c(isolated) = 0.03322 fF/um
+    farside      per-um here 0.02496 (0.75x isolated)
+      A+4|A+4          r=0.3: end +0.275 um (iso +0.675, C/iso 0.51);  r=1.2: end +0.235 um (iso +0.836, C/iso 0.58)
+      stop|stop        r=0.3: end -0.019 um (iso +0.081, C/iso 0.57);  r=1.2: end -0.195 um (iso +0.023, C/iso 0.65)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.157 um (iso +0.675, C/iso 0.37);  r=1.2: end +0.202 um (iso +0.836, C/iso 0.56)
+      stop|stop        r=0.3: end -0.058 um (iso +0.081, C/iso 0.40);  r=1.2: end -0.220 um (iso +0.023, C/iso 0.61)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.262 um (iso +0.675, C/iso 0.50);  r=1.2: end +0.314 um (iso +0.836, C/iso 0.64)
+      stop|stop        r=0.3: end -0.027 um (iso +0.081, C/iso 0.53);  r=1.2: end -0.171 um (iso +0.023, C/iso 0.69)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.400 um (iso +0.675, C/iso 0.67);  r=1.2: end +0.473 um (iso +0.836, C/iso 0.75)
+      stop|stop        r=0.3: end +0.013 um (iso +0.081, C/iso 0.70);  r=1.2: end -0.105 um (iso +0.023, C/iso 0.80)
+    plane ABOVE  per-um here 0.02138 (0.64x isolated)
+      A+1|A+1          r=0.3: end +0.157 um (iso +0.356, C/iso 0.61);  r=1.2: end +0.008 um (iso +0.381, C/iso 0.62)
+      A+4|A+4          r=0.3: end +0.315 um (iso +0.675, C/iso 0.56);  r=1.2: end +0.219 um (iso +0.836, C/iso 0.57)
+      stop|stop        r=0.3: end -0.013 um (iso +0.081, C/iso 0.59);  r=1.2: end -0.214 um (iso +0.023, C/iso 0.62)
+    plane BELOW  per-um here 0.02156 (0.65x isolated)
+      A+1|A+1          r=0.3: end +0.151 um (iso +0.356, C/iso 0.59);  r=1.2: end +0.001 um (iso +0.381, C/iso 0.61)
+      A+4|A+4          r=0.3: end +0.319 um (iso +0.675, C/iso 0.57);  r=1.2: end +0.234 um (iso +0.836, C/iso 0.58)
+      stop|stop        r=0.3: end -0.018 um (iso +0.081, C/iso 0.57);  r=1.2: end -0.223 um (iso +0.023, C/iso 0.61)
+    plane BOTH   per-um here 0.01405 (0.42x isolated)
+      A+1|A+1          r=0.3: end +0.046 um (iso +0.356, C/iso 0.39);  r=1.2: end -0.208 um (iso +0.381, C/iso 0.40)
+      A+4|A+4          r=0.3: end +0.121 um (iso +0.675, C/iso 0.33);  r=1.2: end -0.117 um (iso +0.836, C/iso 0.34)
+      stop|stop        r=0.3: end -0.065 um (iso +0.081, C/iso 0.37);  r=1.2: end -0.352 um (iso +0.023, C/iso 0.40)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +3.014 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +3.068 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +3.191 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +3.247 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +3.383 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +3.451 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.183 um;  r=1.2: end +0.135 um
+      A+0.5|B+0.5      r=0.3: end +0.281 um;  r=1.2: end +0.243 um
+      A+2|B+2          r=0.3: end +0.767 um;  r=1.2: end +0.744 um
+      A+4|B+4          r=0.3: end +1.176 um;  r=1.2: end +1.156 um
+
+===== met4
+  s 0.3    c(isolated) = 0.26003 fF/um
+    farside      per-um here 0.24367 (0.94x isolated)
+      A+4|A+4          r=0.3: end +0.214 um (iso +0.361, C/iso 0.71);  r=1.2: end +0.190 um (iso +0.401, C/iso 0.79)
+      stop|stop        r=0.3: end +0.078 um (iso +0.125, C/iso 0.83);  r=1.2: end +0.041 um (iso +0.123, C/iso 0.89)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.130 um (iso +0.361, C/iso 0.55);  r=1.2: end +0.136 um (iso +0.401, C/iso 0.74)
+      stop|stop        r=0.3: end +0.035 um (iso +0.125, C/iso 0.67);  r=1.2: end +0.008 um (iso +0.123, C/iso 0.84)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.209 um (iso +0.361, C/iso 0.70);  r=1.2: end +0.217 um (iso +0.401, C/iso 0.82)
+      stop|stop        r=0.3: end +0.071 um (iso +0.125, C/iso 0.80);  r=1.2: end +0.048 um (iso +0.123, C/iso 0.90)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.285 um (iso +0.361, C/iso 0.85);  r=1.2: end +0.302 um (iso +0.401, C/iso 0.90)
+      stop|stop        r=0.3: end +0.099 um (iso +0.125, C/iso 0.90);  r=1.2: end +0.084 um (iso +0.123, C/iso 0.95)
+    plane ABOVE  per-um here 0.25835 (0.99x isolated)
+      A+1|A+1          r=0.3: end +0.302 um (iso +0.306, C/iso 0.99);  r=1.2: end +0.314 um (iso +0.322, C/iso 0.99)
+      A+4|A+4          r=0.3: end +0.354 um (iso +0.361, C/iso 0.99);  r=1.2: end +0.389 um (iso +0.401, C/iso 0.99)
+      stop|stop        r=0.3: end +0.123 um (iso +0.125, C/iso 0.99);  r=1.2: end +0.117 um (iso +0.123, C/iso 0.99)
+    plane BELOW  per-um here 0.24903 (0.96x isolated)
+      A+1|A+1          r=0.3: end +0.277 um (iso +0.306, C/iso 0.94);  r=1.2: end +0.270 um (iso +0.322, C/iso 0.94)
+      A+4|A+4          r=0.3: end +0.317 um (iso +0.361, C/iso 0.91);  r=1.2: end +0.323 um (iso +0.401, C/iso 0.92)
+      stop|stop        r=0.3: end +0.107 um (iso +0.125, C/iso 0.93);  r=1.2: end +0.086 um (iso +0.123, C/iso 0.95)
+    plane BOTH   per-um here 0.24832 (0.95x isolated)
+      A+1|A+1          r=0.3: end +0.275 um (iso +0.306, C/iso 0.93);  r=1.2: end +0.267 um (iso +0.322, C/iso 0.94)
+      A+4|A+4          r=0.3: end +0.314 um (iso +0.361, C/iso 0.91);  r=1.2: end +0.318 um (iso +0.401, C/iso 0.92)
+      stop|stop        r=0.3: end +0.107 um (iso +0.125, C/iso 0.93);  r=1.2: end +0.084 um (iso +0.123, C/iso 0.95)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +2.639 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.643 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +2.793 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.797 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +2.925 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.934 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.222 um;  r=1.2: end +0.218 um
+      A+0.5|B+0.5      r=0.3: end +0.279 um;  r=1.2: end +0.276 um
+      A+2|B+2          r=0.3: end +0.422 um;  r=1.2: end +0.414 um
+      A+4|B+4          r=0.3: end +0.501 um;  r=1.2: end +0.491 um
+  s 0.75   c(isolated) = 0.12452 fF/um
+    farside      per-um here 0.10939 (0.88x isolated)
+      A+4|A+4          r=0.3: end +0.279 um (iso +0.575, C/iso 0.59);  r=1.2: end +0.241 um (iso +0.653, C/iso 0.67)
+      stop|stop        r=0.3: end +0.070 um (iso +0.164, C/iso 0.70);  r=1.2: end +0.002 um (iso +0.160, C/iso 0.79)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.144 um (iso +0.575, C/iso 0.41);  r=1.2: end +0.154 um (iso +0.653, C/iso 0.60)
+      stop|stop        r=0.3: end +0.003 um (iso +0.164, C/iso 0.49);  r=1.2: end -0.056 um (iso +0.160, C/iso 0.72)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.247 um (iso +0.575, C/iso 0.55);  r=1.2: end +0.261 um (iso +0.653, C/iso 0.69)
+      stop|stop        r=0.3: end +0.051 um (iso +0.164, C/iso 0.64);  r=1.2: end +0.004 um (iso +0.160, C/iso 0.79)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.377 um (iso +0.575, C/iso 0.73);  r=1.2: end +0.405 um (iso +0.653, C/iso 0.80)
+      stop|stop        r=0.3: end +0.102 um (iso +0.164, C/iso 0.80);  r=1.2: end +0.070 um (iso +0.160, C/iso 0.88)
+    plane ABOVE  per-um here 0.12215 (0.98x isolated)
+      A+1|A+1          r=0.3: end +0.416 um (iso +0.428, C/iso 0.98);  r=1.2: end +0.437 um (iso +0.458, C/iso 0.98)
+      A+4|A+4          r=0.3: end +0.555 um (iso +0.575, C/iso 0.97);  r=1.2: end +0.619 um (iso +0.653, C/iso 0.97)
+      stop|stop        r=0.3: end +0.157 um (iso +0.164, C/iso 0.98);  r=1.2: end +0.146 um (iso +0.160, C/iso 0.98)
+    plane BELOW  per-um here 0.11212 (0.90x isolated)
+      A+1|A+1          r=0.3: end +0.351 um (iso +0.428, C/iso 0.87);  r=1.2: end +0.329 um (iso +0.458, C/iso 0.88)
+      A+4|A+4          r=0.3: end +0.454 um (iso +0.575, C/iso 0.83);  r=1.2: end +0.456 um (iso +0.653, C/iso 0.84)
+      stop|stop        r=0.3: end +0.118 um (iso +0.164, C/iso 0.85);  r=1.2: end +0.070 um (iso +0.160, C/iso 0.88)
+    plane BOTH   per-um here 0.11085 (0.89x isolated)
+      A+1|A+1          r=0.3: end +0.346 um (iso +0.428, C/iso 0.86);  r=1.2: end +0.318 um (iso +0.458, C/iso 0.87)
+      A+4|A+4          r=0.3: end +0.445 um (iso +0.575, C/iso 0.82);  r=1.2: end +0.441 um (iso +0.653, C/iso 0.83)
+      stop|stop        r=0.3: end +0.114 um (iso +0.164, C/iso 0.84);  r=1.2: end +0.062 um (iso +0.160, C/iso 0.87)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +2.869 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +2.876 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +3.059 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +3.068 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +3.264 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +3.281 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.278 um;  r=1.2: end +0.272 um
+      A+0.5|B+0.5      r=0.3: end +0.368 um;  r=1.2: end +0.361 um
+      A+2|B+2          r=0.3: end +0.659 um;  r=1.2: end +0.643 um
+      A+4|B+4          r=0.3: end +0.831 um;  r=1.2: end +0.811 um
+  s 2      c(isolated) = 0.05668 fF/um
+    farside      per-um here 0.04420 (0.78x isolated)
+      A+4|A+4          r=0.3: end +0.312 um (iso +0.829, C/iso 0.47);  r=1.2: end +0.271 um (iso +0.979, C/iso 0.55)
+      stop|stop        r=0.3: end +0.025 um (iso +0.177, C/iso 0.53);  r=1.2: end -0.118 um (iso +0.160, C/iso 0.63)
+    inline 1x   
+      A+4|A+4          r=0.3: end +0.154 um (iso +0.829, C/iso 0.31);  r=1.2: end +0.179 um (iso +0.979, C/iso 0.49)
+      stop|stop        r=0.3: end -0.038 um (iso +0.177, C/iso 0.34);  r=1.2: end -0.177 um (iso +0.160, C/iso 0.56)
+    inline 2x   
+      A+4|A+4          r=0.3: end +0.264 um (iso +0.829, C/iso 0.42);  r=1.2: end +0.296 um (iso +0.979, C/iso 0.57)
+      stop|stop        r=0.3: end +0.002 um (iso +0.177, C/iso 0.46);  r=1.2: end -0.118 um (iso +0.160, C/iso 0.63)
+    inline 4x   
+      A+4|A+4          r=0.3: end +0.426 um (iso +0.829, C/iso 0.59);  r=1.2: end +0.476 um (iso +0.979, C/iso 0.68)
+      stop|stop        r=0.3: end +0.059 um (iso +0.177, C/iso 0.64);  r=1.2: end -0.031 um (iso +0.160, C/iso 0.75)
+    plane ABOVE  per-um here 0.05368 (0.95x isolated)
+      A+1|A+1          r=0.3: end +0.452 um (iso +0.490, C/iso 0.94);  r=1.2: end +0.467 um (iso +0.532, C/iso 0.94)
+      A+4|A+4          r=0.3: end +0.760 um (iso +0.829, C/iso 0.93);  r=1.2: end +0.869 um (iso +0.979, C/iso 0.93)
+      stop|stop        r=0.3: end +0.157 um (iso +0.177, C/iso 0.94);  r=1.2: end +0.118 um (iso +0.160, C/iso 0.94)
+    plane BELOW  per-um here 0.04194 (0.74x isolated)
+      A+1|A+1          r=0.3: end +0.279 um (iso +0.490, C/iso 0.67);  r=1.2: end +0.184 um (iso +0.532, C/iso 0.69)
+      A+4|A+4          r=0.3: end +0.483 um (iso +0.829, C/iso 0.65);  r=1.2: end +0.445 um (iso +0.979, C/iso 0.66)
+      stop|stop        r=0.3: end +0.062 um (iso +0.177, C/iso 0.65);  r=1.2: end -0.080 um (iso +0.160, C/iso 0.68)
+    plane BOTH   per-um here 0.04022 (0.71x isolated)
+      A+1|A+1          r=0.3: end +0.264 um (iso +0.490, C/iso 0.65);  r=1.2: end +0.155 um (iso +0.532, C/iso 0.67)
+      A+4|A+4          r=0.3: end +0.452 um (iso +0.829, C/iso 0.62);  r=1.2: end +0.394 um (iso +0.979, C/iso 0.63)
+      stop|stop        r=0.3: end +0.053 um (iso +0.177, C/iso 0.62);  r=1.2: end -0.098 um (iso +0.160, C/iso 0.66)
+    samenet 1x  
+      A+4|A+4          r=0.3: end +3.089 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +3.111 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 2x  
+      A+4|A+4          r=0.3: end +3.276 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +3.298 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    samenet 4x  
+      A+4|A+4          r=0.3: end +3.508 um (B has extra pieces: compare with pex_vs_endenv.py, not here);  r=1.2: end +3.540 um (B has extra pieces: compare with pex_vs_endenv.py, not here)
+    stagger     
+      A+0.25|B+0.25    r=0.3: end +0.296 um;  r=1.2: end +0.278 um
+      A+0.5|B+0.5      r=0.3: end +0.405 um;  r=1.2: end +0.388 um
+      A+2|B+2          r=0.3: end +0.904 um;  r=1.2: end +0.879 um
+      A+4|B+4          r=0.3: end +1.286 um;  r=1.2: end +1.255 um

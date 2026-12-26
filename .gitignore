@@ -1,0 +1,8 @@
+# Calibration runs: one folder per stack (big, and made again by Calibrate.py)
+Results/
+# Python caches
+__pycache__/
+*.pyc
+# Too big for git: Rcx_Patterns.def.gz has the same file compressed; gap_stats.csv (107 MB) is made by gap_stats.py
+Validation/Rcx_Patterns.def
+gap_stats.csv
