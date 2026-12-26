@@ -12,8 +12,9 @@ are cached (Window_Vs_Fc.jsonl, keyed by the window's geometry), so new pex vari
     # pex variants (name=options), compared on the same FastCap2 results
     python3 Validation/Window_Vs_Fc.py full.def --tech ... --auto 10 --variant base= --variant new="--far-env=on --skip-layer=on"
 
-Prints per window and over all windows: each net's total (couplings + substrate) pex vs FastCap2 for nets that are
-not supply and stay away from the window edge (EDGE um), and the sum.  FastCap2 takes about 10 minutes and up to ~5 GB
+Prints per window and over all windows: each net's total (couplings + substrate) pex vs FastCap2 for every net that
+is not supply (--edge um: also leave out nets near the window edge), split into nets of 1 fF and more (the long
+routed wires the window is cut around) and smaller ones (pins, stubs), and per window its largest nets.  FastCap2 takes about 10 minutes and up to ~5 GB
 per 12 x 14 um window: --jobs 2 on 16 GB.
 """
 import os as _os, sys as _sys
@@ -26,7 +27,8 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "Window_Vs_Fc.jsonl")
 G = 10000                      # Gds_To_Def grid (DEF units per um)
-EDGE = 1.0                     # nets with metal closer than this to the window edge are left out of the comparison
+EDGE = 0.0                     # --edge: leave out nets with metal closer than this to the window edge (default: keep all;
+                               # FastCap2 and pex see the same cut metal, and the long wires under test cross the edge)
 SEG = re.compile(r"(?:\+ ROUTED|NEW) (\S+) (\d+) \( (-?[\d.]+) (-?[\d.]+) \) \( (-?[\d.]+) (-?[\d.]+) \)")
 SUPPLY = re.compile(r"^(vdd|vss|gnd|vcc|vccd\d*|vssd\d*|vpwr|vgnd)$", re.I)
 
@@ -124,6 +126,8 @@ def main():
     ap.add_argument("--size", type=float, default=12.0); ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--variant", action="append", default=None, help="name=pex options (repeatable); default base=")
     ap.add_argument("--jobs", type=int, default=1); ap.add_argument("--out", default=OUT)
+    ap.add_argument("--edge", type=float, default=EDGE, help="leave out nets with metal closer than this to the edge (um)")
+    ap.add_argument("--top", type=int, default=4, help="per window, list this many of its largest nets")
     a = ap.parse_args()
     variants = [v.split("=", 1) for v in (a.variant or ["base="])]
     rects = read_rects(a.defpath)
@@ -172,28 +176,29 @@ def main():
         r = done[key]
         N, C = r["names"], r["C"]
         X1, Y1, X2, Y2 = (v * G for v in win)
+        E = a.edge * G
         inner = [n for n in N if n != "GROUND" and not SUPPLY.match(n) and n in c and
-                 all(x1 - X1 >= EDGE * G and y1 - Y1 >= EDGE * G and X2 - x2 >= EDGE * G and Y2 - y2 >= EDGE * G
-                     for _, x1, y1, x2, y2 in c[n])]
-        line = f"{name} {win}: {len(inner)} nets"
-        for vname, opts in variants:
-            tot = run_pex(a.pex, a.tech, dfile, opts)
-            errs = []
-            for n in inner:
-                fc = C[N.index(n)][N.index(n)]
-                if fc > 0.05:
-                    errs.append((tot.get(n, 0.0) - fc) / fc * 100)
-                    allrows[vname].append((n, fc, tot.get(n, 0.0)))
+                 all(x1 - X1 >= E and y1 - Y1 >= E and X2 - x2 >= E and Y2 - y2 >= E for _, x1, y1, x2, y2 in c[n])]
+        inner = [n for n in inner if C[N.index(n)][N.index(n)] > 0.05]
+        tots = {vname: run_pex(a.pex, a.tech, dfile, opts) for vname, opts in variants}
+        print(f"{name} {win}: {len(inner)} nets")
+        for n in inner:
+            fc = C[N.index(n)][N.index(n)]
+            for vname in tots:
+                allrows[vname].append((n, fc, tots[vname].get(n, 0.0)))
+        for n in sorted(inner, key=lambda n: -C[N.index(n)][N.index(n)])[:a.top]:
+            fc = C[N.index(n)][N.index(n)]
+            print(f"    {n:<26} FastCap2 {fc:7.3f} fF  " +
+                  "  ".join(f"{v} {(tots[v].get(n, 0.0) - fc) / fc * 100:+5.0f}%" for v in tots))
+    for label, keep in (("nets >= 1 fF (long wires)", lambda f: f >= 1.0), ("nets < 1 fF (pins, stubs)", lambda f: f < 1.0)):
+        print(f"\nall windows, {label}:")
+        for vname, rows in allrows.items():
+            rs = [r for r in rows if keep(r[1])]
+            errs = [(p - f) / f * 100 for _, f, p in rs]
             if errs:
-                line += f"   {vname}: mean |err| {statistics.mean(abs(e) for e in errs):5.1f}%  signed {statistics.mean(errs):+5.1f}%"
-        print(line)
-    print("\nall windows (nets > 0.05 fF, away from the edge):")
-    for vname, rows in allrows.items():
-        errs = [(p - f) / f * 100 for _, f, p in rows]
-        if errs:
-            print(f"  {vname:<10} n={len(errs):4d}  mean |err| {statistics.mean(abs(e) for e in errs):5.1f}%  median "
-                  f"{statistics.median(abs(e) for e in errs):5.1f}%  signed {statistics.mean(errs):+5.1f}%  "
-                  f"sum pex/FC {sum(p for _, _, p in rows) / sum(f for _, f, _ in rows):.3f}")
+                print(f"  {vname:<10} n={len(errs):4d}  mean |err| {statistics.mean(abs(e) for e in errs):5.1f}%  median "
+                      f"{statistics.median(abs(e) for e in errs):5.1f}%  signed {statistics.mean(errs):+5.1f}%  "
+                      f"sum pex/FC {sum(p for _, _, p in rs) / sum(f for _, f, _ in rs):.3f}")
 
 
 if __name__ == "__main__":
