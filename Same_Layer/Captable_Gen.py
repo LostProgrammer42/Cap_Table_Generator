@@ -220,7 +220,7 @@ def write(cases, res, args):
     lines = [f"# captable for the {STACK.NAME} stack -- same-layer coupling from FastCap2 (Captable_Gen.py)",
              f"# layered dielectric ({len(MEDIA)} CAP3D plate media), substrate plate, per-um from lengths {lengths(args)}",
              "# DENSITY / BLOCKTABLE: met1 study values (study_v1, our earlier stack), not regenerated yet", ""]
-    missing = []
+    missing, negative = [], []
     for lay in [l for l in ORDER if any(c["layer"] == l for c in cases.values())]:
         widths = [WIDTHS[lay][0]] if args.width_any else WIDTHS[lay]
         for w in widths:
@@ -233,7 +233,10 @@ def write(cases, res, args):
                     continue
                 wtag = "ANY" if args.width_any else f"{w:g}"
                 lines.append(f"CAPTABLE {lay} WIDTH {wtag} ENV {st}" + (f"    # curves of width {w:g}" if args.width_any else ""))
-                lines += [f"  {s:<8g} {c:.8g}" for s, c in pts]
+                for s, c in pts:
+                    if c < 0:      # far rows: a near-zero coupling the solver put just below 0 (user, Dec 27: write 0)
+                        negative.append(f"{lay} w{w:g} {st} s{s:g}: {c:.3g}")
+                    lines.append(f"  {s:<8g} {max(c, 0.0):.8g}")
                 lines.append("END")
         # DENSITY / BLOCKTABLE: the study's ratios (same for every layer, as in the dummy table)
         for d in ("BELOW", "ABOVE"):
@@ -258,6 +261,9 @@ def write(cases, res, args):
         lines.append(f"CAPTABLE {lay} WIDTH ANY ENV NONE    # PLACEHOLDER (not generated; unused while HALO < {sps[0]:g})")
         lines += [f"  {sp:<8g} {8.854e-3 * eps * t / sp:.8g}" for sp in sps]
         lines.append("END")
+    if negative:      # say so in the table and on screen
+        lines.insert(3, "# rows solved just below 0 (solver noise at near-zero coupling) are written as 0: " + "; ".join(negative))
+        print(f"note: {len(negative)} row(s) solved below 0 written as 0: " + "; ".join(negative))
     open(args.write, "w").write("\n".join(lines) + "\n")
     print(f"wrote {args.write}" + (" (WIDTH ANY, minimum-width curves)" if args.width_any else " (width axis)"))
     if missing:
