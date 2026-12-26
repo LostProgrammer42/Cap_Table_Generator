@@ -40,6 +40,9 @@ STEPS = [
     ("line-end combinations", "Line_Ends/End_Combo_Study.py", "End_Combo_Study.jsonl"),
     ("ground density", "Ground/Ground_Density_Study.py", "Ground_Density_Study.jsonl"),
     ("ground gaps", "Ground/Ground_Gap_Study.py", "Ground_Gap_Study.jsonl"),
+    # sparse layouts (only for a stack with far rows past HALO / SKIPLAYER_PAIRS; see steps_for)
+    ("far rows vs metal under / over", "Same_Layer/Far_Env_Study.py", "Far_Env_Study.jsonl"),
+    ("layers 2-3 apart", "Crossings/Skip_Layer_Study.py", "Skip_Layer_Study.jsonl"),
 ]
 # (table, script that writes it with --write)
 TABLES = [
@@ -48,7 +51,24 @@ TABLES = [
     ("Interlayer_Arm_{N}.cfg", "Crossings/Arm_Study.py"),
     ("Endtable_{N}.cfg", "Line_Ends/End_Combo_Study.py"),
     ("Ground_V3_{N}.cfg", "Ground/Ground_V3_Fit.py"),
+    ("Captable_{N}.cfg", "Same_Layer/Far_Env_Study.py"),      # appends FARENV / FARCOVER to the captable
+    ("Skiplayer_{N}.cfg", "Crossings/Skip_Layer_Study.py"),
 ]
+
+
+def has_far_env(st):
+    return st.FAR_LENGTHS is not None and any(st.far_long(s) for n in st.CAPTABLE_LAYERS for s in st.far_spacings(n))
+
+
+def steps_for(st):
+    """the steps this stack needs: the two sparse-layout studies only when the stack asks for them"""
+    return [s for s in STEPS if not (s[1] == "Same_Layer/Far_Env_Study.py" and not has_far_env(st))
+            and not (s[1] == "Crossings/Skip_Layer_Study.py" and not st.SKIPLAYER_PAIRS)]
+
+
+def tables_for(st):
+    return [t for t in TABLES if not (t[1] == "Same_Layer/Far_Env_Study.py" and not has_far_env(st))
+            and not (t[1] == "Crossings/Skip_Layer_Study.py" and not st.SKIPLAYER_PAIRS)]
 
 
 def say(msg=""):
@@ -108,7 +128,7 @@ def do_list(a, st, N, env):
     say(f"results: {'the study folders' if a.results == 'studies' else a.results}")
     say(f"{'step':<24} {'solves left':>11} {'est. CPU h':>11}")
     total_n, total_h, unknown = 0, 0.0, False
-    for name, script, rf in STEPS:
+    for name, script, rf in steps_for(st):
         n = pending(script, env)
         # time per solve: this stack's own results so far, else CapBench's (a rough guide: thicker or wider layers
         # mean more panels and slower solves)
@@ -127,7 +147,7 @@ def do_list(a, st, N, env):
 def do_solve(a, st, N, env):
     logs = os.path.join(a.results if a.results != "studies" else os.path.join(ROOT, "Results", N), "Logs")
     os.makedirs(logs, exist_ok=True)
-    for name, script, rf in STEPS:
+    for name, script, rf in steps_for(st):
         n = pending(script, env)
         if n == 0:
             say(f"== {name}: nothing to solve"); continue
@@ -145,6 +165,8 @@ def do_solve(a, st, N, env):
                     k = line.lstrip()[1:].split("/")[0]
                     if k.isdigit() and int(k) % 10 == 0:
                         sys.stdout.write("   " + line)
+                log.flush()                                   # so that tail -f / tee show progress as it happens
+                sys.stdout.flush()
             p.wait()
         left = pending(script, env)
         say(f"   done in {(time.time() - t0) / 60:.1f} min, {left} left")
@@ -165,7 +187,7 @@ def tech_file(st, N, a):
           "# it only enters the analytic model and the overlap term; the tables carry the rest.",
           f"EPS_R {st.PEX_EPS_R:g}", "FRINGE_FACTOR 1.0",
           "# How far sideways pex looks for same-layer neighbours (um); the captable has rows up to this distance.",
-          f"HALO {st.HALO:g}", "",
+          f"HALO {st.HALO:g}"] + [f"HALO {n} {h:g}" for n, h in st.HALO_LAYER.items()] + ["",
           "COUPLING_MODEL TABLE", f"CAPTABLE_FILE Captable_{N}.cfg", "CAP_ENV OFF",
           "# Extra coupling at the ends of same-layer facing stretches (End_Study / End_Combo_Study); needs CAP_ENV OFF.",
           f"SAMELAYER_END_FILE Endtable_{N}.cfg", "SAMELAYER_END ON",
@@ -185,13 +207,19 @@ def tech_file(st, N, a):
           "# GROUND_MIRROR ON: metal past the window edge = mirror images of the window (for windows cut out of a",
           "# chip, as CapBench's); OFF for a whole chip.  Calibrate.py --ground-mirror sets it.",
           f"GROUND_MIRROR {'ON' if a.ground_mirror == 'on' else 'OFF'}"]
+    if has_far_env(st):
+        L += ["# Far rows (past HALO) scaled by the nearest metal under / over the gap (Far_Env_Study; FARENV in the captable).",
+              "# For sparse layouts; switch on after checking it (Validation/Window_Vs_Fc.py).", "FAR_ENV OFF"]
+    if st.SKIPLAYER_PAIRS:
+        L += ["# Coupling between layers 2-3 apart where the layers between are empty (Skip_Layer_Study).",
+              f"SKIPLAYER_FILE Skiplayer_{N}.cfg", "SKIPLAYER OFF"]
     return "\n".join(L) + "\n"
 
 
 def do_write(a, st, N, env):
     os.makedirs(a.out, exist_ok=True)
     say(f"== writing the tables to {a.out}")
-    for table, script in TABLES:
+    for table, script in tables_for(st):
         path = os.path.join(a.out, table.format(N=N))
         r = subprocess.run([sys.executable, os.path.join(ROOT, script), "--write", path], env=env,
                            capture_output=True, text=True)
@@ -335,7 +363,7 @@ def do_check(a, st, N, env, tech):
 # ------------------------------------------------------------------ cost
 def do_cost(a, st, N):
     rows, tot_n, tot_s = [], 0, 0.0
-    for name, script, rf in STEPS:
+    for name, script, rf in steps_for(st):
         path = results_file(a, script, rf)
         n = s = 0
         if os.path.exists(path):

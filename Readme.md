@@ -22,6 +22,12 @@ PEX_Tool/
 | `Ground/` | Ground: `Ground_Density_Study.py`, `Ground_Gap_Study.py`, `Ground_Shape.py`, `Ground_V3_Fit.py` |
 | `Validation/` | Checks against FastCap2 and RWCap; `Check_Tables.py` rebuilds the tables from the results and compares |
 
+Sparse layouts (Dec 2026, used only by a stack that asks for them, e.g. `Stacks/Stack_Capbench_Far.cfg`):
+`Same_Layer/Far_Env_Study.py` (far same-layer rows vs the metal 1-3 layers below / 1-2 above), `Crossings/Skip_Layer_Study.py`
+(coupling between layers 2-3 apart), `Validation/Window_Vs_Fc.py` (pex vs FastCap2 on windows cut out of a whole-chip DEF).
+New stack lines: `HALO <layer> <um>`, `FAR_SPACINGS <layer> <um> ...`, `FAR_LENGTHS <a> <b>`, `FAR_RUNS ...`, `FAR_MESH`,
+`SKIPLAYER_PAIRS <lower>-<upper> ...` (documented at the top of `Solver_Setup/Stack.py`).
+
 Each study keeps its results next to it (`*.jsonl`, one line per FastCap2 solve). These are the CapBench Sky130HD
 results the current tables were made from, so the tables can be rebuilt without solving anything.
 Calibrating another stack puts its results in `Results/<N>/` instead.

@@ -10,6 +10,8 @@ Stack file (all lengths in um, '#' starts a comment):
     SUBSTRATE <z_bottom> <z_top>                 the grounded substrate plate
     LAYER <name> <z_bottom> <thickness> <min_spacing> <min_width>     bottom to top (the pex tech-file LAYER syntax)
     HALO <um>                                    how far pex looks sideways (default 2.0)
+    HALO <layer> <um>                            that layer's own reach (pex tech file: HALO <layer> <um>); its far
+                                                 rows must reach it (FAR_SPACINGS <layer> / FAR_ONLY)
     PEX_EPS_R <eps>                              the one eps_r pex uses outside the tables (default: the dielectric
                                                  stack's effective value between the lowest and highest metal)
     RSHEET <layer> <ohm/sq>, CUT_R <cut> <ohm>   copied into the tech file as they are (resistance is not calibrated)
@@ -18,6 +20,13 @@ Stack file (all lengths in um, '#' starts a comment):
     SPACINGS <layer> <um> ...                    same-layer spacing grid
     WIDTHS <layer> <um> ...                      same-layer width grid
     FAR_SPACINGS <um> ...                        extra far spacings for every CAPTABLE layer
+    FAR_SPACINGS <layer> <um> ...                more far spacings for one CAPTABLE layer
+    FAR_LENGTHS <a> <b>                          far rows wider than HALO: per-um from lines a x and b x the spacing long
+                                                 (short lines underestimate there), plus a short-run factor table
+    FAR_RUNS <ratio> ...                         ... at these run / spacing ratios (and at a, b): captable RUNFACTOR
+    SKIPLAYER_PAIRS <lower>-<upper> ...          layer pairs 2-3 apart for Skip_Layer_Study (sparse layouts; default none)
+    FAR_MESH <metal> <dielectric>                those rows' panel sizes as a fraction of the spacing (default
+                                                 0.025 0.1; never finer than the study's own mesh)
     FAR_ONLY <layer> <um> ...                    a layer solved only at these spacings (wide-rule top layers)
     INTERLAYER_PAIRS <lower>-<upper> ...         layer pairs with crossing / parallel tables
     END_LAYERS <layer> ...                       layers with the line-end study
@@ -38,6 +47,9 @@ class Stack:
         self.HALO = 2.0
         self.NAME, self.PEX_EPS_R, self.RES_LINES = None, None, []
         self.SPACINGS, self.WIDTHS, self.FAR_ONLY, self.GROUND_BORROW = {}, {}, {}, {}
+        self.HALO_LAYER, self.FAR_LAYER = {}, {}      # HALO <layer> <um>; FAR_SPACINGS <layer> <um> ...
+        self.FAR_LENGTHS, self.FAR_RUNS, self.FAR_MESH = None, [], (0.025, 0.1)
+        self.SKIPLAYER_PAIRS = ()
         self.CAPTABLE_LAYERS = self.FAR_SPACINGS = self.INTERLAYER_PAIRS = self.END_LAYERS = self.GROUND_LAYERS = None
         self._read()
         self._defaults()
@@ -82,21 +94,44 @@ class Stack:
                 if len(a) != 2: fail(f"expected: {k} <name> <value>")
                 num(a[1], k); self.RES_LINES.append(f"{k} {a[0]} {a[1]}")
             elif k == "HALO":
-                if len(a) != 1: fail("expected: HALO <um>")
-                self.HALO = num(a[0], "HALO")
+                if len(a) == 1:
+                    self.HALO = num(a[0], "HALO")
+                elif len(a) == 2:
+                    self.HALO_LAYER[a[0]] = num(a[1], "HALO")
+                else:
+                    fail("expected: HALO <um>  or  HALO <layer> <um>")
             elif k in ("SPACINGS", "WIDTHS", "FAR_ONLY"):
                 if len(a) < 2: fail(f"expected: {k} <layer> <um> ...")
                 getattr(self, k)[a[0]] = [num(x, k) for x in a[1:]]
             elif k in ("CAPTABLE_LAYERS", "END_LAYERS", "GROUND_LAYERS"):
                 setattr(self, k, list(a))
             elif k == "FAR_SPACINGS":
-                self.FAR_SPACINGS = [num(x, k) for x in a]
+                if a and a[0] in self.LAYERS:
+                    if len(a) < 2: fail("expected: FAR_SPACINGS <layer> <um> ...")
+                    self.FAR_LAYER[a[0]] = [num(x, k) for x in a[1:]]
+                else:
+                    self.FAR_SPACINGS = [num(x, k) for x in a]
+            elif k == "FAR_LENGTHS":
+                if len(a) != 2: fail("expected: FAR_LENGTHS <a> <b>  (multiples of the spacing)")
+                self.FAR_LENGTHS = (num(a[0], k), num(a[1], k))
+                if not 0 < self.FAR_LENGTHS[0] < self.FAR_LENGTHS[1]: fail("FAR_LENGTHS: need 0 < a < b")
+            elif k == "FAR_MESH":
+                if len(a) != 2: fail("expected: FAR_MESH <metal> <dielectric>  (panel size as a fraction of the spacing)")
+                self.FAR_MESH = (num(a[0], k), num(a[1], k))
+            elif k == "FAR_RUNS":
+                self.FAR_RUNS = sorted(num(x, k) for x in a)
             elif k == "INTERLAYER_PAIRS":
                 pairs = []
                 for p in a:
                     if p.count("-") != 1: fail(f"INTERLAYER_PAIRS: '{p}' is not <lower>-<upper>")
                     pairs.append(tuple(p.split("-")))
                 self.INTERLAYER_PAIRS = tuple(pairs)
+            elif k == "SKIPLAYER_PAIRS":
+                pairs = []
+                for p in a:
+                    if p.count("-") != 1: fail(f"SKIPLAYER_PAIRS: '{p}' is not <lower>-<upper>")
+                    pairs.append(tuple(p.split("-")))
+                self.SKIPLAYER_PAIRS = tuple(pairs)
             elif k == "GROUND_BORROW":
                 if len(a) != 2: fail("expected: GROUND_BORROW <layer> <from>")
                 self.GROUND_BORROW[a[0]] = a[1]
@@ -166,7 +201,7 @@ class Stack:
         for k in ("CAPTABLE_LAYERS", "END_LAYERS", "GROUND_LAYERS"):
             for n in getattr(self, k):
                 if n not in names: bad(f"{k}: unknown layer '{n}'")
-        for k in ("SPACINGS", "WIDTHS", "FAR_ONLY", "GROUND_BORROW"):
+        for k in ("SPACINGS", "WIDTHS", "FAR_ONLY", "GROUND_BORROW", "HALO_LAYER", "FAR_LAYER"):
             for n in getattr(self, k):
                 if n not in names: bad(f"{k}: unknown layer '{n}'")
         for lo, hi in self.INTERLAYER_PAIRS:
@@ -176,8 +211,27 @@ class Stack:
             if n == self.ORDER[-1]: bad(f"GROUND_LAYERS: {n} is the top layer (the ground studies need a layer above)")
         for n in self.CAPTABLE_LAYERS:
             if n not in self.SPACINGS or n not in self.WIDTHS: bad(f"CAPTABLE layer {n} has no SPACINGS / WIDTHS")
+        for n, h in self.HALO_LAYER.items():      # the layer's rows must reach its HALO (pex gives 0 past the last row)
+            rows = self.FAR_ONLY.get(n) or (self.SPACINGS.get(n, []) + self.far_spacings(n) if n in self.CAPTABLE_LAYERS else [])
+            if not rows or max(rows) < h - 1e-9: bad(f"HALO {n} {h:g}: its widest row is {max(rows) if rows else 0:g} um")
+        for lo, hi in self.SKIPLAYER_PAIRS:
+            if lo not in names or hi not in names: bad(f"SKIPLAYER_PAIRS: unknown layer in {lo}-{hi}")
+            elif self.ORDER.index(hi) - self.ORDER.index(lo) not in (2, 3): bad(f"SKIPLAYER_PAIRS: {lo}-{hi} are not 2 or 3 layers apart")
+        for n in self.FAR_LAYER:
+            if n not in self.CAPTABLE_LAYERS: bad(f"FAR_SPACINGS {n}: {n} is not a CAPTABLE layer (use FAR_ONLY)")
         for n, src in self.GROUND_BORROW.items():
             if src not in self.GROUND_LAYERS: bad(f"GROUND_BORROW {n} {src}: {src} is not in GROUND_LAYERS")
+
+    def far_spacings(self, layer):
+        """the far rows of a CAPTABLE layer: FAR_SPACINGS plus its own FAR_SPACINGS <layer> line"""
+        return sorted(set(self.FAR_SPACINGS) | set(self.FAR_LAYER.get(layer, [])))
+
+    def far_long(self, spacing):
+        """a row solved with long lines (FAR_LENGTHS) and given a short-run factor: wider than HALO"""
+        return self.FAR_LENGTHS is not None and spacing > self.HALO + 1e-9
+
+    def halo_of(self, layer):
+        return self.HALO_LAYER.get(layer, self.HALO)
 
     def states_for(self, layer):
         """same-layer vertical states that exist for a layer (nothing below the bottom layer, nothing above the top)"""

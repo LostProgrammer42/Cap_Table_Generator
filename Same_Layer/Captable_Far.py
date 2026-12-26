@@ -37,11 +37,33 @@ def num(v):
 OUT = G.Stack.result_path("Captable_Far.jsonl", HERE)
 
 
+def run_factors(cases, res, args):
+    """{(layer, width, spacing, state): [(run / spacing, factor)]} for the far rows wider than HALO, all solves present"""
+    out = {}
+    pu = G.per_um(cases, res, args)
+    for cid, c in cases.items():
+        if not G.STACK.far_long(c["s"]) or cid not in pu or pu[cid]["c"] <= 0:
+            continue
+        rows = []
+        for L in sorted(set(G.run_lengths(c)) | set(G.lengths(args, c))):
+            r = res.get(G.key(cid, c, L, args))
+            if r is None:
+                break
+            rows.append((round(L / c["s"], 6), r["AB"] / (pu[cid]["c"] * L)))
+        else:
+            out[(c["layer"], c["w"], c["s"], c["state"])] = rows
+    return out
+
+
+def far_of(lay):
+    return G.STACK.far_spacings(lay)
+
+
 def make_cases():
     C = {}
     for lay in LAYERS:
         for w in G.WIDTHS[lay]:
-            for s in FAR:
+            for s in far_of(lay):
                 for st in G.states_for(lay):
                     C[f"{lay}/w{w:g}/s{s:g}/{st}"] = dict(layer=lay, w=w, s=s, state=st)
     for lay, spacings in FAR_ONLY.items():
@@ -67,10 +89,11 @@ if __name__ == "__main__":
     cases = make_cases()
     if args.list:
         for lay in LAYERS:
-            print(f"{lay:<5} widths {G.WIDTHS[lay]}  spacings {FAR}  states {G.states_for(lay)}")
+            print(f"{lay:<5} widths {G.WIDTHS[lay]}  spacings {far_of(lay)}  states {G.states_for(lay)}")
         for lay, spacings in FAR_ONLY.items():
             print(f"{lay:<5} widths {G.WIDTHS[lay]}  spacings {spacings}  states {G.states_for(lay)}  (first real {lay} curves)")
-        print(f"{len(cases)} cases, {2 * len(cases)} solves"); sys.exit()
+        n = sum(len(G.lengths(args, c)) + len(G.run_lengths(c)) for c in cases.values())
+        print(f"{len(cases)} cases, {n} solves"); sys.exit()
     res = G.load(args.out)
     if args.summary or args.write:
         base = G.load(args.base)
@@ -80,7 +103,7 @@ if __name__ == "__main__":
         old = G.make_cases(LAYERS)
         last = {lay: G.SPACINGS[lay][-1] for lay in LAYERS}  # the main grid's widest row (CapBench: 1.0 um)
         for lay in LAYERS:                                  # this process only: old rows + the new ones
-            G.SPACINGS[lay] = sorted(set(G.SPACINGS[lay]) | set(FAR))
+            G.SPACINGS[lay] = sorted(set(G.SPACINGS[lay]) | set(far_of(lay)))
         for lay, spacings in FAR_ONLY.items():
             G.SPACINGS[lay] = list(spacings)
         allc = {**old, **cases}
@@ -92,7 +115,7 @@ if __name__ == "__main__":
             for lay in LAYERS:
                 for w in G.WIDTHS[lay]:
                     for st in G.states_for(lay):
-                        sp = (last[lay],) + tuple(FAR)
+                        sp = (last[lay],) + tuple(far_of(lay))
                         r = [pu.get(f"{lay}/w{w:g}/s{s:g}/{st}", {}).get("c") for s in sp]
                         if None in r:
                             continue
@@ -109,10 +132,27 @@ if __name__ == "__main__":
                             bad += not (all(a > b for a, b in zip(r, r[1:])) and r[-1] > 0)
                             print(f"  {lay:<5} w {w:<5g} {st:<6} " + "   ".join(f"{num(s)}: {c:.5f}" for s, c in zip(spacings, r)))
             print(f"curves not decreasing: {bad}")
+            rf = run_factors(cases, allres, args)
+            if rf:
+                print("short-run factors (run / spacing: factor), ENV NONE, minimum width:")
+                for (lay, w, s, st), rows in sorted(rf.items()):
+                    if st == "NONE" and w == G.WIDTHS[lay][0]:
+                        print(f"  {lay:<5} s {num(s):<4} " + "  ".join(f"{r:g}: {f:.3f}" for r, f in rows))
         else:
             G.write(allc, allres, args)
+            rf = run_factors(cases, allres, args)
+            if rf:
+                L = ["", "# Short-run factors of the far rows (wider than HALO; per-um from lines "
+                     f"{G.STACK.FAR_LENGTHS[0]:g} and {G.STACK.FAR_LENGTHS[1]:g} x the spacing long):",
+                     "# a facing run L at spacing s couples per_um(s) * L * f(L / s).  Rows: L / s, f."]
+                for (lay, w, s, st), rows in sorted(rf.items()):
+                    L.append(f"RUNFACTOR {lay} WIDTH {w:g} ENV {st} SPACING {s:g}")
+                    L += [f"  {r:<6g} {f:.6f}" for r, f in rows]
+                    L.append("END")
+                open(args.write, "a").write("\n".join(L) + "\n")
+                print(f"  + {len(rf)} RUNFACTOR blocks")
         sys.exit()
-    tasks = [(cid, c, L, args) for cid, c in cases.items() for L in G.lengths(args)
+    tasks = [(cid, c, L, args) for cid, c in cases.items() for L in G.lengths(args, c) + G.run_lengths(c)
              if G.key(cid, c, L, args) not in res]
     tasks = G.Stack.pending(tasks, lambda t: t[0])
     tasks.sort(key=lambda t: (t[1]["state"] == "BOTH", t[1]["state"] != "NONE", t[1]["w"], t[2]), reverse=True)

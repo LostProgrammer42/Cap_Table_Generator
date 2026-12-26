@@ -107,17 +107,33 @@ def build(case, L, mesh):
     return window, conds
 
 
-def lengths(args):
+def lengths(args, case=None):
+    """the two lengths whose difference gives the per-um value; a far row wider than HALO (stack FAR_LENGTHS):
+    lines FAR_LENGTHS x the spacing long, because short lines underestimate there"""
+    if case is not None and STACK.far_long(case["s"]):
+        a, b = STACK.FAR_LENGTHS
+        return (round(a * case["s"], 6), round(b * case["s"], 6))
     return (0.68, 1.36) if args.smoke else (1.5, 3.0)
 
 
-def settings(args):
-    return types.SimpleNamespace(mesh=0.3 if args.smoke else args.mesh, diel_mesh=1.0 if args.smoke else args.diel_mesh,
+def run_lengths(case):
+    """a far row's extra lengths for its short-run factor (stack FAR_RUNS x the spacing)"""
+    if not STACK.far_long(case["s"]):
+        return ()
+    return tuple(round(r * case["s"], 6) for r in STACK.FAR_RUNS)
+
+
+def settings(args, case=None):
+    mesh, diel_mesh = (0.3, 1.0) if args.smoke else (args.mesh, args.diel_mesh)
+    if case is not None and STACK.far_long(case["s"]):   # far rows: panels scaled with the spacing (long lines)
+        mesh = max(mesh, round(STACK.FAR_MESH[0] * case["s"], 6))
+        diel_mesh = max(diel_mesh, round(STACK.FAR_MESH[1] * case["s"], 6))
+    return types.SimpleNamespace(mesh=mesh, diel_mesh=diel_mesh,
                                  margin=args.margin, depth=args.depth, tol=args.tol, uniform=None)
 
 
 def key(cid, case, L, args):
-    st = settings(args)
+    st = settings(args, case)
     blob = json.dumps([case, round(L, 6), st.mesh, st.diel_mesh, st.margin, st.depth, st.tol, MEDIA, LAYERS, SUB_Z,
                        MARGIN], sort_keys=True)
     return hashlib.sha1(blob.encode()).hexdigest()[:16]
@@ -126,7 +142,7 @@ def key(cid, case, L, args):
 def run_one(task):
     cid, case, L, args = task
     import Fc_Cap3d
-    st = settings(args)
+    st = settings(args, case)
     window, conds = build(case, L, st.mesh)
     t0 = time.time()
     p, names, nrect = Fc_Cap3d.build_geometry(window, MEDIA, conds, st, cid)
@@ -139,18 +155,31 @@ def run_one(task):
 
 
 def load(path):
+    """results by key; a half-written line (a run killed while writing) is skipped, and two lines glued together
+    (a file whose last line had no newline before more were appended) are split"""
     res = {}
     if os.path.exists(path):
+        dec = json.JSONDecoder()
         for line in open(path):
-            if line.strip():
-                r = json.loads(line); res[r["key"]] = r
+            line = line.strip()
+            at = 0
+            while at < len(line):
+                try:
+                    r, end = dec.raw_decode(line, at)
+                except ValueError:
+                    print(f"warning: {path}: skipped a broken line", file=sys.stderr)
+                    break
+                res[r["key"]] = r
+                at = end
+                while at < len(line) and line[at] in " \t":
+                    at += 1
     return res
 
 
 def per_um(cases, res, args):
-    L1, L2 = lengths(args)
     out = {}
     for cid, c in cases.items():
+        L1, L2 = lengths(args, c)
         r1, r2 = res.get(key(cid, c, L1, args)), res.get(key(cid, c, L2, args))
         if r1 and r2:
             out[cid] = dict(c=(r2["AB"] - r1["AB"]) / (L2 - L1), sec=r1["sec"] + r2["sec"])
