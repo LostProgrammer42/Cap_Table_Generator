@@ -24,7 +24,6 @@ Stack file (all lengths in um, '#' starts a comment):
     FAR_LENGTHS <a> <b>                          far rows wider than HALO: per-um from lines a x and b x the spacing long
                                                  (short lines underestimate there), plus a short-run factor table
     FAR_RUNS <ratio> ...                         ... at these run / spacing ratios (and at a, b): captable RUNFACTOR
-    SKIPLAYER_PAIRS <lower>-<upper> ...          layer pairs 2-3 apart for Skip_Layer_Study (sparse layouts; default none)
     FAR_MESH <metal> <dielectric>                those rows' panel sizes as a fraction of the spacing (default
                                                  0.025 0.1; never finer than the study's own mesh)
     FAR_ONLY <layer> <um> ...                    a layer solved only at these spacings (wide-rule top layers)
@@ -49,7 +48,6 @@ class Stack:
         self.SPACINGS, self.WIDTHS, self.FAR_ONLY, self.GROUND_BORROW = {}, {}, {}, {}
         self.HALO_LAYER, self.FAR_LAYER = {}, {}      # HALO <layer> <um>; FAR_SPACINGS <layer> <um> ...
         self.FAR_LENGTHS, self.FAR_RUNS, self.FAR_MESH = None, [], (0.025, 0.1)
-        self.SKIPLAYER_PAIRS = ()
         self.CAPTABLE_LAYERS = self.FAR_SPACINGS = self.INTERLAYER_PAIRS = self.END_LAYERS = self.GROUND_LAYERS = None
         self._read()
         self._defaults()
@@ -126,12 +124,6 @@ class Stack:
                     if p.count("-") != 1: fail(f"INTERLAYER_PAIRS: '{p}' is not <lower>-<upper>")
                     pairs.append(tuple(p.split("-")))
                 self.INTERLAYER_PAIRS = tuple(pairs)
-            elif k == "SKIPLAYER_PAIRS":
-                pairs = []
-                for p in a:
-                    if p.count("-") != 1: fail(f"SKIPLAYER_PAIRS: '{p}' is not <lower>-<upper>")
-                    pairs.append(tuple(p.split("-")))
-                self.SKIPLAYER_PAIRS = tuple(pairs)
             elif k == "GROUND_BORROW":
                 if len(a) != 2: fail("expected: GROUND_BORROW <layer> <from>")
                 self.GROUND_BORROW[a[0]] = a[1]
@@ -214,9 +206,6 @@ class Stack:
         for n, h in self.HALO_LAYER.items():      # the layer's rows must reach its HALO (pex gives 0 past the last row)
             rows = self.FAR_ONLY.get(n) or (self.SPACINGS.get(n, []) + self.far_spacings(n) if n in self.CAPTABLE_LAYERS else [])
             if not rows or max(rows) < h - 1e-9: bad(f"HALO {n} {h:g}: its widest row is {max(rows) if rows else 0:g} um")
-        for lo, hi in self.SKIPLAYER_PAIRS:
-            if lo not in names or hi not in names: bad(f"SKIPLAYER_PAIRS: unknown layer in {lo}-{hi}")
-            elif self.ORDER.index(hi) - self.ORDER.index(lo) not in (2, 3): bad(f"SKIPLAYER_PAIRS: {lo}-{hi} are not 2 or 3 layers apart")
         for n in self.FAR_LAYER:
             if n not in self.CAPTABLE_LAYERS: bad(f"FAR_SPACINGS {n}: {n} is not a CAPTABLE layer (use FAR_ONLY)")
         for n, src in self.GROUND_BORROW.items():

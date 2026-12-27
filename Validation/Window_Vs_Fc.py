@@ -10,7 +10,7 @@ are cached (Window_Vs_Fc.jsonl, keyed by the window's geometry), so new pex vari
     python3 Validation/Window_Vs_Fc.py full.def --tech ../SAM_PEX/Tables/X/Tech_X.cfg --windows "600,0,612,14"
     python3 Validation/Window_Vs_Fc.py full.def --tech ... --auto 10 --size 12 --jobs 2
     # pex variants (name=options), compared on the same FastCap2 results
-    python3 Validation/Window_Vs_Fc.py full.def --tech ... --auto 10 --variant base= --variant new="--far-env=on --skip-layer=on"
+    python3 Validation/Window_Vs_Fc.py full.def --tech ... --auto 10 --variant v1="--halo=2" --variant far=
 
 Prints per window and over all windows: each net's total (couplings + substrate) pex vs FastCap2 for every net that
 is not supply (--edge um: also leave out nets near the window edge), split into nets of 1 fF and more (the long
