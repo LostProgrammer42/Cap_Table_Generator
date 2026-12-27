@@ -154,6 +154,8 @@ def build_geometry(window, media, conds, a, title="geometry"):
     w1, w2 = window
     if a.uniform:
         media = [("UNIFORM", a.uniform, media[-1][2])]
+    elif getattr(media, "coats", None):
+        return build_geometry_coated(window, media, conds, a, title)
     iface_z = [ztop for _, _, ztop in media[:-1]]          # the topmost z_top is the window top, not an interface
     p = fc.Problem(title=title)
     p.iter_tol = a.tol
@@ -197,6 +199,138 @@ def build_geometry(window, media, conds, a, title="geometry"):
             s.add_meshed_quad(p0, p1, p2, max_dim=md)
             n += 1
         # reference point below the plane = inside; inside_perm = medium below, outside_perm = medium above
+        p.add(s, kind=fc.Problem.DIELEC, inside_perm=e_below, outside_perm=e_above,
+              r=((X1 + X2) / 2, (Y1 + Y2) / 2, z - 0.5), ref_point_inside=True)
+        npan["diel"] += n
+    return p, list(conds), npan
+
+
+# ---------------------------------------------------------------- conformal coatings (Dec 27)
+class Coats:
+    """Where the coatings are, and the permittivity at a point.  coats: {layer: (z_bottom, z_top, [(name, eps, side,
+    top), ...])} innermost first, side / top summed so far -- as Stack.py gives them.  A box whose z extent is a
+    coated layer's gets one shell per coating: the box grown by `side` in x and y and by `top` upward (the bottom stays
+    at the wire's bottom).  Same rule as OpenROAD's fsv (Scene.cpp stackShells)."""
+    CELL = 2.0
+
+    def __init__(self, media, conds):
+        self.media = media
+        self.levels = []                                     # [(eps, [boxes], layer, depth)]
+        coats = media.coats
+        for lay, (z0, z1, shells) in coats.items():
+            base = [(b[0], b[1]) for bs in conds.values() for b in bs
+                    if abs(b[0][2] - z0) < 1e-6 and abs(b[1][2] - z1) < 1e-6]
+            if not base:
+                continue
+            for d, (name, eps, side, top) in enumerate(shells):
+                grown = [([lo[0] - side, lo[1] - side, lo[2]], [hi[0] + side, hi[1] + side, hi[2] + top])
+                         for lo, hi in base]
+                self.levels.append((eps, grown, lay, d))
+        self.levels.sort(key=lambda L: L[3])                 # innermost first: the first shell containing a point wins
+        self.grid = []
+        for eps, boxes, _, _ in self.levels:
+            g = {}
+            for i, (lo, hi) in enumerate(boxes):
+                for cx in range(int(lo[0] // self.CELL), int(hi[0] // self.CELL) + 1):
+                    for cy in range(int(lo[1] // self.CELL), int(hi[1] // self.CELL) + 1):
+                        g.setdefault((cx, cy), []).append(i)
+            self.grid.append(g)
+
+    def eps_at(self, p):
+        key = (int(p[0] // self.CELL), int(p[1] // self.CELL))
+        for (eps, boxes, _, _), g in zip(self.levels, self.grid):
+            for i in g.get(key, ()):
+                lo, hi = boxes[i]
+                if lo[0] < p[0] < hi[0] and lo[1] < p[1] < hi[1] and lo[2] < p[2] < hi[2]:
+                    return eps
+        return medium_at(self.media, p[2])
+
+    def z_cuts(self):
+        return sorted({z for _, boxes, _, _ in self.levels for lo, hi in boxes for z in (lo[2], hi[2])})
+
+
+def _probe(ax, c, sign, r, side):
+    """the face's centre moved 1e-6 um off the face: side +1 = the way the face points, -1 = the other way"""
+    u, v = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2
+    q = c + side * sign * 1e-6
+    return (q, u, v) if ax == 0 else (u, q, v) if ax == 1 else (u, v, q)
+
+
+def build_geometry_coated(window, media, conds, a, title):
+    """build_geometry for a stack with conformal coatings (Stack.py CONFORMAL lines).  On top of the layered setup:
+      - every face of a conductor takes the permittivity of what is just outside it (a coating or the layer)
+      - each coating's outer boundary is a dielectric interface (coating inside, what is outside it outside),
+        minus where a conductor or an inner coating touches it; panels at the wire mesh (they hug the wires)
+      - the flat interfaces get holes where a coating crosses them (the coating's own faces take over there)"""
+    import fastcap2 as fc
+    w1, w2 = window
+    C = Coats(media, conds)
+    iface_z = [ztop for _, _, ztop in media[:-1]]
+    cuts = sorted(set(iface_z) | set(C.z_cuts()))
+    p = fc.Problem(title=title)
+    p.iter_tol = a.tol
+    p.expansion_order = 2
+    if a.depth is not None:
+        p.partitioning_depth = a.depth
+    npan = {"cond": 0, "diel": 0, "coat": 0}
+    for name, boxes in conds.items():
+        by_eps = {}
+        for ax, c, sign, r, bmd in conductor_faces(boxes, cuts):
+            by_eps.setdefault(C.eps_at(_probe(ax, c, sign, r, +1)), []).append((ax, c, r, bmd))
+        for eps, fl in by_eps.items():
+            s = fc.Surface(); s.name = name
+            for ax, c, r, bmd in fl:
+                p0, p1, p2 = face_corners(ax, c, r)
+                s.add_meshed_quad(p0, p1, p2, max_dim=bmd if bmd else a.mesh, edge_fraction=0.25)
+            p.add(s, group=name.replace("%", "_"), outside_perm=eps)
+            npan["cond"] += len(fl)
+    allboxes = [(bx[0], bx[1]) for bs in conds.values() for bx in bs]
+    # coating boundaries
+    other = {0: (1, 2), 1: (0, 2), 2: (0, 1)}
+    groups = {}
+    for eps, boxes, lay, d in C.levels:
+        inner = [bx for e2, b2, l2, d2 in C.levels if l2 == lay and d2 == d - 1 for bx in b2]
+        touch = allboxes + inner
+        for ax, c, sign, r, _ in conductor_faces(boxes, cuts):
+            ua, va = other[ax]
+            holes = [(lo[ua], lo[va], hi[ua], hi[va]) for lo, hi in touch if lo[ax] - EPS <= c <= hi[ax] + EPS]
+            for rr in rect_minus(r, holes):
+                e_in = C.eps_at(_probe(ax, c, sign, rr, -1))
+                e_out = C.eps_at(_probe(ax, c, sign, rr, +1))
+                if abs(e_in - eps) > 1e-12:              # inside is not this coating (another level wins there)
+                    continue
+                if abs(e_in - e_out) < 1e-12:
+                    continue
+                groups.setdefault((ax, round(c, 9), sign, e_in, e_out), []).append(rr)
+    for (ax, c, sign, e_in, e_out), rects in groups.items():
+        s = fc.Surface(); s.name = f"coat{len(groups)}"
+        for rr in rects:
+            p0, p1, p2 = face_corners(ax, c, rr)
+            s.add_meshed_quad(p0, p1, p2, max_dim=a.mesh, edge_fraction=0.25)
+        ref = [0.0, 0.0, 0.0]
+        ref[ax] = c - sign * 1e-3                       # behind the plane = inside the coating
+        ref[other[ax][0]] = (rects[0][0] + rects[0][2]) / 2
+        ref[other[ax][1]] = (rects[0][1] + rects[0][3]) / 2
+        p.add(s, kind=fc.Problem.DIELEC, inside_perm=e_in, outside_perm=e_out, r=tuple(ref), ref_point_inside=True)
+        npan["coat"] += len(rects)
+    # flat interfaces, with holes for conductors and coatings that cross them
+    X1, Y1, X2, Y2 = w1[0] - a.margin, w1[1] - a.margin, w2[0] + a.margin, w2[1] + a.margin
+    shellboxes = [bx for _, b2, _, _ in C.levels for bx in b2]
+    zc = [z for lo, hi in allboxes for z in (lo[2], hi[2])]
+    zmin, zmax = min(zc), max(zc)
+    for k, z in enumerate(iface_z):
+        e_below, e_above = media[k][1], media[k + 1][1]
+        if abs(e_below - e_above) < 1e-12:
+            continue
+        holes = [(lo[0], lo[1], hi[0], hi[1]) for lo, hi in allboxes + shellboxes if lo[2] - EPS <= z <= hi[2] + EPS]
+        near = zmin - 1.0 <= z <= zmax + 1.0
+        md = a.diel_mesh if near else 4 * a.diel_mesh
+        s = fc.Surface(); s.name = f"diel{k}"
+        n = 0
+        for r in rect_minus((X1, Y1, X2, Y2), holes):
+            p0, p1, p2 = face_corners(2, z, r)
+            s.add_meshed_quad(p0, p1, p2, max_dim=md)
+            n += 1
         p.add(s, kind=fc.Problem.DIELEC, inside_perm=e_below, outside_perm=e_above,
               r=((X1 + X2) / 2, (Y1 + Y2) / 2, z - 0.5), ref_point_inside=True)
         npan["diel"] += n

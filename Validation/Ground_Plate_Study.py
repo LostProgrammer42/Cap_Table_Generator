@@ -84,6 +84,11 @@ def solve(task):
     import fastcap2 as fc
     t0 = time.time()
     (w1, w2), media, conds = F.parse_cap3d(os.path.join(a.dir, "cap3d", w + ".cap3d"))
+    import Stack                                       # a window written from a coated stack: solve it with the coatings
+    S = Stack.ACTIVE.MEDIA
+    if S.coats and [round(m[2], 4) for m in media] == [round(m[2], 4) for m in S] and \
+            [m[1] for m in media] == [m[1] for m in S]:
+        media = S
     g = conds["GROUND"]
     if len(g) != 1:
         raise SystemExit(f"{w}: GROUND has {len(g)} blocks (expected one plate)")

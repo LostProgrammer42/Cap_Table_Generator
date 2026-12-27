@@ -9,6 +9,10 @@ Stack file (all lengths in um, '#' starts a comment):
     DIELECTRIC <name> <eps_r> <z_top>            bottom to top; each layer runs from the previous z_top
     SUBSTRATE <z_bottom> <z_top>                 the grounded substrate plate
     LAYER <name> <z_bottom> <thickness> <min_spacing> <min_width>     bottom to top (the pex tech-file LAYER syntax)
+    CONFORMAL <layer> <name> <eps_r> <side> <top>   a coating around every wire of <layer> (ITF IS_CONFORMAL): <side>
+                                                 um on its sides, <top> um on its top, none below; several lines for
+                                                 one layer nest, innermost first.  A stack without them solves
+                                                 exactly as before.
     HALO <um>                                    how far pex looks sideways (default 2.0)
     HALO <layer> <um>                            that layer's own reach (pex tech file: HALO <layer> <um>); its far
                                                  rows must reach it (FAR_SPACINGS <layer> / FAR_ONLY)
@@ -34,6 +38,12 @@ Stack file (all lengths in um, '#' starts a comment):
 """
 import os
 
+
+class Media(list):
+    """the DIELECTRIC layers [(name, eps_r, z_top), ...]; .coats = {layer: (z_bottom, z_top, [(name, eps_r, side,
+    top), ...])} with side / top summed from the wire outward (what Fc_Cap3d.build_geometry needs to place them)"""
+    coats = None
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DEFAULT_FILE = os.path.join(ROOT, "Stacks", "Stack_Capbench.cfg")
@@ -42,7 +52,8 @@ DEFAULT_FILE = os.path.join(ROOT, "Stacks", "Stack_Capbench.cfg")
 class Stack:
     def __init__(self, path):
         self.path = os.path.abspath(path)
-        self.MEDIA, self.SUB_Z, self.LAYERS = [], None, {}
+        self.MEDIA, self.SUB_Z, self.LAYERS = Media(), None, {}
+        self.CONFORMAL = {}                           # CONFORMAL <layer> <name> <eps> <side> <top>, innermost first
         self.HALO = 2.0
         self.NAME, self.PEX_EPS_R, self.RES_LINES = None, None, []
         self.SPACINGS, self.WIDTHS, self.FAR_ONLY, self.GROUND_BORROW = {}, {}, {}, {}
@@ -82,6 +93,10 @@ class Stack:
                 if a[0] in self.LAYERS: fail(f"layer {a[0]} given twice")
                 self.LAYERS[a[0]] = dict(z=num(a[1], "z_bottom"), t=num(a[2], "thickness"), w=num(a[4], "min_width"),
                                          s=num(a[3], "min_spacing"))
+            elif k == "CONFORMAL":
+                if len(a) != 5: fail("expected: CONFORMAL <layer> <name> <eps_r> <side> <top>")
+                self.CONFORMAL.setdefault(a[0], []).append(
+                    [a[1], num(a[2], "eps_r"), num(a[3], "side"), num(a[4], "top")])
             elif k == "NAME":
                 if not a: fail("expected: NAME <text>")
                 self.NAME = " ".join(a)
@@ -130,6 +145,20 @@ class Stack:
             else:
                 fail(f"unknown keyword '{f[0]}'")
         self.ORDER = list(self.LAYERS)
+        if self.CONFORMAL:
+            coats = {}
+            for n, cl in self.CONFORMAL.items():
+                if n not in self.LAYERS: fail(f"CONFORMAL: unknown layer '{n}' (give its LAYER line first)")
+                if any(c[1] <= 0 or c[2] < 0 or c[3] < 0 for c in cl): fail(f"CONFORMAL {n}: eps_r > 0, side and top >= 0")
+                L, side, top, sh = self.LAYERS[n], 0.0, 0.0, []
+                for name, eps, sd, tp in cl:
+                    if sd == 0 and tp == 0:
+                        continue
+                    side += sd; top += tp
+                    sh.append((name, eps, round(side, 9), round(top, 9)))
+                coats[n] = (L["z"], L["z"] + L["t"], sh)
+                L["coat"] = [list(c) for c in cl]      # part of every case key: a coated stack never reuses results
+            self.MEDIA.coats = coats
 
     # ------------------------------------------------------------------ defaults for a new stack
     def _defaults(self):
@@ -243,6 +272,8 @@ class Stack:
             if n in self.GROUND_BORROW:
                 tags.append(f"ground from {self.GROUND_BORROW[n]}")
             out.append(f"  {n:<6} z {L['z']:<8g} t {L['t']:<6g} min w {L['w']:<5g} min s {L['s']:<5g}  {', '.join(tags)}")
+            for name, eps, sd, tp in self.CONFORMAL.get(n, []):
+                out.append(f"         coating {name}: eps_r {eps:g}, side {sd:g}, top {tp:g}")
         out.append("  crossing / parallel pairs: " + " ".join(f"{a}-{b}" for a, b in self.INTERLAYER_PAIRS))
         return "\n".join(out)
 
