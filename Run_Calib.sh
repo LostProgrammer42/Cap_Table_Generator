@@ -8,6 +8,8 @@
 # Run it outside your login session, so it survives the session being killed (tmux goes with it):
 #   sudo systemd-run --unit=calib --uid=ubuntu --gid=ubuntu --setenv=HOME=/home/ubuntu \
 #        /bin/bash /home/ubuntu/PEX_Tool/Cap_Table_Generator/Run_Calib.sh Stacks/Stack_Sky130.cfg 24 4 /home/ubuntu/calib_sky130.log
+# Ground steps on a coated stack: add --setenv=SAMPEX_COAT_NEAR=2 to coat only the wires within 2 um of the target
+# (matched coating every wire within 0.3-0.9%, at about a third of the time and memory).
 # Watch:  tail -f /home/ubuntu/calib_sky130.log        Status: systemctl status calib        Stop: sudo systemctl stop calib
 STACK=${1:?give the stack file, e.g. Stacks/Stack_Sky130.cfg}
 JOBS=${2:-24}

@@ -213,13 +213,15 @@ class Coats:
     at the wire's bottom).  Same rule as OpenROAD's fsv (Scene.cpp stackShells)."""
     CELL = 2.0
 
-    def __init__(self, media, conds):
+    def __init__(self, media, conds, near=None):
+        """near: (x1, y1, x2, y2) -- coat only the wires that reach into this box (the rest solve uncoated)"""
         self.media = media
         self.levels = []                                     # [(eps, [boxes], layer, depth)]
         coats = media.coats
         for lay, (z0, z1, shells) in coats.items():
             base = [(b[0], b[1]) for bs in conds.values() for b in bs
-                    if abs(b[0][2] - z0) < 1e-6 and abs(b[1][2] - z1) < 1e-6]
+                    if abs(b[0][2] - z0) < 1e-6 and abs(b[1][2] - z1) < 1e-6
+                    and (near is None or (b[0][0] < near[2] and b[1][0] > near[0] and b[0][1] < near[3] and b[1][1] > near[1]))]
             if not base:
                 continue
             for d, (name, eps, side, top) in enumerate(shells):
@@ -264,7 +266,7 @@ def build_geometry_coated(window, media, conds, a, title):
       - the flat interfaces get holes where a coating crosses them (the coating's own faces take over there)"""
     import fastcap2 as fc
     w1, w2 = window
-    C = Coats(media, conds)
+    C = Coats(media, conds, getattr(a, "coat_near", None))
     iface_z = [ztop for _, _, ztop in media[:-1]]
     cuts = sorted(set(iface_z) | set(C.z_cuts()))
     p = fc.Problem(title=title)

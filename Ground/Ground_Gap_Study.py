@@ -138,8 +138,13 @@ def cases(layers):
     return out
 
 
+COAT_NEAR = float(os.environ.get("SAMPEX_COAT_NEAR", "0") or 0)   # um; 0 = coat every wire (stacks with
+# CONFORMAL lines only).  2 um matched coating every wire within 0.3-0.9% on three cases (Dec 28) at ~1/3 the time
+# and memory.
+
+
 def key(c, a):
-    blob = json.dumps([c, a.mesh, a.env_mesh, a.diel_mesh, a.margin, a.tol, G.MEDIA, G.LAYERS, G.SUB_Z], sort_keys=True)
+    blob = json.dumps(([c, a.mesh, a.env_mesh, a.diel_mesh, a.margin, a.tol, G.MEDIA, G.LAYERS, G.SUB_Z] + (["coat_near", COAT_NEAR] if COAT_NEAR else [])), sort_keys=True)
     return hashlib.sha1(blob.encode()).hexdigest()[:16]
 
 
@@ -166,6 +171,8 @@ def run_one(task):
     conds["GND"] = G.graded_slab((-P, -P), (P, P), *G.SUB_Z, (-h - 1, -h - 1, h + 1, h + 1), max(0.3, h / 3), 2.0)
     window = ([-P, -P, G.SUB_Z[0]], [P, P, G.MEDIA[-1][2]])
     st = types.SimpleNamespace(mesh=a.mesh, diel_mesh=a.diel_mesh, margin=a.margin, depth=None, tol=a.tol, uniform=None)
+    if COAT_NEAR:                                    # SAMPEX_COAT_NEAR: coat only the wires near the target
+        st.coat_near = (target[0] - COAT_NEAR, target[1] - COAT_NEAR, target[2] + COAT_NEAR, target[3] + COAT_NEAR)
     p, _, nrect = F.build_geometry(window, G.MEDIA, conds, st, name(c))
     M = np.array(p.solve()) * 1e-6 * 1e15
     fn = [x.split("%")[0] for x in p.conductors()]
@@ -284,8 +291,10 @@ if __name__ == "__main__":
     if os.path.exists(a.out):
         for l in open(a.out):
             if l.strip():
-                done.add(json.loads(l)["key"])
-    todo = [c for c in cs if key(c, a) not in done]
+                r = json.loads(l); done.add(r["key"])
+                if COAT_NEAR:                        # a case solved with every wire coated counts as done
+                    done.add(r["case"])
+    todo = [c for c in cs if key(c, a) not in done and name(c) not in done]
     todo = G.Stack.pending(todo, name)
     print(f"{len(cs)} cases, {len(todo)} to do, {a.jobs} at a time", flush=True)
     if a.list:
