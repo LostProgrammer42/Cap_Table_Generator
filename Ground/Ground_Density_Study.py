@@ -35,6 +35,8 @@ OUT = G.Stack.result_path("Ground_Density_Study.jsonl", HERE)
 LAYERS = G.STACK.GROUND_LAYERS            # stack file GROUND_LAYERS (CapBench: li1 .. met3)
 ORDER = G.ORDER
 RS, RB, RA = (0.0, 0.2, 0.4, 0.6), (0.0, 0.3, 0.6), (0.0, 0.3, 0.6)
+SPARSE_RS, SPARSE_RB, SPARSE_RA = (0.0, 0.05, 0.1), (0.0, 0.1), (0.0, 0.1)   # Dec 28: on the real Sky130 stack S falls from
+# 1 (isolated) to ~0.2 already at rs = 0.2, so the grid above had nothing between; these sparse points fill that in
 LENS = (1.0, 3.0)
 SEEDS = (1, 2)
 RES = 0.02                      # coverage raster (um)
@@ -103,6 +105,15 @@ def cases(layers):
                         for seed in SEEDS:
                             if rs == rb == ra == 0 and seed != SEEDS[0]:
                                 continue          # the isolated case has no randomness
+                            out.append(dict(layer=lay, len=L, rs=rs, rb=rb, ra=ra, seed=seed))
+        have = {(c["len"], c["rs"], c["rb"], c["ra"], c["seed"]) for c in out if c["layer"] == lay}
+        for L in LENS:
+            for rs in SPARSE_RS:
+                for rb in (SPARSE_RB if ORDER.index(lay) > 0 else (0.0,)):
+                    for ra in SPARSE_RA:
+                        for seed in SEEDS:
+                            if rs == rb == ra == 0 or (L, rs, rb, ra, seed) in have:
+                                continue
                             out.append(dict(layer=lay, len=L, rs=rs, rb=rb, ra=ra, seed=seed))
     return out
 

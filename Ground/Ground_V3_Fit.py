@@ -52,15 +52,29 @@ def inv_d(zb):
     return s
 
 
+FEATURES = "SQRT"   # Dec 28: sqrt of the coverages (S falls steeply at low coverage on the real Sky130 stack; with the plain
+                    # coverages the sparse cases missed by ~0.2 in S); "LINEAR" = the earlier form (CapBench tables)
+
+
 def X(r):
     rs, rb, ra = min(r["rs"], CAPCOV), min(r["rb"], CAPCOV), min(r["ra"], CAPCOV)
     g = np.log(min(GAPMAX, max(GAPMIN, r["gap"])))
+    if FEATURES == "SQRT":
+        a, b, c = np.sqrt(rs), np.sqrt(rb), np.sqrt(ra)
+        return [1, a, rs, b, rb, c, ra, a * b, a * c, b * c, g, g * a, g * b, g * c]
     return [1, rs, rs * rs, rb, rb * rb, ra, ra * ra, rs * rb, rs * ra, rb * ra, g, g * rs, g * rb, g * ra]
 
 
 def fit(R):
+    """least squares on log S, held to S = 1 for the isolated wire (Dec 28: unanchored, the Sky130 fit gave an isolated
+    wire S ~ 0.55-0.69, ~35% too little ground, as the studies had nothing between isolated and rs = 0.2)"""
     A = np.array([X(r) for r in R]); y = np.log([r["S"] for r in R])
-    return np.linalg.lstsq(A, y, rcond=None)[0]
+    iso = [r for r in R if r["rs"] == r["rb"] == r["ra"] == 0]
+    if not iso:
+        return np.linalg.lstsq(A, y, rcond=None)[0]
+    x0 = np.array(X(iso[0]))                     # c . x0 = 0: the intercept follows from the other coefficients
+    ck = np.linalg.lstsq(A[:, 1:] - x0[1:], y, rcond=None)[0]
+    return np.concatenate([[-(ck @ x0[1:])], ck])
 
 
 def pred(c, r):
@@ -115,13 +129,15 @@ if __name__ == "__main__":
         L = ["# Ground (substrate) capacitance, model v3 (Cap_Table_Generator/Ground/Ground_V3_Fit.py --write).  Read by pex: GROUND_V3_FILE",
              "# with GROUND_MODEL V3.  Per connected piece of a net on a layer (exact on its rectangles):",
              "#   ground = (CA*area + CS*outline + CC*convex corners) * S",
-             "#   S = min(1, exp(c . x)),  x = 1, rs, rs^2, rb, rb^2, ra, ra^2, rs*rb, rs*ra, rb*ra, g, g*rs, g*rb, g*ra",
+             ("#   S = min(1, exp(c . x)),  x = 1, qs, rs, qb, rb, qa, ra, qs*qb, qs*qa, qb*qa, g, g*qs, g*qb, g*qa   (q = sqrt(r);"
+              " FEATURES SQRT)" if FEATURES == "SQRT" else
+              "#   S = min(1, exp(c . x)),  x = 1, rs, rs^2, rb, rb^2, ra, ra^2, rs*rb, rs*ra, rb*ra, g, g*rs, g*rb, g*ra"),
              "#   footprint F = the piece's rectangles each grown by H (height above the substrate) on all sides",
              "#   rs = other same-layer metal in F outside the piece / area(F minus piece); rb = metal of ALL lower layers in F",
              "#   / area(F); ra = metal of the layer just above in F / area(F); all three capped at CAPCOV",
              "#   g = log(min(GAPMAX, max(GAPMIN, gap))), gap = mean over the outline of the distance to the nearest other",
              "#   same-layer rectangle (capped at H), / MINSP, outline sampled every DS um",
-             f"# Fitted on FastCap2 studies only (Ground_Density_Study + Ground_Gap_Study, {len(R)} cases)" + borrow_note(),
+             f"# Fitted on FastCap2 studies only (Ground_Density_Study + Ground_Gap_Study, {len(R)} cases; S = 1 for an isolated wire)" + borrow_note(),
              "# S and side/corner terms with their own parallel-plate area term (not studied).", "", f"DS {GS.DS:g}", ""]
         for lay in G.LAYERS:
             src = lay if lay in C else BORROW[lay]
@@ -129,7 +145,7 @@ if __name__ == "__main__":
             L += [f"GROUNDV3 {lay}" + ("" if src == lay else f"   # S, CS, CC from {src}"),
                   f"H {G.LAYERS[lay]['z'] - G.SUB_Z[1]:.6f}", f"MINSP {G.LAYERS[lay]['s']:g}",
                   f"CA {cA:.8f}", f"CS {cS:.8f}", f"CC {cC:.8f}",
-                  "COEF " + " ".join(f"{x:.10g}" for x in C[src]), f"CAPCOV {CAPCOV:g}", f"GAPMIN {GAPMIN:g}",
+                  "COEF " + " ".join(f"{x:.10g}" for x in C[src]), f"FEATURES {FEATURES}", f"CAPCOV {CAPCOV:g}", f"GAPMIN {GAPMIN:g}",
                   f"GAPMAX {GAPMAX:g}", "END", ""]
         open(a.write, "w").write("\n".join(L))
         print("wrote", a.write)
