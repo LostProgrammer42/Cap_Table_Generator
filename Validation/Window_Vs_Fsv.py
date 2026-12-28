@@ -141,7 +141,10 @@ def solve(task):
     with tempfile.NamedTemporaryFile("w", suffix=".g", delete=False) as f:
         f.write("\n".join(L) + "\n"); gpath = f.name
     try:
-        p = subprocess.run([a.fsv, a.itf, gpath, str(a.tol), str(a.threads)], capture_output=True, text=True)
+        p = subprocess.run([a.fsv, a.itf, gpath, str(a.tol), str(a.threads)], capture_output=True, text=True,
+                           timeout=a.timeout or None)
+    except subprocess.TimeoutExpired:
+        return dict(net=net, error=f"no answer within --timeout {a.timeout:g} s ({sum(len(v) for v in by.values())} boxes)")
     finally:
         os.unlink(gpath)
     row = [l for l in p.stdout.splitlines() if l.startswith("ROW ")]
@@ -209,6 +212,7 @@ def main():
     ap.add_argument("--threads", type=int, default=2, help="fsv threads per net")
     ap.add_argument("--jobs", type=int, default=1, help="nets solved at once")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--timeout", type=float, default=1800, help="give up on a net after this many seconds (0: never)")
     ap.add_argument("--any-stack", action="store_true", help="skip the stack-vs-ITF height check (only to test the plumbing)")
     a = ap.parse_args()
     if a.stack:
@@ -249,8 +253,10 @@ def main():
         if k not in done:
             tasks.append((n, win, shapes, supply, layers, a))
     print(f"{len(targets)} nets, {len(tasks)} to solve with fsv, {a.jobs} at a time x {a.threads} threads", flush=True)
-    with cf.ThreadPoolExecutor(max(1, a.jobs)) as ex:
-        for i, r in enumerate(ex.map(solve, tasks), 1):
+    big = sorted(tasks, key=lambda t: -len(t[2]))[:5]
+    print("  largest windows: " + ", ".join(f"{t[0]} ({len(t[2])} rectangles)" for t in big), flush=True)
+    with cf.ThreadPoolExecutor(max(1, a.jobs)) as ex:           # each result is printed and cached as it finishes
+        for i, r in enumerate((f.result() for f in cf.as_completed([ex.submit(solve, t) for t in tasks])), 1):
             if "error" in r:
                 print(f"  [{i}/{len(tasks)}] {r['net']}: fsv failed: {r['error']}", flush=True); continue
             r["key"] = keys[r["net"]]
