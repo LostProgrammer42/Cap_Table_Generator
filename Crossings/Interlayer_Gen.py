@@ -60,6 +60,9 @@ X_WIDE = (2, 4)                                        # crossing: phi of a wide
 X_WIDE_GAPS = ("3s", "7s", "2.5um", "open")
 
 
+
+C0_FLOOR = 1e-6   # fF(/um): written for a C0 that solved <= 0 (pex takes log(C0), so it must be > 0); Dec 28
+
 def dir_sides(e, tg, ag):
     """sides dict for a parallel case from the toward / away states.  Side by side, B sits at +y: toward = (A+, B-),
     away = (A-, B+).  Centred (full overlap): + = (A+, B+), - = (A-, B-)."""
@@ -352,6 +355,9 @@ def write(path, a):
         for (wa, wb), c in sorted(x["C0"].items()):
             if c is None:
                 missing += 1; L.append(f"  # C0 {wa:g} {wb:g} missing"); continue
+            if c <= 0:                       # below the solver's noise; pex interpolates C0 in log, so not 0
+                print(f"  note: C0 {lo}-{hi} {wa:g} {wb:g} solved {c:.3g}, written as {C0_FLOOR:g}")
+                L.append(f"  C0 {wa:g} {wb:g} {C0_FLOOR:g}    # solved {c:.6g}"); continue
             L.append(f"  C0 {wa:g} {wb:g} {c:.6g}")
         for lay in ("A", "B"):
             for (g, dep), f in sorted(x["phi"][lay].items(), key=lambda kv: (kv[0][0] is None, kv[0][0] or 0, kv[0][1])):
@@ -369,6 +375,9 @@ def write(path, a):
         for (wa, wb, e), c in sorted(p["C0"].items()):
             if c is None:
                 missing += 1; L.append(f"  # C0 {wa:g} {wb:g} {e:g} missing"); continue
+            if c <= 0:                       # far past the edge: coupling below the solver's noise
+                print(f"  note: C0 {lo}-{hi} {wa:g} {wb:g} e {e:g} solved {c:.3g}, written as {C0_FLOOR:g}")
+                L.append(f"  C0 {wa:g} {wb:g} {e:g} {C0_FLOOR:g}    # solved {c:.6g}"); continue
             L.append(f"  C0 {wa:g} {wb:g} {e:g} {c:.6g}")
         for (e, dr), grid in sorted(p["psi"].items()):
             for (ga, gb), f in sorted(grid.items(), key=lambda kv: (kv[0][0] is None, kv[0][0] or 0, kv[0][1] is None, kv[0][1] or 0)):
