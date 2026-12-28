@@ -34,6 +34,7 @@ STEPS = [
     ("same-layer captable", "Same_Layer/Captable_Gen.py", "Captable_Gen.jsonl"),
     ("same-layer far rows", "Same_Layer/Captable_Far.py", "Captable_Far.jsonl"),
     ("crossings / parallel", "Crossings/Interlayer_Gen.py", "Interlayer_Gen.jsonl"),
+    ("crossing corners", "Crossings/Cross_AB_Study.py", "Cross_AB_Study.jsonl"),
     ("crossing arms", "Crossings/Arm_Study.py", "Arm_Study.jsonl"),
     ("line ends", "Line_Ends/End_Study.py", "End_Study.jsonl"),
     ("line-end surroundings", "Line_Ends/End_Env_Study.py", "End_Env_Study.jsonl"),
@@ -45,6 +46,7 @@ STEPS = [
 TABLES = [
     ("Captable_{N}.cfg", "Same_Layer/Captable_Far.py"),
     ("Interlayer_{N}.cfg", "Crossings/Interlayer_Gen.py"),
+    ("Interlayer_{N}.cfg", "Crossings/Cross_AB_Study.py"),       # adds the CORNER lines to the same file
     ("Interlayer_Arm_{N}.cfg", "Crossings/Arm_Study.py"),
     ("Endtable_{N}.cfg", "Line_Ends/End_Combo_Study.py"),
     ("Ground_V3_{N}.cfg", "Ground/Ground_V3_Fit.py"),
