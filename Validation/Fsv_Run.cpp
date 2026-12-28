@@ -11,9 +11,11 @@
 //   net <name> [ground]          then its boxes:
 //   box x1 y1 z1 x2 y2 z2
 //   window x1 y1 x2 y2           (optional) the solve region in x / y
+//   solve <name>                 (optional, repeatable) solve only these nets' rows; default: every net not grounded
 //   2d                           (first line) a cross-section instead: "rect x1 z1 x2 z2", per-um answers
 // Output: one line per net that is not grounded: total, its standard error, ground, couplings to each other net, in
 // fF (fF/um in 2d).  Coatings (ITF IS_CONFORMAL) go around every box whose z extent is a coated layer's.
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <memory>
@@ -41,6 +43,7 @@ int main(int argc, char** argv)
   Geometry2D g2;
   int cur = -1;
   std::vector<bool> grounded;
+  std::vector<std::string> only;
   while (std::getline(in, line)) {
     std::istringstream s(line);
     std::string k;
@@ -65,6 +68,10 @@ int main(int argc, char** argv)
       Rect r;
       s >> r.lo[0] >> r.lo[1] >> r.hi[0] >> r.hi[1];
       g2.addRect(cur, r);
+    } else if (k == "solve") {
+      std::string n;
+      s >> n;
+      only.push_back(n);
     } else if (k == "window") {
       AlignedBox<2> w;
       s >> w.lo[0] >> w.lo[1] >> w.hi[0] >> w.hi[1];
@@ -87,6 +94,10 @@ int main(int argc, char** argv)
   }
   for (int m = 0; m < n; m++) {
     if (grounded[m]) {
+      continue;
+    }
+    const std::string& name = two ? g2.netName(m) : g3.netName(m);
+    if (!only.empty() && std::find(only.begin(), only.end(), name) == only.end()) {
       continue;
     }
     const CapRow r = two ? solver.solve(*s2, m, o) : solver.solve(*s3, m, o);
