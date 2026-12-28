@@ -145,10 +145,18 @@ if __name__ == "__main__":
                 L = ["", "# Short-run factors of the far rows (wider than HALO; per-um from lines "
                      f"{G.STACK.FAR_LENGTHS[0]:g} and {G.STACK.FAR_LENGTHS[1]:g} x the spacing long):",
                      "# a facing run L at spacing s couples per_um(s) * L * f(L / s).  Rows: L / s, f."]
+                zeroed = []
                 for (lay, w, s, st), rows in sorted(rf.items()):
                     L.append(f"RUNFACTOR {lay} WIDTH {w:g} ENV {st} SPACING {s:g}")
-                    L += [f"  {r:<6g} {f:.6f}" for r, f in rows]
+                    for r, f in rows:
+                        if f < 0:                            # a short run far apart: coupling below the solver's
+                            zeroed.append(f"{lay} w{w:g} {st} s{s:g} run/s {r:g}: {f:.4f}")   # noise; pex needs >= 0
+                            L.append(f"  {r:<6g} {0.0:.6f}    # solved {f:.6f}, written as 0")
+                        else:
+                            L.append(f"  {r:<6g} {f:.6f}")
                     L.append("END")
+                for z in zeroed:
+                    print(f"  note: RUNFACTOR {z} solved below 0, written as 0")
                 open(args.write, "a").write("\n".join(L) + "\n")
                 print(f"  + {len(rf)} RUNFACTOR blocks")
         sys.exit()
