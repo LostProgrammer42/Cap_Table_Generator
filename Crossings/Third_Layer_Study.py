@@ -10,6 +10,7 @@ stripes of several pitches in both directions, so a model term can be chosen (no
     python3 Crossings/Third_Layer_Study.py --list
     python3 Crossings/Third_Layer_Study.py --jobs 8              # solve (resumable: Third_Layer_Study.jsonl)
     python3 Crossings/Third_Layer_Study.py --summary
+    python3 Crossings/Third_Layer_Study.py --write Third_Layer_Sky130.cfg   # the table pex reads (INTERLAYER_THIRD_FILE)
 
 Geometry: the table's crossing (Interlayer_Study.build as Interlayer_Gen makes it): A on the lower layer along x,
 B on the upper layer along y, 8 um wires, minimum widths, the same solver settings.  Third-layer metal (grounded,
@@ -23,6 +24,11 @@ on metal reaching within 2 um of the crossing (every case alike, the ground stud
 Environments of A and B: open (no same-layer neighbours) and C0 (three at minimum spacing on every side, the
 table's C0 case).  li1 has nothing below it; the top layer nothing above it.
 Reported: factor = C(case) / C(no third-layer metal, same environment).
+Table (--write), per layer pair and side, for pex's INTERLAYER_THIRD (Interlayer.cpp):
+  KC0 = 1 - factor(plane, C0 environment)               the share of C0 a plane removes
+  KX  = 1 - (f_open C_open - f_C0 C0) / (C_open - C0)   the share of the open-sides part (C - C0) a plane removes
+  E <density> <effect>  effect = (1 - f(stripes)) / (1 - f(plane)) in the open environment, mean over the stripe
+                        directions and positions of that pitch; density = stripe width / pitch; E 1 1 for the plane
 """
 import os as _os, sys as _sys
 _R = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
@@ -152,6 +158,42 @@ def summary(cases, res, a):
     print(f"\nsolver time in the results file: {tot / 3600:.1f} core-hours")
 
 
+def write(cases, res, a, path):
+    got = {cid: res[key(c, a)]["AB"] for cid, c in cases.items() if key(c, a) in res}
+    L = [f"# SAMPEX third-layer factors for crossings (INTERLAYER_THIRD_FILE), {G.STACK.NAME} stack.",
+         "# Written by Cap_Table_Generator/Crossings/Third_Layer_Study.py from FastCap2 solves (8 um minimum-width crossings).",
+         "# Metal on the layer below the lower wire / above the upper wire: C = C0 (1 - KC0 e) + (C - C0) (1 - KX e),",
+         "# e from the metal density around the crossing (E rows; 0 at density 0).",
+         "RADIUS 2.0", ""]
+    missing = []
+    for lo, hi in sorted({(c["lo"], c["hi"]) for c in cases.values()}, key=lambda p: ORDER.index(p[0])):
+        for where in ("below", "above"):
+            lay = third_layer(lo, hi, where)
+            if lay is None:
+                continue
+            t = f"TL/{lo}-{hi}"
+            need = [f"{t}/{e}/none" for e in ENVS] + [f"{t}/{e}/{where}/{k}" for e in ENVS for k in KINDS]
+            if any(n not in got for n in need):
+                missing.append(f"{lo}-{hi} {where}"); continue
+            Co, C0 = got[f"{t}/open/none"], got[f"{t}/C0/none"]
+            fo, f0 = got[f"{t}/open/{where}/plane"] / Co, got[f"{t}/C0/{where}/plane"] / C0
+            kc0 = 1 - f0
+            kx = 1 - (fo * Co - f0 * C0) / (Co - C0)
+            L3 = LAYERS[lay]
+            L += [f"THIRD {lo} {hi} {where.upper()}    # metal on {lay}; open {Co:.5f} fF, C0 {C0:.5f} fF; plane: open x{fo:.3f}, C0 x{f0:.3f}",
+                  f"  KC0 {kc0:.4f}", f"  KX {kx:.4f}"]
+            for P in (4, 2, 1):
+                ks = [k for k in KINDS if k != "plane" and int(k[1:].rstrip("+")) == P]
+                fs = [got[f"{t}/open/{where}/{k}"] / Co for k in ks]
+                eff = (1 - sum(fs) / len(fs)) / (1 - fo)
+                L.append(f"  E {L3['w'] / (P * (L3['w'] + L3['s'])):.4f} {min(1.0, eff):.4f}    # stripes at {P}x minimum pitch")
+            L += ["  E 1 1    # plane", "END", ""]
+    if missing:
+        print("incomplete (left out): " + ", ".join(missing))
+    open(path, "w").write("\n".join(L) + "\n")
+    print(f"wrote {path}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pairs", default=",".join(f"{lo}-{hi}" for lo, hi in PAIRS))
@@ -159,6 +201,7 @@ if __name__ == "__main__":
     ap.add_argument("--mesh", type=float, default=0.08)
     ap.add_argument("--diel-mesh", type=float, default=0.3)
     ap.add_argument("--list", action="store_true"); ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--write", default=None, help="write the INTERLAYER_THIRD table pex reads")
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     pairs = [tuple(p.split("-")) for p in a.pairs.split(",") if p]
@@ -174,6 +217,8 @@ if __name__ == "__main__":
     res = G.load(a.out)
     if a.summary:
         summary(cases, res, a); sys.exit()
+    if a.write:
+        write(cases, res, a, a.write); sys.exit()
     tasks = [(cid, c, a) for cid, c in cases.items() if key(c, a) not in res]
     tasks = Stack.pending(tasks, lambda t: t[0])
     tasks.sort(key=lambda t: (t[1]["kind"] == "plane", t[1]["env"] == "C0"), reverse=True)
