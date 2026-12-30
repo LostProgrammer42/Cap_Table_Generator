@@ -33,6 +33,7 @@ STUDY_DIRS = ("Solver_Setup", "Same_Layer", "Crossings", "Line_Ends", "Ground", 
 STEPS = [
     ("same-layer captable", "Same_Layer/Captable_Gen.py", "Captable_Gen.jsonl"),
     ("same-layer far rows", "Same_Layer/Captable_Far.py", "Captable_Far.jsonl"),
+    ("same-layer outer sides", "Same_Layer/Outer_Study.py", "Outer_Study.jsonl"),
     ("crossings / parallel", "Crossings/Interlayer_Gen.py", "Interlayer_Gen.jsonl"),
     ("crossing corners", "Crossings/Cross_AB_Study.py", "Cross_AB_Study.jsonl"),
     ("crossing arms", "Crossings/Arm_Study.py", "Arm_Study.jsonl"),
@@ -49,6 +50,7 @@ TABLES = [
     ("Interlayer_{N}.cfg", "Crossings/Cross_AB_Study.py"),       # adds the CORNER lines to the same file
     ("Interlayer_Arm_{N}.cfg", "Crossings/Arm_Study.py"),
     ("Endtable_{N}.cfg", "Line_Ends/End_Combo_Study.py"),
+    ("Outer_{N}.cfg", "Same_Layer/Outer_Study.py"),
     ("Ground_V3_{N}.cfg", "Ground/Ground_V3_Fit.py"),
 ]
 
@@ -175,6 +177,8 @@ def tech_file(st, N, a):
           f"SAMELAYER_END_FILE Endtable_{N}.cfg", "SAMELAYER_END ON",
           "# v2: each end scaled by its surroundings (tables ENDINLINE / ENDFAR in the same file).",
           "SAMELAYER_END_ENV ON",
+          "# Same-layer pairs scaled for metal on the wires' outer sides, as in a bus (Outer_Study); off: SAMELAYER_OUTER OFF.",
+          f"SAMELAYER_OUTER_FILE Outer_{N}.cfg", "SAMELAYER_OUTER ON",
           "# Adjacent-layer coupling from the FastCap2 inter-layer table (Interlayer_Gen).",
           f"INTERLAYER_FILE Interlayer_{N}.cfg", "INTERLAYER ON", "DENSITY_WINDOW 1.0", ""]
     if st.RES_LINES:
