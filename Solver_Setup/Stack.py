@@ -21,6 +21,7 @@ Stack file (all lengths in um, '#' starts a comment):
     RSHEET <layer> <ohm/sq>, CUT_R <cut> <ohm>   copied into the tech file as they are (resistance is not calibrated)
   study grids (optional; defaults below are worked out from each layer's minimum width and spacing):
     CAPTABLE_LAYERS <layer> ...                  layers with a full same-layer captable
+    SKIPLAYER_PAIRS <lower>-<upper> ...          layer pairs 2-3 apart for Skip_Layer_Study (sparse layouts; default none)
     SPACINGS <layer> <um> ...                    same-layer spacing grid
     WIDTHS <layer> <um> ...                      same-layer width grid
     FAR_SPACINGS <um> ...                        extra far spacings for every CAPTABLE layer
@@ -53,6 +54,7 @@ class Stack:
     def __init__(self, path):
         self.path = os.path.abspath(path)
         self.MEDIA, self.SUB_Z, self.LAYERS = Media(), None, {}
+        self.SKIPLAYER_PAIRS = ()
         self.CONFORMAL = {}                           # CONFORMAL <layer> <name> <eps> <side> <top>, innermost first
         self.HALO = 2.0
         self.NAME, self.PEX_EPS_R, self.RES_LINES = None, None, []
@@ -93,6 +95,12 @@ class Stack:
                 if a[0] in self.LAYERS: fail(f"layer {a[0]} given twice")
                 self.LAYERS[a[0]] = dict(z=num(a[1], "z_bottom"), t=num(a[2], "thickness"), w=num(a[4], "min_width"),
                                          s=num(a[3], "min_spacing"))
+            elif k == "SKIPLAYER_PAIRS":
+                pairs = []
+                for p in a:
+                    if p.count("-") != 1: fail(f"SKIPLAYER_PAIRS: '{p}' is not <lower>-<upper>")
+                    pairs.append(tuple(p.split("-")))
+                self.SKIPLAYER_PAIRS = tuple(pairs)
             elif k == "CONFORMAL":
                 if len(a) != 5: fail("expected: CONFORMAL <layer> <name> <eps_r> <side> <top>")
                 self.CONFORMAL.setdefault(a[0], []).append(
@@ -228,6 +236,9 @@ class Stack:
         for lo, hi in self.INTERLAYER_PAIRS:
             if lo not in names or hi not in names: bad(f"INTERLAYER_PAIRS: unknown layer in {lo}-{hi}")
             if self.ORDER.index(hi) != self.ORDER.index(lo) + 1: bad(f"INTERLAYER_PAIRS: {lo}-{hi} are not neighbours")
+        for lo, hi in self.SKIPLAYER_PAIRS:
+            if lo not in names or hi not in names: bad(f"SKIPLAYER_PAIRS: unknown layer in {lo}-{hi}")
+            elif self.ORDER.index(hi) - self.ORDER.index(lo) not in (2, 3): bad(f"SKIPLAYER_PAIRS: {lo}-{hi} are not 2 or 3 layers apart")
         for n in self.GROUND_LAYERS:              # the ground studies fill the layer above the target wire
             if n == self.ORDER[-1]: bad(f"GROUND_LAYERS: {n} is the top layer (the ground studies need a layer above)")
         for n in self.CAPTABLE_LAYERS:

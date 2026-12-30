@@ -21,7 +21,7 @@ Conductors the grid stack does not have (DIFF, poly) are left out, with their co
 import argparse, os, re, sys
 
 GRID_KEYS = ("HALO", "CAPTABLE_LAYERS", "SPACINGS", "WIDTHS", "FAR_SPACINGS", "FAR_LENGTHS", "FAR_RUNS", "FAR_MESH",
-             "FAR_ONLY", "INTERLAYER_PAIRS", "END_LAYERS", "GROUND_LAYERS", "GROUND_BORROW")
+             "FAR_ONLY", "INTERLAYER_PAIRS", "SKIPLAYER_PAIRS", "END_LAYERS", "GROUND_LAYERS", "GROUND_BORROW")
 
 
 def read_itf(path):
