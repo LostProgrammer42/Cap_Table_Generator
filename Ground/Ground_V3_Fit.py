@@ -3,11 +3,12 @@
 
     python3 Ground_V3_Fit.py                 # fit, print the held-out (5-fold) errors per layer
     python3 Ground_V3_Fit.py --write ../../SAM_PEX/Tables/Ground_V3_Capbench.cfg
+    python3 Ground_V3_Fit.py --big-box --write ...   # CS, CC from Ground_Iso_Big.py (big substrate plate; Dec 31, Sky130 tables)
 
 Inputs (this folder): Ground_Density_Study.jsonl, Ground_Gap_Study.jsonl (+ the two study scripts, which rebuild
 each case's geometry from its seed), Captable_Gen.py.  Features: Ground_Shape.py (same definitions as GroundV3.cpp).
   iso   = CA*area + CS*outline + CC*convex corners; CA = eps0 / sum(dz/eps) (parallel plate, not fitted), CS and CC
-          from the density study's isolated wires (L = 1 and 3 um)
+          from the density study's isolated wires (L = 1 and 3 um), or with --big-box from Ground_Iso_Big.py's (same wires, big plate)
   log S = c . (1, rs, rs^2, rb, rb^2, ra, ra^2, rs*rb, rs*ra, rb*ra, g, g*rs, g*rb, g*ra),  g = log(clamp(gap, 1, 6)),
           least squares per layer over both studies.  met4 / met5: met3's S, CS, CC with their own CA.
 Nothing here uses real windows or RWCap.
@@ -81,6 +82,10 @@ def pred(c, r):
     return min(1.0, float(np.exp(np.dot(c, X(r)))))
 
 
+BIG_BOX = False     # --big-box
+BIG = {}            # (layer, L) -> sub of the isolated wire with a big plate (Ground_Iso_Big.jsonl)
+
+
 def rows():
     d = [json.loads(l) for l in open(G.Stack.result_path("Ground_Density_Study.jsonl", HERE)) if l.strip()]
     g = [json.loads(l) for l in open(G.Stack.result_path("Ground_Gap_Study.jsonl", HERE)) if l.strip()]
@@ -106,6 +111,9 @@ def iso_terms(isoc, lay):
     cA = 8.854e-3 / inv_d(G.LAYERS[lay]["z"])
     a = (isoc[(lay, 3.0)] - isoc[(lay, 1.0)]) / 2.0          # g(L) = a L + e
     e = isoc[(lay, 1.0)] - a
+    if BIG_BOX:         # Dec 31: the isolated wires solved with a big plate (Ground_Iso_Big.py); S stays on the studies' own box
+        a = (BIG[(lay, 3.0)] - BIG[(lay, 1.0)]) / 2.0
+        e = BIG[(lay, 1.0)] - a
     cS = (a - cA * w) / 2.0                                  # a = cA w + 2 cS,  e = 2 cS w + 4 cC
     cC = (e - 2 * cS * w) / 4.0
     return cA, cS, cC
@@ -114,7 +122,14 @@ def iso_terms(isoc, lay):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--write", metavar="CFG")
+    ap.add_argument("--big-box", action="store_true",
+                    help="CS and CC from the isolated wires solved with a big substrate plate (Ground_Iso_Big.py, Results/<stack>/"
+                         "Ground_Iso_Big.jsonl) instead of the density study's isolated wires, whose plate is too small (field past its edge is "
+                         "lost: isolated ground 3-8%% low on Sky130).  S is still fitted on the studies.")
     a = ap.parse_args()
+    if a.big_box:
+        import Ground_Iso_Big
+        BIG_BOX, BIG = True, Ground_Iso_Big.load(G.Stack.result_path("Ground_Iso_Big.jsonl", HERE))
     R, isoc = rows()
     C = {}
     for lay in FIT:
@@ -137,7 +152,8 @@ if __name__ == "__main__":
              "#   / area(F); ra = metal of the layer just above in F / area(F); all three capped at CAPCOV",
              "#   g = log(min(GAPMAX, max(GAPMIN, gap))), gap = mean over the outline of the distance to the nearest other",
              "#   same-layer rectangle (capped at H), / MINSP, outline sampled every DS um",
-             f"# Fitted on FastCap2 studies only (Ground_Density_Study + Ground_Gap_Study, {len(R)} cases; S = 1 for an isolated wire)" + borrow_note(),
+             f"# Fitted on FastCap2 studies only (Ground_Density_Study + Ground_Gap_Study, {len(R)} cases; S = 1 for an isolated wire)" + borrow_note() + ("\n# --big-box: CS and CC from the isolated wires solved with the substrate plate at half 24 um (Ground_Iso_Big.py); the studies' own plate"
+                "\n# loses the field past its edge (isolated ground 3-8% low).  S from the studies as before." if BIG_BOX else ""),
              "# S and side/corner terms with their own parallel-plate area term (not studied).", "", f"DS {GS.DS:g}", ""]
         for lay in G.LAYERS:
             src = lay if lay in C else BORROW[lay]

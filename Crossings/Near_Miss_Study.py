@@ -20,8 +20,9 @@ Geometry (um), one case = one adjacent layer pair (lo, hi), one kind, which wire
      FILL RHO 0.05 / 0.1 / 0.2: fill may lie in the gap between A and B (it shields: at d 1.2, RHO 0.1 cuts C_AB ~x50).
      CLEAR RHO 0.2: the same fill but none within 0.5 um of the gap box (gap empty, metal around: the port-stub case).
 Solver: FastCap2, every fill rectangle one conductor REST (panels --env-mesh 0.3 within 2 um of the pair, --far-mesh 0.8
-farther); substrate plate and dielectric box to half size HALF (default
-24 um; Dec 31 lesson: a small plate loses the field past its edge); conformal coatings within COAT_NEAR (default 2 um,
+farther); substrate plate and dielectric box to half size HALF + 4 um (NEARMISS_HALF, default 8 um: C_AB, the coupling this
+study is for, is local: met1-met2 TIP d 1.2 open 0.05023 at half 8 vs 0.05003 at 24, li1-met1 SIDE d 0.3 FILL 0.05 0.18100 vs
+0.17983, but 12 s vs 2,970 s; the plate size matters for a wire's ground, which this study does not fit); conformal coatings within COAT_NEAR (default 2 um,
 SAMPEX_COAT_NEAR) of the pair.
 Recorded per case: C_AB, A's and B's self, substrate and coupling to REST, and the covered share of each layer in two
 boxes around the gap (the gap box = between A's edge and B's near edge, across B's width; grown by 0.5 and by 1.0 um),
@@ -54,7 +55,7 @@ SEEDS = (1, 2)
 FILL_LAYERS = [l for l in ("li1", "met1", "met2", "met3", "met4") if l in G.LAYERS]
 LA_LEN, LB_LEN = 8.0, 4.0
 RES = 0.02
-HALF = float(os.environ.get("NEARMISS_HALF", "24"))
+HALF = float(os.environ.get("NEARMISS_HALF", "8"))     # Dec 31: 8 (was 24: C_AB within 0.4-0.7%, up to 250x faster)
 COAT_NEAR = float(os.environ.get("SAMPEX_COAT_NEAR", "2") or 0)
 FILL_MARGIN = 3.0   # fill covers the pair's bounding box grown by this (um), on the pair's layers and one layer either side
 NEAR = 2.0          # fill within NEAR um of the pair: --env-mesh panels; farther: --far-mesh
@@ -174,7 +175,7 @@ def run_one(task):
     i, j, g = fn.index("A"), fn.index("B"), fn.index("GND")
     k = fn.index("REST") if "REST" in fn else None
     grow = lambda b, e: (b[0] - e, b[1] - e, b[2] + e, b[3] + e)
-    return dict(case=name(c), key=key(c, a), **c, LA=la, LB=lb, AB=float(-M[i][j]), selfA=float(M[i][i]), selfB=float(M[j][j]),
+    return dict(case=name(c), key=key(c, a), **c, half=HALF, LA=la, LB=lb, AB=float(-M[i][j]), selfA=float(M[i][i]), selfB=float(M[j][j]),
                 subA=float(-M[i][g]), subB=float(-M[j][g]), restA=float(-M[i][k]) if k is not None else 0.0,
                 restB=float(-M[j][k]) if k is not None else 0.0, cov05=coverage(env, grow(gap, 0.5)), cov10=coverage(env, grow(gap, 1.0)),
                 n_fill={l: len(r) for l, r in env.items()}, rects=nrect, sec=time.time() - t0)
@@ -206,8 +207,10 @@ def summary(a):
     rows = {}
     for l in open(a.out):
         if l.strip():
-            r = json.loads(l); rows[r["case"]] = r
-    P = [f"solved {len(rows)} of {len(cases())} cases (C_AB in fF; columns d = " + " ".join(f"{d:g}" for d in DS) + " um)"]
+            r = json.loads(l)
+            if r.get("half", 24.0) == HALF:          # results solved with another plate size are kept but not mixed in
+                rows[r["case"]] = r
+    P = [f"solved {len(rows)} of {len(cases())} cases at plate half {HALF:g} um (C_AB in fF; columns d = " + " ".join(f"{d:g}" for d in DS) + " um)"]
     for lo, hi in PAIRS:
         for kind in KINDS:
             for orient in ORIENTS:
