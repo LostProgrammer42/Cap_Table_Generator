@@ -53,6 +53,17 @@ TABLES = [
     ("Outer_{N}.cfg", "Same_Layer/Outer_Study.py"),
     ("Ground_V3_{N}.cfg", "Ground/Ground_V3_Fit.py"),
 ]
+# Extra studies (V2), not part of the steps above: run them by hand.  Their tables and tech-file lines are written only when
+# all their results are there.  (table, script, results files it needs, tech-file lines)
+EXTRAS = [
+    ("Third_Layer_{N}.cfg", "Crossings/Third_Layer_Env_Study.py", ("Third_Layer_Env_Study.jsonl", "Third_Layer_Study.jsonl"),
+     ["# Crossings reduced for metal on the layer below / above them (Third_Layer_Env_Study); off: INTERLAYER_THIRD OFF.",
+      "INTERLAYER_THIRD_FILE Third_Layer_{N}.cfg", "INTERLAYER_THIRD ON"]),
+    ("Long_Arm_{N}.cfg", "Crossings/Long_Arm_Study.py", ("Long_Arm_Study.jsonl",),
+     ["# Crossings of wires longer than the crossing table's 8 um (Long_Arm_Study); off: INTERLAYER_LONGARM OFF.",
+      "INTERLAYER_LONGARM_FILE Long_Arm_{N}.cfg", "INTERLAYER_LONGARM ON"]),
+]
+BIG_BOX = "Ground_Iso_Big.jsonl"     # Ground/Ground_Iso_Big.py: the ground fit then uses it (--big-box) and GROUND_SECTION is 3
 
 
 def say(msg=""):
@@ -160,7 +171,7 @@ def do_solve(a, st, N, env):
 
 
 # ------------------------------------------------------------------ write
-def tech_file(st, N, a):
+def tech_file(st, N, a, extra_lines=()):
     L = [f"# Technology config for the {st.NAME} stack -- all lengths in um.",
          f"# Written by Cap_Table_Generator/Calibrate.py from {os.path.basename(st.path)} (heights, thicknesses, rules there).",
          "# z_bottom is measured from the same origin as the stack file's z (its substrate plate is at "
@@ -177,6 +188,8 @@ def tech_file(st, N, a):
           f"SAMELAYER_END_FILE Endtable_{N}.cfg", "SAMELAYER_END ON",
           "# v2: each end scaled by its surroundings (tables ENDINLINE / ENDFAR in the same file).",
           "SAMELAYER_END_ENV ON",
+          "# ... also by metal of the longer wire's own net in front of the shorter wire's tip (comb cells).",
+          "SAMELAYER_END_FACING ON",
           "# Same-layer pairs scaled for metal on the wires' outer sides, as in a bus (Outer_Study); off: SAMELAYER_OUTER OFF.",
           f"SAMELAYER_OUTER_FILE Outer_{N}.cfg", "SAMELAYER_OUTER ON",
           "# Adjacent-layer coupling from the FastCap2 inter-layer table (Interlayer_Gen).",
@@ -192,7 +205,7 @@ def tech_file(st, N, a):
           "GROUND ON", f"GROUND_V3_FILE Ground_V3_{N}.cfg",
           "# GROUND_MIRROR ON: metal past the window edge = mirror images of the window (for windows cut out of a",
           "# chip, as CapBench's); OFF for a whole chip.  Calibrate.py --ground-mirror sets it.",
-          f"GROUND_MIRROR {'ON' if a.ground_mirror == 'on' else 'OFF'}"]
+          f"GROUND_MIRROR {'ON' if a.ground_mirror == 'on' else 'OFF'}"] + list(extra_lines)
     return "\n".join(L) + "\n"
 
 
@@ -201,14 +214,29 @@ def do_write(a, st, N, env):
     say(f"== writing the tables to {a.out}")
     for table, script in TABLES:
         path = os.path.join(a.out, table.format(N=N))
-        r = subprocess.run([sys.executable, os.path.join(ROOT, script), "--write", path], env=env,
+        big = script == "Ground/Ground_V3_Fit.py" and a.results != "studies" and os.path.exists(os.path.join(a.results, BIG_BOX))
+        r = subprocess.run([sys.executable, os.path.join(ROOT, script), "--write", path] + (["--big-box"] if big else []), env=env,
                            capture_output=True, text=True)
         if r.returncode != 0 or not os.path.exists(path):
             sys.exit(f"{script} --write failed:\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}")
         notes = [l for l in r.stdout.splitlines() if "incomplete" in l or "missing" in l]
         say(f"   {os.path.basename(path)}" + (f"   ({notes[0].strip()})" if notes else ""))
+    lines = []
+    if a.results != "studies":
+        if os.path.exists(os.path.join(a.results, BIG_BOX)):
+            lines += ["# Ground shielding of a long piece per section this long (um); 0 = off.", "GROUND_SECTION 3"]
+        for table, script, needs, tech_lines in EXTRAS:
+            lost = [n for n in needs if not os.path.exists(os.path.join(a.results, n))]
+            path = os.path.join(a.out, table.format(N=N))
+            if lost:
+                say(f"   {os.path.basename(path)}  left out (no {', '.join(lost)}: run {script} for it)"); continue
+            r = subprocess.run([sys.executable, os.path.join(ROOT, script), "--write", path], env=env, capture_output=True, text=True)
+            if r.returncode != 0 or not os.path.exists(path):
+                sys.exit(f"{script} --write failed:\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}")
+            say(f"   {os.path.basename(path)}")
+            lines += [l.format(N=N) for l in tech_lines]
     path = os.path.join(a.out, f"Tech_{N}.cfg")
-    open(path, "w").write(tech_file(st, N, a))
+    open(path, "w").write(tech_file(st, N, a, lines))
     say(f"   {os.path.basename(path)}  (GROUND_MIRROR {a.ground_mirror.upper()})")
     return path
 

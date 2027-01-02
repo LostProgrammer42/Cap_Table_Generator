@@ -19,7 +19,12 @@ Settings (all solved with none / below / above):
     python3 Crossings/Third_Layer_Env_Study.py --list
     python3 Crossings/Third_Layer_Env_Study.py --jobs 8        # resumable: Results/<stack>/Third_Layer_Env_Study.jsonl
     python3 Crossings/Third_Layer_Env_Study.py --summary
-No table is written yet: the pex term is chosen from these results.
+    python3 Crossings/Third_Layer_Env_Study.py --write ../SAM_PEX/Tables/Sky130/Third_Layer_Sky130.cfg   # INTERLAYER_THIRD table
+
+The table's model (taken = what the third layer takes off a crossing):
+  taken = KX (C_open - C0) * a(A's sides) * b(B's sides) * r(A's arms) * r(B's arms) * E(metal density)
+a, b and r are read from the settings that change one wire only; the settings that change both wires (or one side) are not
+used and serve as the check (--check).  E comes from Third_Layer_Study.jsonl (stripes at 1x / 2x / 4x pitch).
 """
 import os as _os, sys as _sys
 _R = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
@@ -133,6 +138,76 @@ def summary(cases, res, a):
         print(f"\nsolver time {sum(r['sec'] for r in res.values()) / 3600:.1f} core-hours, largest worker {max(r.get('peak_gb', 0) for r in res.values()):.1f} GB")
 
 
+def model(got, t, where):
+    """The table's numbers of one layer pair and side, from the solved C_AB: dict with KX, side rows, arm rows (A, B)."""
+    d = lambda s: got[f"{t}/{s}/none"] - got[f"{t}/{s}/{where}"]
+    D = d("open")
+    near = (max(d("all 1"), 0.0) / d("all 2")) ** 0.5       # at 1x only "all" was solved: the 2x -> 1x drop split evenly over the two wires
+    out = dict(KX=D / (got[f"{t}/open/none"] - got[f"{t}/all 1/none"]), side={}, arm={})
+    for w in "AB":
+        rows = {g: d(f"{w} {g}") / D for g in (2, 4, 8)}
+        rows[1] = rows[2] * near
+        out["side"][w] = dict(sorted(rows.items()))
+        out["arm"][w] = {0.3: d(f"arms {w} 0.3/0.3") / D, 1.0: d(f"arms {w} 1/1") / D}
+    return out
+
+
+def check(got, pairs):
+    """factor from the model against the solved one, on the settings the model does not use"""
+    import statistics as st
+    err = []
+    for lo, hi in pairs:
+        for where in ("below", "above"):
+            t = f"TE/{lo}-{hi}"
+            if f"{t}/open/{where}" not in got:
+                continue
+            m = model(got, t, where); Co, C0 = got[f"{t}/open/none"], got[f"{t}/all 1/none"]
+            a, b, ra, rb = m["side"]["A"], m["side"]["B"], m["arm"]["A"], m["arm"]["B"]
+            share = {f"all {g}": a[g] * b[g] for g in (2, 4, 8)}
+            share.update({"A+ 4": (1 + a[4]) / 2, "B+ 4": (1 + b[4]) / 2, "A+B+ 4": (1 + a[4]) * (1 + b[4]) / 4,
+                          "arms A 0.3/ref": (1 + ra[0.3]) / 2, "arms B 0.3/ref": (1 + rb[0.3]) / 2,
+                          "arms both 1/1": ra[1.0] * rb[1.0], "arms both 0.3/0.3": ra[0.3] * rb[0.3],
+                          "all 4 arms B 0.3/ref": a[4] * b[4] * (1 + rb[0.3]) / 2, "all 4 arms both 1/1": a[4] * b[4] * ra[1.0] * rb[1.0]})
+            for s, x in share.items():
+                n = got[f"{t}/{s}/none"]
+                err.append((100 * ((n - m["KX"] * (Co - C0) * x) / got[f"{t}/{s}/{where}"] - 1), f"{lo}-{hi} {where} {s}"))
+    e = [abs(x) for x, _ in err]
+    print(f"C with the third layer, model against solve, {len(e)} settings the table does not use: mean error {st.mean(e):.1f}%, worst:")
+    for x, n in sorted(err, key=lambda q: -abs(q[0]))[:5]:
+        print(f"  {n:<44}{x:+.1f}%")
+
+
+def write(got, pairs, path, density_file):
+    dens = {}
+    for l in open(density_file):
+        r = json.loads(l); dens[r["case"]] = r["AB"]
+    L = [f"# SAMPEX third-layer table for crossings (INTERLAYER_THIRD_FILE), {G.STACK.NAME} stack.",
+         "# Written by Cap_Table_Generator/Crossings/Third_Layer_Env_Study.py from FastCap2 solves (8 um minimum-width crossings).",
+         "# Metal on the layer below the lower wire (A) / above the upper wire (B) takes off a crossing:",
+         "#   KX (C_open - C0) * mean SIDEA of A's two sides * mean SIDEB of B's * mean ARMA of A's two arms * mean ARMB of B's * E(density)",
+         "# SIDE rows: neighbours <n> minimum spacings away; ARM rows: arm length in um; E rows: metal density within RADIUS.",
+         "RADIUS 2.0", ""]
+    for lo, hi in pairs:
+        for where in ("below", "above"):
+            t = f"TE/{lo}-{hi}"
+            if TL.third_layer(lo, hi, where) is None:
+                continue
+            lay = TL.third_layer(lo, hi, where); m = model(got, t, where); L3 = LAYERS[lay]
+            L += [f"THIRD {lo} {hi} {where.upper()}    # metal on {lay}", f"  KX {m['KX']:.4f}"]
+            for w in "AB":
+                L += [f"  SIDE{w} {g} {v:.4f}" for g, v in m["side"][w].items()]
+            for w in "AB":
+                L += [f"  ARM{w} {x:g} {v:.4f}" for x, v in m["arm"][w].items()]
+            o = f"TL/{lo}-{hi}/open"; ref = dens[f"{o}/none"]; full = 1 - dens[f"{o}/{where}/plane"] / ref
+            for P in (4, 2, 1):
+                ks = [k for k in TL.KINDS if k != "plane" and int(k[1:].rstrip("+")) == P]
+                eff = (1 - sum(dens[f"{o}/{where}/{k}"] / ref for k in ks) / len(ks)) / full
+                L.append(f"  E {L3['w'] / (P * (L3['w'] + L3['s'])):.4f} {min(1.0, eff):.4f}    # stripes at {P}x minimum pitch")
+            L += ["  E 1 1    # plane", "END", ""]
+    open(path, "w").write("\n".join(L).rstrip("\n") + "\n")
+    print(f"wrote {path}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pairs", default=",".join(f"{lo}-{hi}" for lo, hi in PAIRS))
@@ -140,7 +215,9 @@ if __name__ == "__main__":
     ap.add_argument("--mesh", type=float, default=0.08); ap.add_argument("--diel-mesh", type=float, default=0.3)
     ap.add_argument("--only", default=None, help="only cases whose name contains this")
     ap.add_argument("--limit", type=int, default=None, help="stop after this many solves (tests)")
-    ap.add_argument("--list", action="store_true"); ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--list", action="store_true"); ap.add_argument("--summary", action="store_true"); ap.add_argument("--check", action="store_true", help="the table model against the settings it does not use")
+    ap.add_argument("--write", default=None, metavar="FILE", help="write the INTERLAYER_THIRD table pex reads")
+    ap.add_argument("--density", default=Stack.result_path("Third_Layer_Study.jsonl", HERE), help="Third_Layer_Study results (the E rows)")
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     pairs = [tuple(p.split("-")) for p in a.pairs.split(",") if p]
@@ -152,6 +229,14 @@ if __name__ == "__main__":
     res = G.load(a.out)
     if a.summary:
         summary(cases, res, a); sys.exit()
+    if a.write or a.check:
+        got = {cid: res[key(c, a)]["AB"] for cid, c in cases.items() if key(c, a) in res}
+        if len(got) < len(cases):
+            sys.exit(f"{len(cases) - len(got)} of {len(cases)} cases are not solved yet")
+        check(got, pairs)
+        if a.write:
+            write(got, pairs, a.write, a.density)
+        sys.exit()
     tasks = [(cid, c, a) for cid, c in cases.items() if key(c, a) not in res and (a.only is None or a.only in cid)]
     tasks = Stack.pending(tasks, lambda t: t[0])
     # biggest first (most neighbours, with a plane), so memory trouble shows at the start and no slow case is left for the end
@@ -159,8 +244,7 @@ if __name__ == "__main__":
     tasks = tasks[:a.limit]
     print(f"{len(cases)} cases, {len(tasks)} solves to run, {a.jobs} at a time -> {a.out}", flush=True)
     t0 = time.time()
-    fresh = dict(max_tasks_per_child=1) if sys.version_info >= (3, 11) else {}     # a fresh process per case: no memory kept between cases
-    with cf.ProcessPoolExecutor(max(1, a.jobs), **fresh) as ex:
+    with cf.ProcessPoolExecutor(max(1, a.jobs)) as ex:      # (max_tasks_per_child=1 loses workers over time: Python bug, seen Dec 31)
         for n, f in enumerate(cf.as_completed([ex.submit(run_one, t) for t in tasks]), 1):
             r = f.result()
             with open(a.out, "a") as fo:

@@ -6,13 +6,14 @@ pex takes that as the full value of a crossing.  On the Sky130 ITF stack the cou
 (FastCap2, lone met1-met2 minimum widths: 8 um 0.184 fF, 16 um 0.216 fF; fsv 0.42 um wide: 8 um 0.288, 20 um 0.326,
 40 um 0.345).  With one neighbour on each side at minimum spacing it still rose 50% from 8 to 40 um (fsv); with
 three neighbours on each side it did not.  On caravel this leaves met1-met2 crossings ~9% low.  This study measures
-the growth by wire length, by which wire is long, and by how far the nearest neighbours are, so a model term can be
-chosen (not decided yet: no table is written).
+the growth by wire length, by which wire is long, and by how far the nearest neighbours are.  --write makes the
+INTERLAYER_LONGARM table from it (V2).
 
     python3 Crossings/Long_Arm_Study.py --list
     python3 Crossings/Long_Arm_Study.py --jobs 8                 # solve (resumable: Long_Arm_Study.jsonl)
     python3 Crossings/Long_Arm_Study.py --pairs met1-met2 --jobs 8
     python3 Crossings/Long_Arm_Study.py --summary
+    python3 Crossings/Long_Arm_Study.py --write Long_Arm_Sky130.cfg     # the table pex reads (INTERLAYER_LONGARM_FILE)
 
 Geometry: the table's crossing (Interlayer_Study.build as Interlayer_Gen makes it): A on the lower layer along x,
 B on the upper layer along y, crossing at the origin, minimum widths, the same solver settings.  Both wires are
@@ -162,6 +163,37 @@ def summary(cases, res, a):
     print(f"\nsolver time in the results file: {tot / 3600:.1f} core-hours")
 
 
+ENV_GAP = {"open": 0, "g1": 1, "g3": 3, "g7": 7, "C0": 1}      # nearest-neighbour gap in minimum spacings (0 = none)
+ENV_DEPTH = {"open": 0, "g1": 1, "g3": 1, "g7": 1, "C0": 3}     # how many neighbours in a row on each side
+
+
+def write(cases, res, a, path):
+    """LONGARM tables: per layer pair and environment, factor rows by wire length (A long, B long, both long)"""
+    got = {cid: res[key(c, a)]["AB"] for cid, c in cases.items() if key(c, a) in res}
+    L = [f"# SAMPEX long-wire factors for crossings (INTERLAYER_LONGARM_FILE), {G.STACK.NAME} stack.",
+         "# Written by Cap_Table_Generator/Crossings/Long_Arm_Study.py from FastCap2 solves (minimum widths).",
+         "# factor = C(wires L um long) / C(8 um, the crossing table's wires), same environment on both wires.",
+         "# ROW <environment> <L um> <A long> <B long> <both long>; environment: GAP <nearest neighbour gap in minimum",
+         "# spacings, 0 = none> DEPTH <neighbours in a row>.", f"REFLENGTH {X_L:g}", ""]
+    missing = []
+    for lo, hi in sorted({(c["lo"], c["hi"]) for c in cases.values()}, key=lambda p: IG.ORDER.index(p[0])):
+        lengths = sorted({c["L"] for c in cases.values() if c["lo"] == lo and c["L"] != X_L})
+        L.append(f"LONGARM {lo} {hi}")
+        for env in ENVS:
+            ref = got.get(f"LA/{lo}-{hi}/{env}/L{X_L:g}")
+            for Ln in lengths:
+                v = [got.get(f"LA/{lo}-{hi}/{env}/L{Ln:g}/{w}") for w in WHICH]
+                if ref is None or None in v:
+                    missing.append(f"{lo}-{hi} {env} L{Ln:g}"); continue
+                fb, fa, fbb = (x / ref for x in v)        # WHICH = both, A, B
+                L.append(f"  ROW GAP {ENV_GAP[env]} DEPTH {ENV_DEPTH[env]}  {Ln:<4g} {fa:.4f} {fbb:.4f} {fb:.4f}    # {env}")
+        L += ["END", ""]
+    if missing:
+        print("incomplete (left out): " + ", ".join(missing))
+    open(path, "w").write("\n".join(L) + "\n")
+    print(f"wrote {path}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pairs", default=",".join(f"{lo}-{hi}" for lo, hi in PAIRS))
@@ -170,6 +202,7 @@ if __name__ == "__main__":
     ap.add_argument("--mesh", type=float, default=0.08)
     ap.add_argument("--diel-mesh", type=float, default=0.3)
     ap.add_argument("--list", action="store_true"); ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--write", default=None, help="write the INTERLAYER_LONGARM table pex reads")
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     pairs = [tuple(p.split("-")) for p in a.pairs.split(",") if p]
@@ -186,6 +219,8 @@ if __name__ == "__main__":
     res = G.load(a.out)
     if a.summary:
         summary(cases, res, a); sys.exit()
+    if a.write:
+        write(cases, res, a, a.write); sys.exit()
     tasks = [(cid, c, a) for cid, c in cases.items() if key(c, a) not in res]
     tasks = Stack.pending(tasks, lambda t: t[0])
     tasks.sort(key=lambda t: (t[1]["L"], t[1]["env"] == "C0"), reverse=True)     # longest (slowest) first

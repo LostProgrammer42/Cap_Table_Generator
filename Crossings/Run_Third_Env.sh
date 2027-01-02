@@ -28,7 +28,7 @@ stopstudy() { [ -n "$S" ] && { pkill -TERM -P "$S"; kill "$S"; sleep 2; pkill -K
 trap 'stopstudy; finish "Third-layer env study: stopped" "Stopped by hand. Finished solves are kept."; exit 1' TERM INT
 ooms() { $OOMCMD 2> /dev/null | grep -c "Killed process"; }
 
-FREE=$(free -g | awk '/^Mem:/ {print $7}'); J=$((FREE / GB)); [ "$J" -lt 1 ] && J=1; [ "$J" -gt "$(nproc)" ] && J=$(nproc); J="${JOBS:-$J}"
+FREE=$(free -g | awk '/^Mem:/ {print $7}'); J=$((FREE / GB)); [ "$J" -lt 1 ] && J=1; [ "$J" -gt "$(nproc --all)" ] && J=$(nproc --all); J="${JOBS:-$J}"
 O0=$(ooms)
 "$PY" Crossings/Third_Layer_Env_Study.py --jobs "$J" $ARGS > "$LOG" 2>&1 & S=$!
 note "Third-layer env study: started" "$J at a time, $FREE GB available, $GB GB per case"
